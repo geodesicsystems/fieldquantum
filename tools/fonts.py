@@ -45,7 +45,8 @@ def save(f, name, shift):
     u = f['head'].unitsPerEm; a, d = round((LINE[0] + shift) * u), round((LINE[1] + shift) * u); h, o = f['hhea'], f['OS/2']
     h.ascent, h.descent, h.lineGap = a, d, 0; o.sTypoAscender, o.sTypoDescender, o.sTypoLineGap = a, d, 0; o.usWinAscent, o.usWinDescent = a, -d
     # the licence asks that changed fonts go by another name; copyright and licence stay in the file
-    n = f['name']; own = 'FQ Latin' if name.startswith('alegreya') else 'FQ Code' if name.startswith('code') else 'FQ Han'; [n.setName(own + (' Regular' if i == 4 else '') if i != 6 else own.replace(' ', '') + '-Regular', i, 3, 1, 0x409) for i in (1, 4, 6)]; n.names = [x for x in n.names if x.nameID in (0, 5, 13, 14) or (x.nameID in (1, 2, 4, 6) and x.platformID == 3 and x.langID == 0x409)]
+    n = f['name']; own = 'FQ Latin' if name.startswith(('alegreya', 'lab-latin')) else 'FQ Code' if name.startswith(('code', 'lab-code')) else 'FQ Han'; [n.setName(own + (' Regular' if i == 4 else '') if i != 6 else own.replace(' ', '') + '-Regular', i, 3, 1, 0x409) for i in (1, 4, 6)]; n.names = [x for x in n.names if x.nameID in (0, 5, 13, 14) or (x.nameID in (1, 2, 4, 6) and x.platformID == 3 and x.langID == 0x409)]
+    if not n.getDebugName(13): n.setName('This Font Software is licensed under the SIL Open Font License, Version 1.1. This license is available with a FAQ at: https://openfontlicense.org', 13, 3, 1, 0x409); n.setName('https://openfontlicense.org', 14, 3, 1, 0x409)
     f.flavor = 'woff2'; p = os.path.join(OUT, name); f.save(p); print(f'{name} {os.path.getsize(p) / 1024:.0f} KB')
 
 if __name__ == '__main__':
