@@ -1,4 +1,0 @@
-/* The typefaces of the lab are the site's own, cut down to what the lab shows (fonts.py). They belong to the page: a shadow tree cannot bring its own. */
-@font-face{font-family:Lab;src:url(lab-latin.woff2) format("woff2");font-display:swap}
-@font-face{font-family:"Lab Han";src:url(lab-han.woff2) format("woff2");font-display:swap}
-@font-face{font-family:"Lab Code";src:url(lab-code.woff2) format("woff2");font-display:swap}

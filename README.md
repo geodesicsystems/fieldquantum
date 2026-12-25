@@ -19,10 +19,6 @@ Everything is set in one face and one weight: Zhuque Fangsong (朱雀仿宋), dr
 After changing Chinese copy, cut the fonts again so that new characters are included:
 `ZHUQUE=path/to/ZhuqueFangsong-Regular.ttf ALEGREYA=path/to/@fontsource-variable/alegreya/files TYPEWRITER=path/to/cmu-typewriter-text-500-roman.ttf PY=python3 node build.mjs`
 
-## The QASM lab
-
-`lab/` holds a circuit laboratory that runs entirely in the visitor's browser. It is not on the site at present and the build leaves it out. `lab/README.md` says what it does, how to open it, and which lines put it on a page.
-
 ## Hosting on Vercel
 
 `vercel.json` holds every setting, so importing the repository is enough: Vercel runs `node build.mjs` and serves `dist/`. Each push to `main` publishes a new version.

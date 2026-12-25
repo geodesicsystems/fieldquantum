@@ -118,7 +118,7 @@ const OPEN = { qira: 'aisle' };
 function opening(p, d) { const h = `${T(p.name)}<span>${T(d.h)}</span>`, go = btn(LIVE + p.url, t('Open ' + p.name[0], '进入' + p.name[1]));
  if (p.id === 'qira') return `<section class="join prod"><div class="words"><h1>${h}</h1><p class="lead">${T(d.s)}</p><p class="go">${go}</p></div><div class="shot">${photo(OPEN.qira, '(max-width:820px) 100vw, 42vw', 1)}</div><p class="s dim credit">${t('Photograph: Google', '摄影：Google')}</p></section>`;
  return `<section class="top prod${d.art || p.id === 'qasm-cloud' ? ' drawn' : ''}"><h1>${h}</h1><p class="lead">${T(d.s)}</p><p class="go">${go}</p>${d.art ? d.art() : p.id === 'qasm-cloud' ? circuit() : ''}</section>`; }
-// The circuit the QASM lab opens on, drawn in the same hand as the lab draws it.
+// The circuit the original QASM lab opens with, as a still drawing.
 function circuit() { const y = [26, 84], ket = (Y, i) => `<text class="q" x="0" y="${Y + 5}">q${i}</text><path class="bk" d="M38 ${Y - 10}v20M55 ${Y - 10}l5.4 10-5.4 10"/><text class="m" x="42" y="${Y + 5}">0</text><path d="M78 ${Y}H312"/>`, box = (x, Y) => `<rect class="p" x="${x - 21}" y="${Y - 20}" width="42" height="40"/>`;
  return `<svg class="ink big" viewBox="0 0 313 111" role="img" aria-label="${t('A circuit of two qubits: H, CX, and the measurement of both', '两 qubit 电路：H、CX 与测量')}">${y.map(ket).join('')}${box(126, y[0])}<text x="126" y="31.5" text-anchor="middle">H</text><path d="M196 26V84"/><circle class="f" cx="196" cy="26" r="5"/><circle class="p" cx="196" cy="84" r="13"/><path class="x" d="M183 84h26M196 71v26"/>${y.map(Y => box(266, Y) + `<path class="x" d="M255 ${Y + 7}a11 11 0 0 1 22 0M266 ${Y + 7}l7-14"/>`).join('')}</svg>`; }
 // The opening of a page: over a photograph, or as plain type.
