@@ -1,6 +1,6 @@
 {
   "name": "fieldquantum-website",
-  "version": "3.0.0",
+  "version": "5.0.0",
   "private": true,
   "description": "The FieldQuantum website: static files, no dependencies",
   "engines": { "node": ">=20" },

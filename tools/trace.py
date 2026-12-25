@@ -37,7 +37,7 @@ class P(HTMLParser):
     def handle_data(s, d):
         if not s.skip: s.buf += d
 seen = {}
-for f in sorted(glob.glob('dist/zh/*.html')):
+for f in sorted(glob.glob('dist/*.html')):
     p = P(); p.feed(open(f).read()); p.flush(); n = f.split('/')[-1]
     for kind, items in (('text', p.out), ('alt', p.attrs)):
         for x in items:

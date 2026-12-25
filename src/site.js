@@ -41,6 +41,39 @@
   /* The three photographs beside the company text travel at three speeds. */
   const trio = box => { const im = [...box.querySelectorAll('img')]; return () => { const r = box.getBoundingClientRect(); if (r.bottom < -80 || r.top > innerHeight + 80) return; const k = clamp((innerHeight - r.top) / (innerHeight + r.height)) - .5; im.forEach((x, i) => { x.style.transform = `scale(1.12) translateY(${(-k * [5, 9, 7][i]).toFixed(2)}%)`; }); }; };
 
+  /* The company's milestones, the way hands move over a clock turned inside out: a scale of days runs past a fixed line. The date on the line is
+     given in full, and the entries travel beside it. On an exact day the scale rises to one sharp peak; where the company names only a month or
+     a quarter it stays broad. Once the page rests, it settles on an entry. */
+  const story = root => {
+    const frame = root.querySelector('.frame'), c = root.querySelector('canvas'), x = c.getContext('2d'), list = root.querySelector('ol'), hold = root.querySelector('.now .hold'), text = hold.firstElementChild, small = root.querySelector('.now small');
+    const ev = [...list.children].map(e => ({ e, h: e.querySelector('h3'), m: e.querySelector('.more'), at: +e.dataset.at, from: +e.dataset.from, to: +e.dataset.to, now: e.dataset.now, q: e.dataset.q })), N = ev.length;
+    const name = new Intl.DateTimeFormat(zh() ? 'zh-CN' : 'en-US', { month: 'long', day: 'numeric', timeZone: 'UTC' }), month = k => zh() ? k % 12 + 1 + '月' : new Intl.DateTimeFormat('en-US', { month: innerWidth <= 820 ? 'short' : 'long', timeZone: 'UTC' }).format(new Date(Date.UTC(2026, k, 1))), date = d => new Date(Date.UTC(2026, 0, 1 + d));
+    const months = [...Array(12).keys()].map(k => [(Date.UTC(2026, k, 1) - Date.UTC(2026, 0, 1)) / 864e5, k]);
+    let H, W, thin, Y, T, step, all, left, pitch, dpr, said = '', way = 1, was = 0, finger = 0, wait = 0; root.classList.add('live');
+    const measure = () => { const s = getComputedStyle(frame), size = parseFloat(getComputedStyle(hold).fontSize); H = frame.clientHeight; W = frame.clientWidth; thin = W <= 820; left = thin ? 0 : parseFloat(getComputedStyle(root.querySelector('h2')).left);
+      Y = thin ? clamp(H * .27, 168, 250) : H * .45; T = thin ? Y + size * .62 + 22 : Y; frame.style.setProperty('--line-y', Y + 'px'); step = H * (thin ? .5 : .54); pitch = thin ? 8 : 11; let g = 0;
+      for (const v of ev) { v.th = v.h.offsetHeight; v.lh = parseFloat(getComputedStyle(v.h).lineHeight); v.mh = v.m.offsetHeight; v.over = Math.max(0, T + (thin ? 0 : -v.lh / 2) + v.th + v.mh + (thin ? 18 : 40) - H); v.pos = g; g += v.over + step; } all = g - step; root.style.height = H + all + 'px';
+      dpr = Math.min(devicePixelRatio || 1, 2); c.width = c.clientWidth * dpr; c.height = H * dpr; };
+    /* where the page stands: the number of the entry, with the way to the next one as its fraction, and how far a long entry is scrolled */
+    const place = g => { let i = 0; while (i < N - 1 && g >= ev[i + 1].pos) i++; const v = ev[i], over = clamp(g - v.pos, 0, v.over); return [i, i < N - 1 ? clamp((g - v.pos - v.over) / step) : 0, over]; };
+    const scale = (D, near, r) => { const w = c.width / dpr; x.setTransform(dpr, 0, 0, dpr, 0, 0); x.clearRect(0, 0, w, H); const v = ev[r], a = Math.floor(D - Y / pitch) - 1, b = Math.ceil(D + (H - Y) / pitch) + 1, long = thin ? 27 : 60, base = thin ? 8 : 15, end = ev[N - 1].to, len = {};   /* past the last entry the scale fades out */
+      for (let d = Math.max(a, 0); d <= Math.min(b, end + 26); d++) { const y = Y + (d - D) * pitch, u = (y - Y) / 74, soft = v.to - v.from > 60, on = d >= v.from && d <= v.to ? 1 : 0, peak = on * (soft ? Math.exp(-u * u / 7) * .62 : v.to - v.from > 5 ? .62 : 1), hump = .42 * Math.exp(-u * u), k = mix(hump, peak, near), first = months.some(m => m[0] === d), mark = ev.some(e => e.to - e.from < 5 && d >= e.from && d <= e.to);
+        const l = len[d] = Math.max(base * (first ? 1.8 : 1), base + k * (long - base)), hot = mark ? 1 : on * near; x.globalAlpha = (hot ? mix(.3 + .4 * k, 1, mark ? 1 : near * .9) : clamp(.34 + (first ? .36 : 0) + .6 * k)) * clamp((end + 27 - d) / 24); x.fillStyle = hot ? '#fa5502' : '#f2f2ef'; x.fillRect(left, Math.round(y * dpr) / dpr, l, mark || first ? 1.5 : 1); }
+      x.font = `${thin ? 14 : 16}px ${getComputedStyle(text).fontFamily}`; x.textBaseline = 'middle'; x.fillStyle = '#f2f2ef'; for (const [d, n] of months) { const y = Y + (d - D) * pitch; if (!(d in len) || d > end) continue; x.globalAlpha = .62 * clamp((Math.abs(y - Y) - (thin ? 44 : 84)) / 60); x.fillText(month(n), left + len[d] + (thin ? 7 : 12), y + 1); } };
+    const draw = () => { const g = -root.getBoundingClientRect().top; if (g < -H || g > all + H) return; const [i, k0, over] = place(clamp(g, 0, all)), k = ease(k0), f = i + k, r = Math.round(f), D = i < N - 1 ? mix(ev[i].at, ev[i + 1].at, k) : ev[i].at, near = ease(clamp(1 - Math.abs(f - r) / .3)); let y = 0; const top = [];
+      for (let j = 0; j < N; j++) { const v = ev[j], d = Math.abs(f - j), s = mix(thin ? .8 : .7, 1, ease(clamp(1 - d))), o = ease(clamp(1 - d / .62)); v.s = s; v.o = o; top.push([y, v.lh * s / 2]); y += v.th * s + o * v.mh + (thin ? 20 : mix(18, 34, o)); }
+      const mid = j => top[j][0] + (thin ? 0 : top[j][1]), at = i < N - 1 ? mix(mid(i) + over, mid(i + 1), k) : mid(i) + over;
+      ev.forEach((v, j) => { const past = f - j; v.e.style.transform = `translate3d(0,${(T + top[j][0] - at).toFixed(1)}px,0)`; v.h.style.transform = `scale(${v.s.toFixed(4)})`; v.h.style.opacity = (mix(.34, 1, ease(clamp(1 - Math.abs(past)))) * (thin && past > 0 ? clamp(1 - past * 1.7) : 1)).toFixed(3); v.m.style.transform = `translate3d(0,${(v.th * v.s + (1 - v.o) * 16).toFixed(1)}px,0)`; v.m.style.opacity = ease(clamp(1 - Math.abs(past) / .32)).toFixed(3); v.m.style.pointerEvents = Math.abs(past) < .3 ? '' : 'none'; });
+      const day = Math.round(D), tell = Math.abs(f - r) < .16 ? ev[r].now : name.format(date(day)); if (tell !== said) { text.textContent = said = tell; text.style.marginRight = /[月日底]$/.test(tell) ? '-.13em' : ''; } const q = Math.abs(f - r) < .16 ? ev[r].q : `2026 Q${1 + Math.floor(date(day).getUTCMonth() / 3)}`; if (small.textContent !== q) small.textContent = q;
+      hold.style.setProperty('--part', (1 - near).toFixed(3)); scale(D, near, r); };
+    /* the page comes to rest on the next entry in the direction of the scroll */
+    const settle = () => { if (finger) return; const y0 = scrollY + root.getBoundingClientRect().top, g = scrollY - y0; if (g <= 0 || g >= all) return; const [i, k] = place(g); if (!k) return; const to = (way > 0 ? k > .06 : k > .94) ? ev[i + 1].pos : ev[i].pos + ev[i].over; if (Math.abs(to - g) > 1) go(to); };
+    const go = to => { const y = Math.round(scrollY + root.getBoundingClientRect().top + to); lenis ? lenis.scrollTo(y, { duration: clamp(Math.abs(y - scrollY) / 700, .45, 1.1), easing: t => 1 - (1 - t) ** 4 }) : scrollTo({ top: y, behavior: 'smooth' }); };
+    on(window, 'scroll', () => { if (scrollY !== was) way = scrollY > was ? 1 : -1; was = scrollY; clearTimeout(wait); wait = setTimeout(settle, 130); }, { passive: true }); on(window, 'touchstart', () => { finger = 1; }, { passive: true }); for (const n of ['touchend', 'touchcancel']) on(window, n, () => { finger = 0; clearTimeout(wait); wait = setTimeout(settle, 130); }, { passive: true });
+    ev.forEach((v, j) => { on(v.e, 'click', e => { if (!e.target.closest('.more')) go(v.pos); }); on(v.e, 'focusin', () => go(v.pos)); });
+    let live = 1; const again = () => { if (live) { measure(); draw(); } }; on(window, 'resize', again); document.fonts?.ready.then(again); stop.push(() => { live = 0; clearTimeout(wait); }); measure(); window.__fq.history = { go: j => jump(scrollY + root.getBoundingClientRect().top + ev[j].pos, 1), n: N }; return draw;
+  };
+
   /* An opening photograph comes a little closer as you leave it. */
   const push = box => { const img = box.querySelector('img'); return () => { const k = clamp(scrollY / box.offsetHeight); if (k < 1) img.style.transform = `scale(${(1 + .14 * ease(k)).toFixed(4)})`; }; };
 
@@ -59,114 +92,18 @@
   const tabs = root => { const t = [...root.querySelectorAll('[role=tab]')], show = i => { t.forEach((b, k) => { b.setAttribute('aria-selected', k === i); b.tabIndex = k === i ? 0 : -1; document.getElementById(b.getAttribute('aria-controls')).hidden = k !== i; }); };
     t.forEach((b, i) => { on(b, 'click', () => show(i)); on(b, 'keydown', e => { const n = { ArrowDown: i + 1, ArrowRight: i + 1, ArrowUp: i - 1, ArrowLeft: i - 1, Home: 0, End: t.length - 1 }[e.key]; if (n === undefined) return; e.preventDefault(); const k = (n + t.length) % t.length; show(k); t[k].focus(); }); }); };
 
-  /* The header steps aside on the way down and returns on the way up. */
+  /* The header lies on the top of the page and scrolls away with it. On a small screen it opens into the menu. */
   const header = () => {
-    const el = document.querySelector('.bar'), nav = el.querySelector('nav'), b = el.querySelector('.burger'); let last = scrollY;
+    const el = document.querySelector('.bar'), nav = el.querySelector('nav'), b = el.querySelector('.burger'); 
     const set = v => { el.classList.toggle('open', v); b.setAttribute('aria-expanded', v); b.textContent = v ? (zh() ? '关闭' : 'Close') : (zh() ? '菜单' : 'Menu'); v ? lenis?.stop() : lenis?.start(); document.documentElement.style.overflow = v ? 'hidden' : ''; for (const x of document.querySelectorAll('main,footer')) x.inert = v; };
-    on(b, 'click', () => set(!el.classList.contains('open'))); on(document, 'keydown', e => { if (e.key === 'Escape' && el.classList.contains('open')) { set(false); b.focus(); } }); on(el, 'focusin', () => el.classList.remove('away')); on(nav, 'click', e => { if (e.target.closest('a')) set(false); }); on(matchMedia('(min-width: 1101px)'), 'change', () => set(false));
+    on(b, 'click', () => set(!el.classList.contains('open'))); on(document, 'keydown', e => { if (e.key === 'Escape' && el.classList.contains('open')) { set(false); b.focus(); } }); on(nav, 'click', e => { if (e.target.closest('a')) set(false); }); on(matchMedia('(min-width: 1101px)'), 'change', () => set(false));
     stop.push(() => { document.documentElement.style.overflow = ''; });
-    return () => { const y = scrollY; el.classList.toggle('solid', y > 40); if (Math.abs(y - last) > 6) { el.classList.toggle('away', y > last && y > 160 && !el.classList.contains('open') && !nav.contains(document.activeElement)); last = y; } };
   };
 
   /* The list of news shows one kind at a time. A link such as news.html#research opens it with that kind chosen. */
   let aim = location.hash.slice(1);
   const filter = root => { const b = [...root.querySelectorAll('button')], li = [...root.parentElement.querySelectorAll('.news > li')], show = x => { b.forEach(y => y.setAttribute('aria-pressed', y === x)); li.forEach(l => { l.hidden = !!x.dataset.k && l.dataset.cat !== x.dataset.k; }); };
     const to = () => { const x = aim && b.find(y => y.id === aim); if (x) show(x); }; b.forEach(x => on(x, 'click', () => show(x))); on(window, 'hashchange', () => { aim = location.hash.slice(1); to(); }); to(); };
-
-  /* A small OpenQASM 2.0 interpreter and state-vector simulator. */
-  const angle = src => {
-    const tk = src.match(/\d*\.?\d+(?:e[-+]?\d+)?|pi|[-+*/()]/gi) || []; if (tk.join('') !== src.replace(/\s/g, '')) throw src; let i = 0;
-    const atom = () => { const x = tk[i++]; if (x === '-') return -atom(); if (x === '+') return atom(); if (x === '(') { const v = sum(); if (tk[i++] !== ')') throw src; return v; } if (x === 'pi') return Math.PI; if (!x || isNaN(x)) throw src; return +x; };
-    const prod = () => { let v = atom(); while (tk[i] === '*' || tk[i] === '/') v = tk[i++] === '*' ? v * atom() : v / atom(); return v; };
-    const sum = () => { let v = prod(); while (tk[i] === '+' || tk[i] === '-') v = tk[i++] === '+' ? v + prod() : v - prod(); return v; };
-    const v = sum(); if (i !== tk.length || !isFinite(v)) throw src; return v;
-  };
-  const say = (en, cn) => new Error(zh() ? cn : en);
-  /* Every gate of the original palette: how many qubits, how many angles, the name on the drawing. */
-  const GATES = { id: [1, 0, 'I'], h: [1], x: [1], y: [1], z: [1], s: [1], sdg: [1, 0, 'S†'], sx: [1, 0, '√X'], sxdg: [1, 0, '√X†'], t: [1], tdg: [1, 0, 'T†'], rx: [1, 1, 'Rx'], ry: [1, 1, 'Ry'], rz: [1, 1, 'Rz'], u: [1, 3], cx: [2], cy: [2, 0, 'Y'], cz: [2], swap: [2], iswap: [2, 0, 'iSW'], ecr: [2, 0, 'ECR'], rxx: [2, 1, 'Rxx'], ryy: [2, 1, 'Ryy'], rzz: [2, 1, 'Rzz'], ccx: [3], ccz: [3] };
-  /* Read line by line, as in the original lab, and with its messages: the number of the line, then what is wrong with it. */
-  const parse = text => {
-    let n = 0, reg = '', at = 0; const ops = [], read = new Set(), no = (en, cn) => { throw say(`Line ${at}: ${en}`, `第 ${at} 行：${cn}`); };
-    const wire = x => { x = x.trim(); if (x === reg) return -1; const k = x.match(/^(\w+) ?\[ ?(\d+) ?\]$/); if (!k || k[1] !== reg || +k[2] >= n) no(`invalid qubit reference: ${x}`, `无效 qubit 引用：${x}`); return +k[2]; };
-    for (let l of text.split('\n')) { at++; l = l.replace(/(\/\/|#).*/, '').trim(); if (!l) continue; if (!l.endsWith(';')) no(`missing semicolon at the end of the line: ${l}`, `缺少行末分号：${l}`);
-      for (let s of l.split(';')) {
-        s = s.trim().replace(/\s+/g, ' '); if (!s || /^(OPENQASM|include|creg)\b/i.test(s)) continue;
-        let m = s.match(/^qreg (\w+) ?\[ ?(\d+) ?\]$/i);
-        if (m) { if (n) no('one qreg is supported here', '此处仅支持一个 qreg'); if (+m[2] < 1 || +m[2] > 16) no('number of qubits: 1–16', 'qubit 数量：1–16'); n = +m[2]; reg = m[1]; continue; }
-        if (!n) no('the qubits come first, for example qreg q[2];', '请先声明 qubit，例如 qreg q[2];');
-        m = s.match(/^measure (\w+(?: ?\[ ?\d+ ?\])?)(?: ?-> ?\w+ ?(?:\[ ?(\d+) ?\])?)?$/i);
-        if (m) { const w = wire(m[1]); for (const k of w < 0 ? Array(n).keys() : [w]) { read.add(k); ops.push({ g: 'measure', a: [], q: [k], c: w < 0 || !m[2] ? k : +m[2] }); } continue; }
-        m = s.match(/^barrier (.+)$/i); if (m) { ops.push({ g: 'barrier', a: [], q: m[1].split(',').map(wire).flatMap(k => k < 0 ? [...Array(n).keys()] : [k]) }); continue; }
-        m = s.match(/^([a-z_]\w*)(?: ?\((.*)\) ?| )(.+)$/i); if (!m) no(`unrecognized statement: ${s}`, `无法识别的语句：${s}`);
-        const name = m[1], g = name.toLowerCase(), [need, turns = 0] = GATES[g] || no(`unknown gate “${name}”`, `未知门“${name}”`), given = (m[2] || '').split(',').map(x => x.trim()).filter(Boolean);
-        if (!turns && m[2] !== undefined) no(`gate ${name} takes no parameters`, `门 ${name} 不接受参数`);
-        if (given.length !== turns) no(`gate ${name} needs ${turns} parameter${turns > 1 ? 's' : ''}, ${given.length ? given.length + ' given' : 'none given'}`, `门 ${name} 需要 ${turns} 个参数，${given.length ? `提供了 ${given.length} 个` : '没提供'}`);
-        const a = given.map(x => { try { return angle(x); } catch { no(`invalid angle expression: ${x}`, `无效的角度表达式：${x}`); } }), q = m[3].split(',').map(wire);
-        if (q.length !== need) no(`gate ${name} needs ${need} qubit${need > 1 ? 's' : ''}, ${q.length} given`, `门 ${name} 需要 ${need} 个 qubit，提供了 ${q.length} 个`);
-        if (need > 1 && (q.includes(-1) || new Set(q).size !== need)) no(`gate ${name} needs ${need} different qubits`, `门 ${name} 需要 ${need} 个不同的 qubit`);
-        if (q.some(k => k < 0 ? read.size : read.has(k))) no('measure after the last gate here', '此处请在最后一个量子门之后测量');
-        /* the angles as they are written under the gate */
-        const w = given.map(x => x.replace(/ ?\*? ?pi/gi, 'π').replace(/-/g, '−').replace(/(\.\d\d)\d+/g, '$1')).join(', ');
-        for (const k of q[0] === -1 ? Array(n).keys() : [0]) ops.push({ g, a, w: w.length > 13 ? w.slice(0, 12) + '…' : w, q: q[0] === -1 ? [k] : q });
-        if (ops.length > 400) no('at most 400 gates here', '此处最多 400 个量子门');
-      } }
-    at++; if (!n) no('the qubits are missing, for example qreg q[2];', '请先声明 qubit，例如 qreg q[2];'); return { n, ops, reg };
-  };
-  const simulate = ({ n, ops }) => {
-    const D = 1 << n, re = new Float64Array(D), im = new Float64Array(D); re[0] = 1; const r = Math.SQRT1_2;
-    const one = (q, m, ctl = 0) => { const b = 1 << q; for (let i = 0; i < D; i++) if (!(i & b) && (i & ctl) === ctl) { const j = i | b, a = re[i], c = im[i], d = re[j], e = im[j];
-      re[i] = m[0] * a - m[1] * c + m[2] * d - m[3] * e; im[i] = m[0] * c + m[1] * a + m[2] * e + m[3] * d; re[j] = m[4] * a - m[5] * c + m[6] * d - m[7] * e; im[j] = m[4] * c + m[5] * a + m[6] * e + m[7] * d; } };
-    const X = [0, 0, 1, 0, 1, 0, 0, 0], Y = [0, 0, 0, -1, 0, 1, 0, 0], ph = f => [1, 0, 0, 0, 0, 0, Math.cos(f), Math.sin(f)], P = Math.PI, H = [r, 0, r, 0, r, 0, -r, 0];
-    const rot = (g, a) => { const c = Math.cos(a / 2), s = Math.sin(a / 2); return { rx: [c, 0, 0, -s, 0, -s, c, 0], ry: [c, 0, -s, 0, s, 0, c, 0], rz: [c, -s, 0, 0, 0, 0, c, s] }[g]; }, half = f => [.5, f * .5, .5, -f * .5, .5, -f * .5, .5, f * .5];
-    /* exp(−i a/2 · ZZ), and the same turned into XX and YY by a change of basis on both qubits */
-    const zz = (p, q, a) => { one(q, X, 1 << p); one(q, rot('rz', a)); one(q, X, 1 << p); }, both = (p, q, M) => { one(p, M); one(q, M); }, xx = (p, q, a) => { both(p, q, H); zz(p, q, a); both(p, q, H); }, yy = (p, q, a) => { both(p, q, rot('rx', P / 2)); zz(p, q, a); both(p, q, rot('rx', -P / 2)); };
-    for (const { g, a: [a, f, l], q } of ops) { if (g === 'measure' || g === 'barrier') continue; const [p, k, m] = q, c = Math.cos(a / 2), s = Math.sin(a / 2);
-      const M = { id: ph(0), h: H, x: X, y: Y, z: ph(P), s: ph(P / 2), sdg: ph(-P / 2), t: ph(P / 4), tdg: ph(-P / 4), sx: half(1), sxdg: half(-1), u: [c, 0, -Math.cos(l) * s, -Math.sin(l) * s, Math.cos(f) * s, Math.sin(f) * s, Math.cos(f + l) * c, Math.sin(f + l) * c] }[g] || rot(g, a);
-      if (M) one(p, M); else if (g === 'swap') { one(k, X, 1 << p); one(p, X, 1 << k); one(k, X, 1 << p); } else if (g === 'iswap') { xx(p, k, -P / 2); yy(p, k, -P / 2); }
-      else if (g === 'ecr') { one(p, X); one(k, rot('rx', P / 2), 1 << p); one(p, X); one(k, rot('rx', -P / 2), 1 << p); one(p, X); }
-      else if (g === 'rxx') xx(p, k, a); else if (g === 'ryy') yy(p, k, a); else if (g === 'rzz') zz(p, k, a);
-      else if (q.length === 3) one(m, g === 'ccx' ? X : ph(P), 1 << p | 1 << k); else one(k, { cx: X, cy: Y, cz: ph(P) }[g], 1 << p); }
-    return Array.from(re, (v, i) => v * v + im[i] * im[i]);
-  };
-  Object.assign(window.__fq, { parse, simulate });
-  const wires = ({ n, ops }) => {
-    const free = Array(n).fill(0), X0 = 118, DX = 62, DY = 58; let o = '', cols = 0; const y = q => 26 + q * DY;
-    for (const { g, q, w } of ops) { const lo = Math.min(...q), hi = Math.max(...q); let c = 0; for (let i = lo; i <= hi; i++) c = Math.max(c, free[i]); for (let i = lo; i <= hi; i++) free[i] = c + 1; cols = Math.max(cols, c + 1);
-      const x = X0 + c * DX; if (g === 'barrier') { o += `<path stroke-dasharray="3 5" d="M${x} ${y(lo) - 26}V${y(hi) + 26}"/>`; continue; } if (q.length > 1) o += `<path d="M${x} ${y(lo)}V${y(hi)}"/>`; if (w) o += `<text class="turn" x="${x}" y="${y(hi) + 33}" text-anchor="middle">(${w})</text>`;
-      q.forEach((k, i) => { const last = i === q.length - 1, Y = y(k), solo = /^(iswap|ecr|r..)$/.test(g);
-        if (g === 'swap') o += `<path class="x" d="M${x - 7} ${Y - 7}l14 14m0-14l-14 14"/>`; else if (q.length > 1 && !solo && (!last || g === 'cz' || g === 'ccz')) o += `<circle class="f" cx="${x}" cy="${Y}" r="5"/>`;
-        else if (last && (g === 'cx' || g === 'ccx')) o += `<circle class="p" cx="${x}" cy="${Y}" r="13"/><path class="x" d="M${x - 13} ${Y}h26M${x} ${Y - 13}v26"/>`;
-        /* the two qubits of ECR play different parts, so its boxes are numbered */
-        else o += `<rect class="p" x="${x - 21}" y="${Y - 20}" width="42" height="40"/>` + (g === 'measure' ? `<path class="x" d="M${x - 11} ${Y + 7}a11 11 0 0 1 22 0M${x} ${Y + 7}l7-14"/>` : `<text x="${x}" y="${Y + 5.5}" text-anchor="middle">${GATES[g][2] || g.toUpperCase()}</text>${g === 'ecr' ? `<text class="turn" x="${x - 17}" y="${Y - 8}">${i}</text>` : ''}`); }); }
-    const W = X0 + Math.max(cols, 3) * DX - DX / 2 + 8, H = (n - 1) * DY + 66; let w = ''; for (let i = 0; i < n; i++) w += `<text class="q" x="0" y="${y(i) + 5}">q${i}</text><path class="bk" d="M38 ${y(i) - 10}v20M55 ${y(i) - 10}l5.4 10-5.4 10"/><text class="m" x="42" y="${y(i) + 5}">0</text><path d="M78 ${y(i)}H${W}"/>`;
-    return `<svg class="ink" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" aria-hidden="true">${w}${o}</svg>`;
-  };
-  const lab = root => {
-    const q = s => root.querySelector(s), box = q('textarea'), wire = q('.wire'), bars = q('.bars'), err = q('.err'), order = q('.order'), out = q('.out'), keys = [...root.querySelectorAll('[data-gate]')], small = document.createElement('p'); let wait = 0; stop.push(() => clearTimeout(wait));
-    /* while a line is only half typed, the last whole circuit stays in view, faded, and the message holds back for a moment */
-    const run = now => { clearTimeout(wait); let c; try { c = parse(box.value); } catch (e) { out.classList.add('stale'); const tell = () => { err.textContent = e.message; }; now === 1 ? tell() : wait = setTimeout(tell, 700); return; }
-      out.classList.remove('stale'); err.textContent = ''; wire.innerHTML = wires(c); for (const k of keys) if (k.dataset.gate === 'measure') k.disabled = c.ops.some(o => o.g === 'measure');
-      /* only what is measured is shown, written in the order of the classical bits, highest first; without a measurement, every qubit */
-      const got = new Map(c.ops.filter(o => o.g === 'measure').map(o => [o.c, o.q[0]])), bits = got.size ? [...got].sort((a, b) => b[0] - a[0]).map(b => b[1]) : [...Array(c.n).keys()].reverse(), p = Array(2 ** bits.length).fill(0);
-      simulate(c).forEach((v, i) => { let j = 0; for (const b of bits) j = j * 2 + (i >> b & 1); p[j] += v; });
-      const all = p.map((v, i) => [v, i]), some = all.filter(x => x[0] > 5e-7);
-      /* up to three qubits every outcome has its row; beyond that, the eight likeliest */
-      const top = bits.length < 4 ? all : some.sort((a, b) => b[0] - a[0]).slice(0, 8).sort((a, b) => a[1] - b[1]); small.remove(); order.hidden = false; order.textContent = bits.length < 5 ? bits.map(b => 'q' + b).join('') : `q${bits[0]}…q${bits.at(-1)}`;
-      while (bars.children.length > top.length) bars.lastChild.remove(); while (bars.children.length < top.length) bars.insertAdjacentHTML('beforeend', '<div><b class="ket"></b><span><i style="width:0"></i></span><span></span></div>');
-      top.forEach(([v, i], k) => { const d = bars.children[k], w = (v * 100).toFixed(1) + '%'; d.className = v > 5e-7 ? '' : 'nil'; d.children[0].textContent = i.toString(2).padStart(bits.length, '0'); d.children[1].firstChild.getBoundingClientRect(); d.children[1].firstChild.style.width = v * 100 + '%'; d.children[2].textContent = w; });
-      if (some.length > 8) { small.textContent = zh() ? `显示概率最高的 8 个结果，共 ${some.length} 个` : `The 8 likeliest of ${some.length} outcomes`; bars.after(small); small.className = 's dim'; } };
-    /* a gate from the palette goes in before the measurement, on the first qubits; the register grows if the gate needs more of them */
-    for (const b of keys) on(b, 'click', () => { const g = b.dataset.gate; if (!g) { box.value = 'OPENQASM 2.0;\ninclude "qelib1.inc";\nqreg q[2];\ncreg c[2];'; return run(); }
-      let c; try { c = parse(box.value); } catch { run(1); return box.focus(); }
-      const [need, turns = 0] = GATES[g] || [c.n]; let t = box.value; if (need > c.n) t = t.replace(/\b(qreg|creg) (\w+) ?\[\d+\]/g, `$1 $2[${need}]`);
-      const line = g === 'measure' ? `measure ${c.reg} -> ${(t.match(/^\s*creg (\w+)/m) || [, 'c'])[1]};` : `${g}${turns ? `(${['pi/2', '0', 'pi'].slice(0, turns).join(', ')})` : ''} ${g === 'barrier' ? c.reg : Array.from({ length: need }, (_, i) => `${c.reg}[${i}]`).join(', ')};`;
-      const at = t.search(/^\s*measure\b/m); box.value = at < 0 ? t.replace(/\s*$/, '\n') + line : t.slice(0, at).replace(/\s*$/, '\n') + line + '\n' + t.slice(at).replace(/^\s+/, ''); run(); });
-    /* the circuit writes itself once, line by line, when it comes into view; a click or a key puts the whole of it there at once */
-    let left = still.matches ? [] : box.value.split('\n').slice(4), t = 0; const over = typed => { clearTimeout(t); if (!left.length) return; if (typed !== 1) box.value += '\n' + left.join('\n'); left = []; bars.removeAttribute('aria-live'); if (typed !== 1) run(); };
-    const next = () => { box.value += '\n' + left.shift(); run(); if (left.length) t = setTimeout(next, 700); else bars.removeAttribute('aria-live'); };
-    if (left.length) { box.value = box.value.split('\n').slice(0, 4).join('\n'); bars.setAttribute('aria-live', 'off'); const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { io.disconnect(); t = setTimeout(next, 500); } }, { threshold: .6 }); io.observe(out); stop.push(() => { io.disconnect(); clearTimeout(t); }); for (const n of ['pointerdown', 'focusin', 'keydown']) on(root, n, over); }
-    on(box, 'input', () => { over(1); run(); }); run();
-  };
 
   const chart = root => { const tip = root.querySelector('.tip'), pts = [...root.querySelectorAll('.pt')];
     const near = e => { let best = null, d = 44; for (const c of pts) { const r = c.getBoundingClientRect(); if (!r.width) continue; const k = Math.hypot(r.left + r.width / 2 - e.clientX, r.top + r.height / 2 - e.clientY); if (k <= d) { d = k; best = c; } } best ? tell(best) : tip.hidden = true; };
@@ -176,16 +113,16 @@
       on(g, 'keydown', e => { const d = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key]; if (!d) return; e.preventDefault(); i = (i + d + mine.length) % mine.length; tell(mine[i]); }); } };
 
   const start = () => {
-    const $ = s => [...document.querySelectorAll(s)], fs = [header()], move = !still.matches;
+    const $ = s => [...document.querySelectorAll(s)], fs = [], move = !still.matches;
     if (move && window.Lenis && document.body.classList.contains('over')) { lenis = new Lenis({ lerp: .1, wheelMultiplier: 1, autoRaf: true }); stop.push(() => { lenis.destroy(); lenis = null; }); }
-    if (move) { $('[data-hero]').forEach(r => fs.push(hero(r))); $('[data-drift]').forEach(r => fs.push(drift(r))); $('[data-push]').forEach(r => fs.push(push(r))); $('[data-trio]').forEach(r => fs.push(trio(r))); first();
+    if (move) { $('[data-hero]').forEach(r => fs.push(hero(r))); $('[data-drift]').forEach(r => fs.push(drift(r))); $('[data-push]').forEach(r => fs.push(push(r))); $('[data-trio]').forEach(r => fs.push(trio(r))); if (innerHeight > 460) $('[data-time]').forEach(r => fs.push(story(r))); first();
       const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting || e.boundingClientRect.top < 0) { e.target.classList.add('seen'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -10% 0px' });
       $('[data-in]').forEach(x => io.observe(x)); stop.push(() => io.disconnect()); }
     const base = document.querySelector('script[src*="site.js"]')?.src.replace(/site\.js.*/, '') || '';
     const drawn = () => window.fqCloud ? 0 : window.__fqDrawn ||= new Promise((ok, no) => { const s = document.createElement('script'); s.src = base + 'drawings.js'; s.onload = ok; s.onerror = no; document.head.append(s); });
     $('[data-cloud]').forEach(r => fs.push(turn(r, async c => (await drawn(), fqCloud(c, base + 'field.bin')), { name: 'cloud', spin: .5, sweep: .9, tilt: 1.02, lean: -.7, lo: 0, hi: 1.5 }))); $('[data-crystal]').forEach(r => fs.push(turn(r, async c => (await drawn(), fqCrystal(c)), { name: 'crystal', spin: .16, sweep: .62, tilt: .36, lean: -.3, lo: -1.4, hi: 1.4 })));
-    clock(fs);
-    $('[data-tabs]').forEach(tabs); $('[data-lab]').forEach(lab); $('[data-filter]').forEach(filter); $('[data-chart]').forEach(chart);
+    header(); clock(fs);
+    $('[data-tabs]').forEach(tabs); $('[data-filter]').forEach(filter); $('[data-chart]').forEach(chart);
   };
   on(document, 'click', e => { const a = e.target.closest?.('a[href^="#"]'); if (!a || e.defaultPrevented) return; const el = document.getElementById(a.getAttribute('href').slice(1)); if (!el) return; e.preventDefault(); jump(el.getBoundingClientRect().top + scrollY); el.setAttribute('tabindex', '-1'); el.focus({ preventScroll: true }); if (!one && self === top) history.replaceState(null, '', a.getAttribute('href')); }); stop = [];
 
@@ -193,7 +130,7 @@
   if (one || self !== top) {
     let here = one ? 'https://preview.invalid/index.html' : location.href.split('#')[0]; const home = here;
     const go = async (url, hash, back) => {
-      let html; if (one) { const f = new URL(url).pathname.slice(1); html = one.pages[f] || one.pages[(/^zh\//.test(f) ? 'zh/' : '') + '404.html']; } else { const res = await fetch(url); if (!res.ok) throw res.status; html = await res.text(); }
+      let html; if (one) { const f = new URL(url).pathname.slice(1); html = one.pages[f] || one.pages[(/^en\//.test(f) ? 'en/' : '') + '404.html']; } else { const res = await fetch(url); if (!res.ok) throw res.status; html = await res.text(); }
       const doc = new DOMParser().parseFromString(html, 'text/html');
       if (!one) doc.querySelectorAll('img,source').forEach(i => { for (const a of ['src', 'srcset']) if (i.hasAttribute(a)) i.setAttribute(a, i.getAttribute(a).replace(/(^|, )(\S+)/g, (_, c, u) => c + new URL(u, url).href)); });
       const swap = () => { stop.forEach(f => f()); stop = []; document.title = doc.title; document.documentElement.lang = doc.documentElement.lang; document.body.lang = doc.body.lang; document.body.className = doc.body.className; document.body.replaceChildren(...doc.body.childNodes); here = url; aim = hash || ''; if (!back) { try { history.pushState({ url, hash }, ''); } catch {} } scrollTo(0, 0); start(); const el = hash && document.getElementById(hash); if (el) jump(el.getBoundingClientRect().top + scrollY, 1); };

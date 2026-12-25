@@ -1,7 +1,7 @@
-// Builds the site into dist/: every page in English and Chinese.  node build.mjs
+// Builds the site into dist/: every page in Chinese, and in English under en/.  node build.mjs
 import fs from 'node:fs'; import { execFileSync } from 'node:child_process';
 import { L, setL, t, LIVE, products, layers, industries, values, milestones, news } from './content.mjs';
-import { T, photo, btn, pair, txt, time, lines, lis, rows, sec, bench, trio, ALT } from './lib.mjs';
+import { T, photo, btn, pair, txt, time, lines, lis, rows, sec, trio, ALT } from './lib.mjs';
 import { pages, roles, benefits, why, api } from './detail.mjs';
 
 // A phrase that is never broken in two while the line has room for it.
@@ -20,22 +20,21 @@ const P = {
 index: () => ({ home: 1, photo: 1, title: t('FieldQuantum: quantum computing, AI, and high-performance computing', '量坤 FieldQuantum — 量子计算 · AI · 高性能计算'), desc: t('FieldQuantum joins quantum computing, AI, and high-performance computing in a heterogeneous intelligent computing platform for research and industry.', '量坤科技融合量子计算、人工智能与高性能计算，为科学研究与工业研发提供异构智能计算平台和解决方案。'), main: `
 <section class="hero" data-hero>
  <div class="stage">${photo('lab', '162vw', 1)}${HALVES}<div class="veil"></div>
-  <div class="say"><h1>Quantum AI for Science</h1><p class="big">${t('FieldQuantum joins quantum computing, AI, and <span class="k">high-performance</span> computing in one heterogeneous intelligent computing platform, making once intractable research problems solvable, fast, and industrially scalable, and driving major <span class="nb">change in industry.</span>', K('量坤科技以「量子 × AI × HPC」', '异构智能计算平台，', '让原本「难以求解」的', '重大科研问题', '变得可解、', '可快解、', '可产业化，', '推动产业重大变革。'))}</p><p class="go">${pair('', ['#products', t('Explore products', '体验产品')], ['contact.html', t('Contact our team', '联系团队')])}</p></div>
+  <div class="say">${t('<h1>Quantum AI for Science</h1><p class="big">FieldQuantum joins quantum computing, AI, and <span class="k">high-performance</span> computing in one heterogeneous intelligent computing platform, making once intractable research problems solvable, fast, and industrially scalable, and driving major <span class="nb">change in industry.</span></p>', `<h1 class="big">${K('量坤科技以「量子 × AI × HPC」', '异构智能计算平台，', '让原本「难以求解」的', '重大科研问题', '变得可解、', '可快解、', '可产业化，', '推动产业重大变革。')}</h1>`)}<p class="go">${pair('', ['#products', t('Explore products', '体验产品')], ['contact.html', t('Contact our team', '联系团队')])}</p></div>
   <h2 class="claim t1">${lines(t(['Break the precision ceiling with quantum', 'Reshape&nbsp;efficiency with AI'], ['以量子突破精度天花板', '以 AI 重塑效率边界']))}</h2></div>
 </section>
 <section class="sec"><div class="g"><h2 class="full slim">${t(K('Three-layer architecture,', 'reconstructing scientific computing'), K('三层技术架构，', '重构科研计算范式'))}</h2></div>
  <div class="shot band" data-drift>${photo('chip', '112vw')}</div>
  <div class="g under"><h3 class="a">${T(layers[0].h)}</h3><p class="lead">${T(layers[0].p)}</p></div></section>
-<section class="sec g"><h3 class="a">${T(layers[1].h)}</h3><p class="lead">${T(layers[1].p)}</p>
+<section class="sec g layer"><h3 class="a">${T(layers[1].h)}</h3><p class="lead">${T(layers[1].p)}</p>
  <p class="full feat"><span class="lead">${T(layers[1].feat[0])}</span> <b class="dim">${T(layers[1].feat[1])}</b> <b>${T(layers[1].feat[2])}</b>${T(layers[1].feat[3]) ? ` <span class="lead">${T(layers[1].feat[3])}</span>` : ''}</p></section>
-<section class="sec"><div class="g"><h3 class="a">${T(layers[2].h)}</h3><p class="lead">${T(layers[2].p)}</p></div>
- <div class="g under"><div class="full">${bench()}<p class="under-lab"><span>${t('Edit and explore quantum circuits in the QASM lab.', '在 QASM 实验室编辑与探索量子电路。')}</span>${txt('qasm-cloud.html', t('About QASM Cloud', '了解乾坤云'))}</p></div></div></section>
+<section class="sec g layer"><h3 class="a">${T(layers[2].h)}</h3><p class="lead">${T(layers[2].p)}</p></section>
+<section class="sec about"><div class="pics">${trio()}</div><div class="words"><div><h2>${t('Reshaping scientific research with quantum intelligence', '以量子智能，<span class="k">重构科研范式</span>')}</h2><p>${t('FieldQuantum brings together quantum computing, AI, and HPC, and aims to be the core engine of the next generation of scientific computing infrastructure.', '量坤科技融合量子计算、AI 与 HPC，致力于成为下一代科研计算基础设施的核心引擎。')}</p><p>${txt('company.html', t('About us', '关于我们'))}</p></div>
+ <dl class="facts">${[[t('Financing completed', '已完成融资'), t('Angel round', '天使轮')], [t('Master’s degree or higher', '硕博士及以上'), '95%'], [t('Hardware partners', '合作硬件方'), '10+'], [t('GPU vs CPU speedup (single card)', '单卡 GPU 相对 CPU 加速'), '60×']].map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl></div></section>
 <section class="sec" id="products"><div class="g"><h2 class="a nm">${t('Start with your research task', '从你的<span class="k">科研任务开始</span>')}</h2><p class="lead">${t('Choose the product that suits you, and explore conversations, computation, and materials data.', '选择适合的产品，探索对话、计算与材料数据。')}</p>
  <div class="full"><ul class="rows index">${products.map(p => `<li><a href="${p.id}.html"><b><span class="hold">${T(p.name)}</span></b><span>${T(p.home)}</span></a></li>`).join('')}</ul>
  <p class="under-lab"><span>${t('From describing a research need and submitting compute tasks to looking up data and predicting properties, choose the product that fits the task at hand.', '从描述科研需求、提交计算任务，到查询数据与预测性质，选择适合当前任务的产品。')}</span>${txt('products.html', t('View all products and tools', '查看全部产品与工具'))}</p></div></div></section>
 <section class="sec g"><h2 class="full nm">${t('Industry applications', '行业应用场景')}</h2><ul class="four full">${industries.map(x => `<li><h3><a href="industries.html#${x.id}">${T(x.h)}</a></h3><p class="dim">${T(x.k)}</p></li>`).join('')}</ul></section>
-<section class="sec about"><div class="pics">${trio()}</div><div class="words"><div><h2>${t('Reshaping scientific research with quantum intelligence', '以量子智能，<span class="k">重构科研范式</span>')}</h2><p>${t('FieldQuantum brings together quantum computing, AI, and HPC, and aims to be the core engine of the next generation of scientific computing infrastructure.', '量坤科技融合量子计算、AI 与 HPC，致力于成为下一代科研计算基础设施的核心引擎。')}</p><p>${txt('company.html', t('About us', '关于我们'))}</p></div>
- <dl class="facts">${[[t('Financing completed', '已完成融资'), t('Angel round', '天使轮')], [t('Master’s degree or higher', '硕博士及以上'), '95%'], [t('Hardware partners', '合作硬件方'), '10+'], [t('GPU vs CPU speedup (single card)', '单卡 GPU 相对 CPU 加速'), '60×']].map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl></div></section>
 <section class="sec g"><h2 class="a nm">${t('News', '新闻动态')}</h2><p class="end">${txt('news.html', t('All news', '全部新闻'))}</p><div class="full">${newsList(news.slice(0, 3))}</div></section>
 ${closing()}` }),
 technology: () => ({ photo: 1, title: t('Core technology | FieldQuantum', '核心技术能力｜量坤科技'), desc: t('Three-layer architecture, reconstructing scientific computing: the algorithm layer, the compute layer, and the tool layer.', '三层技术架构，重构科研计算范式：算法层、算力层、工具层。'), main: `
@@ -60,7 +59,7 @@ ${d.more()}<div class="g note"><p class="s dim">${T(p.note)}</p><p class="s">${t
 <nav class="next" aria-label="${t('Next product', '下一个产品')}"><a href="${n.id}.html"><span class="t2"><span class="hold">${T(n.name)}</span></span><span class="dim">${T(n.home)}</span></a></nav>` }; }])),
 
 industries: () => ({ photo: 1, title: t('Industry applications | FieldQuantum', '行业应用场景｜量坤科技'), desc: t('Drug discovery, materials development, EUV photoresists, and high-temperature superconductors.', '新药研发加速、材料研发加速、EUV 光刻胶开发、高温超导材料设计。'), main: `
-${cover('drift', t('Industry applications', '行业应用场景'))}
+${cover('edge', t('Industry applications', '行业应用场景'))}
 <div class="inds">${industries.map(x => `<section class="g" id="${x.id}"><div class="a"><h2 class="t2" data-in>${T(x.h)}</h2><p class="dim">${T(x.k)}</p></div><div class="body"><p class="lead">${T(x.p)}</p><ul class="rows plain">${x.list.map(y => `<li>${T(y)}</li>`).join('')}</ul></div></section>`).join('')}</div>
 ${closing()}` }),
 
@@ -69,14 +68,14 @@ ${cover('coils', t('Reshaping scientific research with quantum intelligence', '�
 <section class="sec g"><h2 class="full nm" data-in>${t('Mission and values, driving industrial change', '使命与价值，驱动产业变革')}</h2><p class="full t2 aim">${t(K('Making intractable scientific problems', 'solvable, fast, and industrially scalable'), '让原本「难以求解」的' + K('重大科研问题', '变得可解、可快解、可产业化'))}</p><div class="body">
 ${rows([[t('Company', '公司'), t('FieldQuantum Technology focuses on reshaping the scientific R&D paradigm with Quantum + AI, building next-generation scientific computing infrastructure and its ecosystem. Our founding team comes from Tsinghua, Peking University, Microsoft, Huawei, and ByteDance, combining frontier research with industry experience.', '量坤科技是一家专注以「量子 + AI」重塑科学研发范式的创新型企业，打造面向未来的科学计算基础设施与生态体系。创始团队来自清华、北大、微软、华为、字节等顶尖学府与国际一流科研机构，兼具前沿理论突破与产业经验。')], [t('Mission', '使命'), t('Starting from real industrial challenges, building a new-generation Quantum × AI × HPC heterogeneous intelligent computing platform to deliver order-of-magnitude gains in R&D efficiency.', '从真实产业难题出发，构建新一代「量子 × AI × HPC」异构智能计算平台，让重大研发问题的求解效率实现数量级提升。')], [t('Vision', '愿景'), t('To lead global industrial scientific intelligence, reconstructing R&D pathways and dramatically shortening discovery-to-validation cycles.', '成为全球产业科研智能化的引领者，重构科学领域的研发路径，大幅缩短从机理发现到工程验证的周期。')], [t('Full-stack quantum AI team', '全栈式量子 AI 团队'), T(TEAM) + `<br>${txt('careers.html', t('See the open roles', '查看在招岗位'))}`]])}</div></section>
 <section class="sec g"><div class="full"><h2 data-in>${t('What drives us forward', '驱动我们前行的信念')}</h2><p class="lead dim under-h">${t('Precision, scale, and impact: the trinity defining our engineering philosophy', '精度 · 规模 · 落地，三位一体定义量坤的工程哲学')}</p><ul class="three">${values.map(([a, b]) => `<li><h3>${T(a)}</h3><p>${T(b)}</p></li>`).join('')}</ul></div></section>
-<section class="sec g" id="milestones"><h2 class="a stick" data-in>${t('FieldQuantum’s milestones', '量坤的成长足迹')}</h2><ol class="body miles">${milestones.map(([d, a, b, u], i, all) => `<li${i && all[i - 1][0] === d ? '' : ' class="q"'}><span>${i && all[i - 1][0] === d ? '' : t(d + ' 2026', '2026 ' + d)}</span><div><h3>${T(a)}</h3><p class="dim">${T(b)}</p>${u ? `<p>${txt(u + '.html', t('Read the news', '查看新闻动态'))}</p>` : ''}</div></li>`).join('')}</ol></section>
+${story()}
 ${closing()}` }),
 
-news: () => ({ paper: 1, title: t('News | FieldQuantum', '新闻动态｜量坤科技'), desc: t('The latest news, technical articles, and research insight from FieldQuantum.', '量坤最新资讯、技术分享与行业洞察。'), main: `
+news: () => ({ title: t('News | FieldQuantum', '新闻动态｜量坤科技'), desc: t('The latest news, technical articles, and research insight from FieldQuantum.', '量坤最新资讯、技术分享与行业洞察。'), main: `
 ${top(t('Latest news and technical insight', '最新资讯与技术洞察'), t('The latest product news, technical articles, and in-depth industry analysis from FieldQuantum.', '量坤最新产品动态、技术分享与行业深度分析。'))}
 <section class="g sec tight last"><div class="full"><h2 class="sr">${t('News', '新闻动态')}</h2><div class="filter" data-filter role="group" aria-label="${t('Show', '筛选')}">${[['', t('All', '全部')], [t('Company news', '公司新闻'), t('Company news', '公司新闻')], [t('Research insight', '行业洞察'), t('Research insight', '行业洞察')]].map(([k, n], i) => `<button type="button" aria-pressed="${!i}" data-k="${k}"${i === 2 ? ' id="research"' : ''}>${n}</button>`).join('')}</div>${newsList(news)}</div></section>` }),
 
-...Object.fromEntries(news.map(n => [n.id, () => ({ paper: 1, article: 1, title: /FieldQuantum|量坤/.test(T(n.h)) ? T(n.h) : T(n.h) + t(' | FieldQuantum', '｜量坤科技'), desc: T(n.d), main: `
+...Object.fromEntries(news.map(n => [n.id, () => ({ article: 1, title: /FieldQuantum|量坤/.test(T(n.h)) ? T(n.h) : T(n.h) + t(' | FieldQuantum', '｜量坤科技'), desc: T(n.d), main: `
 <article class="g art"><header class="full"><p class="dim">${time(n.date)}</p><h1 class="t2">${T(n.h)}</h1></header>
 <aside class="a s"><dl><div><dt>${t('Published by', '发布')}</dt><dd>${T(n.by)}</dd></div><div><dt>${t('Category', '分类')}</dt><dd>${T(n.cat)}</dd></div><div><dt>${t('Topics', '标签')}</dt><dd>${T(tags[n.id])}</dd></div><div><dt>${t('Original', '原文')}</dt><dd><a href="${LIVE + n.src}">${t('On fieldquantum.tech, in Chinese', 'fieldquantum.tech')}</a>${tags[n.id][2] ? `<br><a href="https://mp.weixin.qq.com/s/${tags[n.id][2]}">${t('On WeChat, in Chinese', '微信公众号')}</a>` : ''}</dd></div></dl></aside>
 <div class="prose">${n.body.map(([k, a, b, ...r]) => k === 'ul' ? `<ul class="dash">${[a, b, ...r].map(x => `<li>${T(x)}</li>`).join('')}</ul>` : k === 'q' ? `<blockquote><p>${t(a, b)}</p></blockquote>` : `<${k}>${t(a, b)}</${k}>`).join('')}</div></article>
@@ -90,28 +89,33 @@ careers: () => ({ title: t('Join FieldQuantum', '招聘｜量坤科技'), desc: 
 <section class="sec g"><h2 class="a" data-in>${t('Pay and benefits', '薪酬福利')}</h2><div class="body">${rows(benefits.map(x => x.map(T)))}</div></section>
 <section class="sec g last"><h2 class="a" data-in>${t('We look forward to meeting you', '期待与你相遇')}</h2><div class="body"><p class="mail"><a href="mailto:hr@fieldquanta.com">hr@fieldquanta.com</a></p><p class="lead">${t('Send your CV to this address with the role and your name in the subject line. We’ll contact you as soon as we can.', '将简历发送至以上邮箱，邮件标题请注明「应聘岗位 + 姓名」。我们会尽快与你联系。')}</p></div></section>` }),
 
-contact: () => ({ paper: 1, title: t('Contact FieldQuantum', '联系我们｜量坤科技'), desc: t('Get in touch with the FieldQuantum team to explore cooperation in quantum-AI convergence computing.', '与量坤团队取得联系，探索<span class="nb">量子-AI</span> 融合计算合作可能。'), main: `
+contact: () => ({ title: t('Contact FieldQuantum', '联系我们｜量坤科技'), desc: t('Get in touch with the FieldQuantum team to explore cooperation in quantum-AI convergence computing.', '与量坤团队取得联系，探索<span class="nb">量子-AI</span> 融合计算合作可能。'), main: `
 ${top(t('Get in touch with the FieldQuantum team', '与量坤团队取得联系'), t('Whether it’s a product question, a business partnership, or joining us, we look forward to talking with you.', '无论是产品咨询、商务合作还是加入我们，我们都期待与您交流。'))}
 <p class="mail g"><a class="full" href="mailto:business@fieldquanta.com">business@fieldquanta.com</a></p>
 <section class="sec g"><h2 class="a" data-in>${t('You’re welcome to visit', '随时欢迎您的到来')}</h2><div class="body">${rows([[t('Office', '公司地址'), t('Room 916, Yingu Mansion, 9 North Fourth Ring Road West, Haidian District, Beijing', '北京市海淀区北四环西路9号银谷大厦916室')], [t('Industrial base', '产业基地'), t('Beijing Economic and Technological Development Area (Beijing E-Town / Yizhuang), Beijing Quantum-Electric Convergence Industrial Innovation Center', '北京经济技术开发区（北京亦庄）— 北京量电融合产业创新中心')], [t('Visiting hours', '来访时间'), t('Monday to Friday, 10:00–19:00, Beijing time', '周一至周五 10:00–19:00（北京时间）')], [t('Careers', '人才招聘'), `<a href="careers.html">${t('See the open roles', '查看在招岗位')}</a><br>${t('CVs to', '简历投递')} <a href="mailto:hr@fieldquanta.com">hr@fieldquanta.com</a>`]])}</div></section>
 <section class="sec g last"><div class="full"><h2 data-in>${t('Where we are', '我们在这里')}</h2>${map()}</div></section>` }),
 
-api: () => { const s = api(); return { paper: 1, title: t('API reference | FieldQuantum', 'API 文档｜量坤科技'), desc: t('One OpenQASM 2.0 circuit and one token, straight to the quantum cloud.', '一份 OpenQASM 2.0 电路 + 一个 token，直送量子云。'), main: `
+api: () => { const s = api(); return { title: t('API reference | FieldQuantum', 'API 文档｜量坤科技'), desc: t('One OpenQASM 2.0 circuit and one token, straight to the quantum cloud.', '一份 OpenQASM 2.0 电路 + 一个 token，直送量子云。'), main: `
 ${top('FieldQuantum API', t('One OpenQASM 2.0 circuit and one token, straight to the quantum cloud.', '一份 OpenQASM 2.0 电路 + 一个 token，直送量子云。'), btn(LIVE + '/account/api-token/', t('Manage my token', '管理我的 token')))}
 <div class="g docs sec tight last"><nav class="a" aria-label="${t('On this page', '目录')}"><ol>${s.map(x => `<li><a href="#${x.id}">${x.h}</a></li>`).join('')}</ol></nav><div class="prose">${s.map(x => `<section>${x.html}</section>`).join('')}</div></div>` }; },
 
 404: () => ({ lost: 1, title: t('This page doesn’t exist | FieldQuantum', '页面不存在｜量坤科技'), desc: t('The link may have expired, or the address was typed wrong.', '链接可能已经失效，或者地址输错了。'), main: `
 <section class="lost"><p class="t1" aria-hidden="true"><span class="hold on">404</span></p><div><h1 class="t2">${t('This page doesn’t exist', '页面不存在')}</h1><p class="lead">${t('The link may have expired, or the address was typed wrong.', '链接可能已经失效，或者地址输错了。')}</p><p class="go">${btn('index.html', t('Back to home', '返回首页'))}</p></div></section>` }),
 
-report: () => ({ paper: 1, title: t('Report a violation | FieldQuantum', '投诉举报｜量坤科技'), desc: t('The channel for reporting violations on the FieldQuantum platform.', 'FieldQuantum 平台内容违规举报通道。'), main: `
+report: () => ({ title: t('Report a violation | FieldQuantum', '投诉举报｜量坤科技'), desc: t('The channel for reporting violations on the FieldQuantum platform.', 'FieldQuantum 平台内容违规举报通道。'), main: `
 ${top(t('Report a violation', '内容违规举报通道'), t('If you find illegal or harmful content on the FieldQuantum platform, or content that misuses personal information or infringes the rights of others, please submit a report. We undertake to verify and handle it within 48 hours and to reply to the email address you give.', '如果你在 FieldQuantum 平台发现违法不良信息、侵犯个人信息或他人权益的内容，请提交举报。我们承诺在 48 小时内核实处置并通过你提供的邮箱回复结果。'), pair(' long', [LIVE + '/about/report/', t('Submit a report', '提交举报')], ['mailto:report@fieldquantum.tech', 'report@fieldquantum.tech']))}
 <section class="sec g"><h2 class="a">${t('Types of report', '举报类型')}</h2><div class="body"><ul class="rows plain">${[['Illegal or harmful information (politically sensitive, pornographic, violent, or terrorist content, rumors)', '违法不良信息（政治敏感 / 色情 / 暴恐 / 谣言）'], ['Leaked or misused personal information', '个人信息泄露或滥用'], ['Spam or malicious marketing', '垃圾信息 / 恶意营销'], ['Infringement of copyright, trademark, or reputation', '侵犯版权 / 商标 / 名誉'], ['Other violations', '其他违规问题']].map(x => `<li>${T(x)}</li>`).join('')}</ul><p class="s dim">${t('In an emergency you can also write to report@fieldquantum.tech. By submitting you confirm that your report is true and valid. Malicious reports or false information carry legal responsibility.', '紧急情况可同时发送邮件至 report@fieldquantum.tech。提交即表示你的举报内容真实有效。恶意举报或虚假信息将依法承担责任。')}</p></div></section>
 <section class="sec g last"><h2 class="a">${t('How a report is handled', '处置流程')}</h2><div class="body"><ul class="rows plain">${[['The system opens a case automatically and customer service responds within 24 hours', '提交后系统自动派单，客服 24 小时内响应'], ['Content that breaks the rules is taken down at once, or the account restricted', '对违规内容立即下线 / 限制相关账号'], ['You are told the result by email within 48 hours', '48 小时内通过邮件告知核实结果'], ['Illegal acts are reported to the local internet police as the law requires', '涉及违法行为的依法上报属地公安网安部门'], ['All records are kept for at least 6 months to help the supervising authorities', '所有举报记录留存不少于 6 个月，配合监管部门协查']].map(x => `<li>${T(x)}</li>`).join('')}</ul></div></section>` })
 };
-// A product page opens over a photograph, beside one, or as plain type.
-const OPEN = { protein: 'cells', qira: 'aisle' };
+// The company's milestones. As it stands this is a plain list with a date beside each entry; src/site.js sets it moving. data-at is the day of
+// the year that stands on the line, data-from and data-to the first and last day meant.
+const day = s => (Date.parse(`2026-${s}T00:00Z`) - Date.parse('2026-01-01T00:00Z')) / 864e5;
+function story() { return `<section class="time" id="milestones" data-time><div class="frame"><h2>${t('FieldQuantum’s milestones', '量坤的成长足迹')}</h2><canvas aria-hidden="true"></canvas><p class="now" aria-hidden="true"><small></small><span class="hold on"><b></b></span></p>
+<ol>${milestones.map(([q, [from, to, en, zh], h, p, u]) => { const a = day(from), b = day(to), loose = q === 'Q2+', name = t(en, zh), full = loose ? '2026 Q2+' : t(/\d/.test(en) ? en + ', 2026' : en + ' 2026', '2026年' + zh);
+ return `<li data-q="${loose ? '2026' : '2026 ' + q}" data-at="${loose ? day('06-30') : (a + b) / 2}" data-from="${a}" data-to="${b}" data-now="${name}">${from === to ? `<time datetime="2026-${from}">${full}</time>` : /^(Jan)/.test(en) ? `<time datetime="2026-01">${full}</time>` : `<span class="when">${full}</span>`}<div><h3>${T(h)}</h3><div class="more"><p>${T(p)}</p>${u ? `<p>${txt(u + '.html', t('Read the news', '查看新闻动态'))}</p>` : ''}</div></div></li>`; }).join('')}</ol></div></section>`; }
+// A product page opens beside a photograph, beside a drawing, or as plain type.
+const OPEN = { qira: 'aisle' };
 function opening(p, d) { const h = `${T(p.name)}<span>${T(d.h)}</span>`, go = btn(LIVE + p.url, t('Open ' + p.name[0], '进入' + p.name[1]));
- if (p.id === 'protein') return cover(OPEN.protein, h, T(d.s), go).replace('class="cover"', 'class="cover prod"');
  if (p.id === 'qira') return `<section class="join prod"><div class="words"><h1>${h}</h1><p class="lead">${T(d.s)}</p><p class="go">${go}</p></div><div class="shot">${photo(OPEN.qira, '(max-width:820px) 100vw, 42vw', 1)}</div><p class="s dim credit">${t('Photograph: Google', '摄影：Google')}</p></section>`;
  return `<section class="top prod${d.art || p.id === 'qasm-cloud' ? ' drawn' : ''}"><h1>${h}</h1><p class="lead">${T(d.s)}</p><p class="go">${go}</p>${d.art ? d.art() : p.id === 'qasm-cloud' ? circuit() : ''}</section>`; }
 // The circuit the QASM lab opens on, drawn in the same hand as the lab draws it.
@@ -140,8 +144,11 @@ const whole = h => h.replace(/(<h[123][^>]*>)([^<]+)(?=<span class="k">)/g, (m, 
 const marks = h => L !== 'zh' ? h : h.replace(/(<(?:svg|pre|textarea)[\s\S]*?<\/(?:svg|pre|textarea)>|<[^>]*>)|([」）》，。、；：])(?=[，。、；：）」》「（《])/g, (m, tag, a) => tag || `<span class="hw">${a}</span>`);
 // Chinese has no spaces, so a browser breaks a heading anywhere. Here a line can only end between words.
 const words = new Intl.Segmenter('zh', { granularity: 'word' }), CJK = /^[\u4e00-\u9fff]{2,}$/;
-const OWN = /(工程化|创新型|电解液|实验室|数据库|错误码|量坤科技|乾坤大模型|元材智库|第一性原理|高温超导|海淀子公司|多分辨率|一句话|乾坤云|量子云|工程师|研究员|实习生|创业者|白皮书|规模化|标准化|反应器|保真度|全栈式|量超智|冷启动|光刻胶|大模型|智能体|算法层|算力层|工具层|量坤|量启|靶点|真炉|电芯|机理|重构|范式|算力|首份|量子|纠错|新药|在招|首发|三线|交汇|三种|前行|异构|资质|组建|全栈|步骤|展会|重塑|举报|优化|虚拟|闭环|一览|角色|量电|预览|接入|文档|可用|亮相|随时|欢迎|智库|金标|首个)/; // terms the general dictionary cuts in the wrong place
-const zhHeads = h => L !== 'zh' ? h : h.replace(/<(h[123])\b[^>]*>[\s\S]*?<\/\1>/g, x => x.replace(/<[^>]*>|[^<]+/g, m => m[0] === '<' ? m : m.split(OWN).flatMap(x => OWN.test(x) ? [x] : [...words.segment(x)].map(y => y.segment)).map(w => CJK.test(w) ? `<span class="nb">${w}</span>` : w).join('')));
+const OWN = /(工程化|创新型|电解液|实验室|数据库|错误码|量坤科技|乾坤大模型|元材智库|第一性原理|高温超导|海淀子公司|多分辨率|一句话|乾坤云|量子云|工程师|研究员|实习生|创业者|白皮书|规模化|标准化|反应器|保真度|全栈式|量超智|冷启动|光刻胶|大模型|智能体|算法层|算力层|工具层|量坤|量启|靶点|真炉|电芯|机理|重构|范式|算力|首份|量子|纠错|新药|在招|首发|三线|交汇|三种|前行|异构|资质|组建|全栈|步骤|展会|重塑|举报|优化|虚拟|闭环|一览|角色|量电|预览|接入|文档|可用|可快解|可产业化|亮相|随时|欢迎|智库|金标|首个)/; // terms the general dictionary cuts in the wrong place
+const keep = x => x.replace(/<span class="nb">[^<]*<\/span>|<[^>]*>|[^<]+/g, m => m[0] === '<' ? m : m.split(OWN).flatMap(x => OWN.test(x) ? [x] : [...words.segment(x)].map(y => y.segment)).map(w => CJK.test(w) ? `<span class="nb">${w}</span>` : w).join(''));
+const zhHeads = h => L !== 'zh' ? h : h.replace(/<(h[123])\b[^>]*>[\s\S]*?<\/\1>/g, keep);
+// The same for the large text that opens a page or a section. Text for reading breaks anywhere, as Chinese does.
+const zhLeads = h => L !== 'zh' ? h : h.replace(/<p class="(?:[^"]* )?(?:lead|big|aim|t1)\b[^"]*"[^>]*>[\s\S]*?<\/p>|<span class="lead">[^<]*<\/span>|(?<=<div class="words">(?:(?!<\/div>)[\s\S])*)<p>(?!<a)[\s\S]*?<\/p>/g, keep);
 // The closing words of a paragraph stay together, so that no last line is left with a single scrap.
 const tail = x => {
   const parts = L === 'zh' ? [...words.segment(x)].map(y => y.segment) : x.split(/(?<= )/), full = L === 'zh' ? 5 : 9;
@@ -155,10 +162,10 @@ const notes = h => h.replace(/<(small|p class="s dim")>[^<]* · [^<]*<\/(small|p
 // Tables that turn into a grid or a list on screen keep their meaning for screen readers through explicit roles.
 const tables = h => h.replace(/<table class="sheet(?! num)[\s\S]*?<\/table>/g, x => x.replace('<table ', '<table role="table" ').replace(/<(thead|tbody)>/g, '<$1 role="rowgroup">').replaceAll('<tr>', '<tr role="row">').replaceAll('<th scope="col"', '<th role="columnheader" scope="col"').replaceAll('<th scope="row"', '<th role="rowheader" scope="row"').replace(/<td\b/g, '<td role="cell"'));
 // The address a page has once the site is live, and the picture that stands for it when a link is shared.
-const address = (l, f) => `${LIVE}/${l === 'zh' ? 'zh/' : ''}${f === 'index' ? '' : f + '.html'}`;
-const SHARE = { index: 'lab', technology: 'die', industries: 'drift', company: 'coils', careers: 'tower', qira: 'aisle', protein: 'cells' };
+const address = (l, f) => `${LIVE}/${l === 'en' ? 'en/' : ''}${f === 'index' ? '' : f + '.html'}`;
+const SHARE = { index: 'lab', technology: 'die', industries: 'edge', company: 'coils', careers: 'tower', qira: 'aisle' };
 const COMPANY = () => `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@type': 'Organization', name: 'FieldQuantum', legalName: '北京量坤科技有限公司', url: LIVE + '/', logo: LIVE + '/assets/touch.png', email: 'business@fieldquanta.com', address: { '@type': 'PostalAddress', streetAddress: t('Room 916, Yingu Mansion, 9 North Fourth Ring Road West, Haidian District', '海淀区北四环西路9号银谷大厦916室'), addressLocality: t('Beijing', '北京'), addressCountry: 'CN' } })}</script>`;
-const shell = (f, o) => { o.title = plain(o.title); o.desc = plain(o.desc); const up = L === 'zh' ? '../' : '', other = (L === 'zh' ? '../' : 'zh/') + f + '.html', here = address(L, f), share = SHARE[f] || 'lab';
+const shell = (f, o) => { o.title = plain(o.title); o.desc = plain(o.desc); const up = L === 'en' ? '../' : '', other = (L === 'en' ? '../' : 'en/') + f + '.html', here = address(L, f), share = SHARE[f] || 'lab';
  const cur = k => k === f || (o.prod && k === 'products') || (o.article && k === 'news') ? ' aria-current="page"' : '';
  return `<!DOCTYPE html>
 <html lang="${t('en', 'zh-CN')}">
@@ -167,40 +174,45 @@ const shell = (f, o) => { o.title = plain(o.title); o.desc = plain(o.desc); cons
 <title>${o.title}</title>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="description" content="${o.desc}">
-<meta name="color-scheme" content="${o.paper ? 'light' : 'dark'}"><meta name="theme-color" content="${o.paper ? '#e9eae8' : '#0a0b0c'}">
+<meta name="color-scheme" content="dark"><meta name="theme-color" content="#0a0b0c">
 <meta name="format-detection" content="telephone=no,date=no,address=no,email=no">${o.lost ? '<meta name="robots" content="noindex">' : `
-<link rel="canonical" href="${here}"><link rel="alternate" hreflang="en" href="${address('en', f)}"><link rel="alternate" hreflang="zh-CN" href="${address('zh', f)}"><link rel="alternate" hreflang="x-default" href="${address('en', f)}">
+<link rel="canonical" href="${here}"><link rel="alternate" hreflang="zh-CN" href="${address('zh', f)}"><link rel="alternate" hreflang="en" href="${address('en', f)}"><link rel="alternate" hreflang="x-default" href="${address('zh', f)}">
 <meta property="og:site_name" content="FieldQuantum"><meta property="og:type" content="${o.article ? 'article' : 'website'}"><meta property="og:url" content="${here}"><meta property="og:locale" content="${t('en_US', 'zh_CN')}"><meta property="og:title" content="${o.title}"><meta property="og:description" content="${o.desc}">
 <meta property="og:image" content="${LIVE}/assets/share/${share}.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="${T(ALT[share])}"><meta name="twitter:card" content="summary_large_image">`}
 <link rel="icon" href="${up}assets/icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="${up}assets/touch.png">
-<link rel="preload" href="${up}assets/${t('heros-regular', 'han')}.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="${up}assets/${t('alegreya', 'zhuque')}.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="${up}assets/style.css">
 <script>if(!matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('js');${o.home ? "try{if(!sessionStorage.fq)throw 0}catch{document.documentElement.classList.add('first')}" : ''}}</script>
 <script src="${up}assets/lenis.js" defer></script>
 <script src="${up}assets/site.js" defer></script>
 <script type="speculationrules">{"prefetch":[{"where":{"href_matches":"/*.html"},"eagerness":"moderate"}]}</script>${o.home ? COMPANY() : ''}
 </head>
-<body lang="${t('en', 'zh-CN')}"${o.photo ? ' class="over"' : o.paper ? ' class="paper"' : ''}>
+<body lang="${t('en', 'zh-CN')}"${o.photo ? ' class="over"' : ''}>
 <a class="skip" href="#main">${t('Skip to content', '跳到正文')}</a>
-<header class="bar"><div class="in"><a class="mark" href="index.html"><img src="${up}assets/logo${o.paper ? '' : '-w'}.svg" width="184" height="44" alt="FieldQuantum 量坤科技"></a>
+<header class="bar"><div class="in"><a class="mark" href="index.html"><img src="${up}assets/logo.svg" width="184" height="44" alt="FieldQuantum 量坤科技"></a>
 <button class="burger" type="button" aria-expanded="false" aria-controls="nav">${t('Menu', '菜单')}</button>
 <nav id="nav" data-lenis-prevent aria-label="${t('Main', '主导航')}"><ul>${NAV().map(([k, n]) => `<li><a href="${k}.html"${cur(k)}>${n}</a></li>`).join('')}</ul><a class="lang" href="${other}" hreflang="${t('zh-CN', 'en')}" lang="${t('zh-CN', 'en')}" data-lang>${t('中文', 'English')}</a><a href="${LIVE}/algo/">${t('Log in', '登录')}</a></nav></div></header>
-<main id="main">${marks(figures(notes(tails(tables(zhHeads(whole(o.main.replaceAll('&nbsp;', NB)))))))).replaceAll('@/', up + 'assets/').replace(/(<[^>]*>)|(\d) (?=(?:nm|Å|MB|GPa|meV|Wh|mAh|V|K|qubits?|h)(?![A-Za-z]))/g, (m, tag, d) => tag || d + NB).replace(/± (?=\d)/g, '±' + NB).replaceAll('STO-3G', 'STO-&#8288;3G').replace(/(HICOOL|WAIC) (?=2026)/g, '$1' + NB).replace(/<(pre|code|svg|script)\b[\s\S]*?<\/\1>|<[^>]*>|\b(?:[A-Za-z]+(?:-[A-Za-z]+)+|sub-10nm|[\d,]+-qubit)\b/g, m => m[0] === '<' || m.length > 18 ? m : `<span class="nb">${m}</span>`)}</main>
-<footer><div class="g"><p class="a">${t('Quantum computing, artificial intelligence, <span class="nb">high-performance</span> computing.', '量子计算 · 人工智能 · 高性能计算')}<br>${t('Pioneers of convergence technology', '融合技术的探索者与实践者')}</p>
-<div class="cols"><div><h2>${t('Products', '产品')}</h2><ul>${products.map(p => `<li><a href="${p.id}.html">${T(p.name)}</a></li>`).join('')}</ul></div>
-<div><h2>${t('Company', '公司')}</h2><ul><li><a href="company.html">${t('About us', '关于我们')}</a></li><li><a href="company.html#milestones">${t('Our journey', '发展历程')}</a></li><li><a href="technology.html">${t('Technology', '核心技术')}</a></li><li><a href="industries.html">${t('Industries', '行业应用')}</a></li><li><a href="careers.html">${t('Careers', '招聘')}</a></li></ul></div>
-<div><h2>${t('Resources', '资源')}</h2><ul><li><a href="news.html">${t('News', '新闻动态')}</a></li><li><a href="news.html#research">${t('Tech blog', '技术博客')}</a></li><li><a href="api.html">${t('API reference', 'API 文档')}</a></li><li><a href="contact.html">${t('Contact', '联系我们')}</a></li><li><a href="report.html">${t('Report a violation', '投诉举报')}</a></li></ul></div></div></div>
-<div class="legal"><span>© 2026 ${t('<span lang="zh-CN">北京量坤科技有限公司</span>. All rights reserved', '北京量坤科技有限公司 保留所有权利')}</span><a href="https://beian.miit.gov.cn/">京ICP备2026022989号-1</a><a href="https://beian.mps.gov.cn/#/query/webSearch?code=11011502039973">京公网安备11011502039973号</a>${/photo\/(?!cells|drift)/.test(o.main) ? `<span>${t('Photographs: Google Quantum AI and Google', '摄影：Google Quantum AI、Google')}</span>` : ''}${/photo\/(cells|drift)/.test(o.main) ? `<span>${t('Micrograph: Broad Institute', '显微图像：Broad Institute')}</span>` : ''}</div><div class="sign" aria-hidden="true"><img src="${up}assets/word${o.paper ? '' : '-w'}.svg" width="1250" height="201" alt="" loading="lazy"></div></footer>
+<main id="main">${marks(figures(zhLeads(notes(tails(tables(zhHeads(whole(o.main.replaceAll('&nbsp;', NB))))))))).replaceAll('@/', up + 'assets/').replace(/(<[^>]*>)|(\d) (?=(?:nm|Å|MB|GPa|meV|Wh|mAh|V|K|qubits?|h)(?![A-Za-z]))/g, (m, tag, d) => tag || d + NB).replace(/± (?=\d)/g, '±' + NB).replaceAll('STO-3G', 'STO-&#8288;3G').replace(/(HICOOL|WAIC) (?=2026)/g, '$1' + NB).replace(/<(pre|code|svg|script)\b[\s\S]*?<\/\1>|<[^>]*>|\b(?:[A-Za-z]+(?:-[A-Za-z]+)+|sub-10nm|[\d,]+-qubit)\b/g, m => m[0] === '<' || m.length > 18 ? m : `<span class="nb">${m}</span>`)}</main>
+<footer><div class="foot"><div class="who"><a class="mark" href="index.html"><img src="${up}assets/logo.svg" width="184" height="44" alt="${t('FieldQuantum, home page', '量坤科技，首页')}" loading="lazy"></a><p>${t('Quantum computing, artificial intelligence, <span class="nb">high-performance</span> computing.', '量子计算 · 人工智能 · 高性能计算')}<br>${t('Pioneers of convergence technology', '融合技术的探索者与实践者')}</p></div>
+<nav class="ways" aria-label="${t('All pages', '全站导航')}">${[
+  [t('Products', '产品'), products.map(p => [p.id, T(p.name)])],
+  [t('Company', '公司'), [['company', t('About us', '关于我们')], ['company.html#milestones', t('Our journey', '发展历程')], ['technology', t('Technology', '核心技术')], ['industries', t('Industries', '行业应用')], ['careers', t('Careers', '招聘')]]],
+  [t('Resources', '资源'), [['news', t('News', '新闻动态')], ['news.html#research', t('Tech blog', '技术博客')], ['api', t('API reference', 'API 文档')], ['contact', t('Contact', '联系我们')], ['report', t('Report a violation', '投诉举报')]]]
+ ].map(([h, a]) => `<div><h2>${h}</h2><ul>${a.map(([k, n]) => `<li><a href="${/#/.test(k) ? k : k + '.html'}">${n}</a></li>`).join('')}</ul></div>`).join('')}</nav></div>
+<div class="legal"><span>© 2026 ${t('<span lang="zh-CN">北京量坤科技有限公司</span>. All rights reserved', '北京量坤科技有限公司 保留所有权利')}</span><a href="https://beian.miit.gov.cn/">京ICP备2026022989号-1</a><a href="https://beian.mps.gov.cn/#/query/webSearch?code=11011502039973">京公网安备11011502039973号</a>${/photo\//.test(o.main) ? `<span>${t('Photographs: Google Quantum AI and Google', '摄影：Google Quantum AI、Google')}</span>` : ''}</div></footer>
 </body>
 </html>
 `; };
 
-fs.rmSync('dist', { recursive: true, force: true }); fs.mkdirSync('dist/zh', { recursive: true }); fs.cpSync('src/static', 'dist/assets', { recursive: true });
+fs.rmSync('dist', { recursive: true, force: true }); fs.mkdirSync('dist/en', { recursive: true }); fs.cpSync('src/static', 'dist/assets', { recursive: true });
 for (const f of ['style.css', 'lenis.js', 'drawings.js', 'site.js']) fs.copyFileSync('src/' + f, 'dist/assets/' + f);
 // The error page answers at any address, however deep, so its own links and files are given from the root.
-const rooted = (h, l) => h.replace(/\b(href|src)="(?!https?:|mailto:|data:|#|\/)([^"]*)"/g, (_, a, u) => `${a}="${new URL(u, l === 'zh' ? 'http://x/zh/' : 'http://x/').href.slice(8)}"`);
-let all = ''; for (const l of ['en', 'zh']) { setL(l); for (const f in P) { const h = f === '404' ? rooted(shell(f, P[f]()), l) : shell(f, P[f]()); fs.writeFileSync(`dist/${l === 'zh' ? 'zh/' : ''}${f}.html`, h); all += h; } }
-// Chinese type is cut down to the characters the pages use, in two weights.
-if (process.env.HAN) { fs.writeFileSync('/tmp/chars.txt', [...new Set(all + fs.readFileSync('src/site.js', 'utf8'))].filter(c => c > '\u2e7f').join('') + '×·—–…“”‘’−≤≥≈±ÅΔ†√λσ');
-  for (const [w, o] of [['55-Regular', 'han'], ['75-SemiBold', 'hanb']]) { execFileSync(process.env.PYFT, [`${process.env.HAN}/AlibabaPuHuiTi-3-${w}.ttf`, '--text-file=/tmp/chars.txt', '--flavor=woff2', '--layout-features=kern,palt,vert', `--output-file=src/static/${o}.woff2`]); fs.copyFileSync(`src/static/${o}.woff2`, `dist/assets/${o}.woff2`); } }
+const rooted = (h, l) => h.replace(/\b(href|src)="(?!https?:|mailto:|data:|#|\/)([^"]*)"/g, (_, a, u) => `${a}="${new URL(u, l === 'en' ? 'http://x/en/' : 'http://x/').href.slice(8)}"`);
+let all = ''; for (const l of ['zh', 'en']) { setL(l); let own = ''; for (const f in P) { const h = f === '404' ? rooted(shell(f, P[f]()), l) : shell(f, P[f]()); fs.writeFileSync(`dist/${l === 'en' ? 'en/' : ''}${f}.html`, h); own += h; } all += own;
+  // English pages show a few Chinese characters, in the language link and at the foot. They have a small font file of their own, and the style sheet says which characters it is for.
+  if (l === 'en') { const few = [...new Set(own)].filter(c => c > '\u2e7f').join('') + '−≤≥≈ÅΔ†√λσμ', css = fs.readFileSync('dist/assets/style.css', 'utf8');
+    fs.writeFileSync('dist/assets/style.css', css.replace(/unicode-range:[^}]*/, 'unicode-range:' + [...few].map(c => 'U+' + c.codePointAt().toString(16).toUpperCase()).join())); if (process.env.ZHUQUE) fs.writeFileSync('/tmp/en.txt', own); } }
+// ZHUQUE=<Zhuque Fangsong> ALEGREYA=<folder with the two variable fonts, latin and latin-ext> TYPEWRITER=<CMU Typewriter> PY=<python with fontTools>: cuts the fonts again, for new characters
+if (process.env.ZHUQUE) { fs.writeFileSync('/tmp/all.txt', all + fs.readFileSync('src/site.js', 'utf8')); const A = process.env.ALEGREYA + '/alegreya-latin'; console.log(execFileSync(process.env.PY, ['-I', 'tools/fonts.py', process.env.ZHUQUE, A + '-wght-normal.woff2', A + '-ext-wght-normal.woff2', process.env.TYPEWRITER, '/tmp/all.txt', '/tmp/en.txt', 'src/static'], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim());
+  for (const f of fs.readdirSync('src/static')) if (f.endsWith('.woff2')) fs.copyFileSync(`src/static/${f}`, `dist/assets/${f}`); }
 console.log('built', Object.keys(P).length, 'pages x 2');

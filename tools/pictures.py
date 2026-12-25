@@ -80,15 +80,6 @@ def macro(x0, y0, x1, y1, black=.24, span=.69):
     return ImageEnhance.Color(im.crop([round(v * k) for v in (x0, y0, x1, y1)]).point(curve * 3)).enhance(.42)
 
 
-def micrograph(file, x0, y0, x1, y1):
-    """A 16-bit fluorescence micrograph: the microscope's own flat-field correction, then black to white in the site's two tones."""
-    import numpy as np, tifffile
-    a = (tifffile.imread(SRC / file).astype('f4') - 100) / np.load(SRC / 'cells-flat-field.npy')
-    lo, hi = np.percentile(a[::4, ::4], (6, 99.85))
-    v = (np.clip((a - lo) / (hi - lo), 0, 1) ** .82)[y0:y1, x0:x1, None]
-    return Image.fromarray((np.array([8, 9, 10]) + v * np.array([232, 232, 227])).round().astype('u1'))
-
-
 if __name__ == '__main__':
     OUT.mkdir(parents=True, exist_ok=True)
     only = set(sys.argv[3:])
@@ -119,12 +110,11 @@ if __name__ == '__main__':
         save(im.crop((int(im.width * .3), 0, int(im.width * .3) + im.height, im.height)), 'racks-tall', [im.height], 86)
     if want('tower'):    # the wiring of a quantum computer, upright
         save(Image.open(SRC / 'L1001386.jpg').convert('RGB').crop((3930, 1165, 5110, 2958)).filter(LUT[.42]), 'tower', [1180, 820], 86)
-    if want('cells'):    # actin fibres in living human cells
-        save(micrograph('cells-r02c09f03p01-ch2.tiff', 0, 300, 2160, 1650), 'cells', [2160, 1300], 80)
-        save(micrograph('cells-r02c09f03p01-ch2.tiff', 960, 60, 1960, 1900), 'cells-tall', [1000], 80)
-    if want('drift'):    # a second field of the same kind of cells
-        save(micrograph('cells-r07c10f14p01-ch2.tiff', 0, 260, 2160, 1610), 'drift', [2160, 1300], 80)
-        save(micrograph('cells-r07c10f14p01-ch2.tiff', 420, 160, 1420, 2000), 'drift-tall', [1000], 80)
+    if want('edge'):     # the same chip once more: its rim on a metal mesh, with lines drawn by lithography that split the light
+        im = macro(130, 26, 1150, 638, .17, .76)
+        save(im, 'edge', [2880, 1600], 88)
+        im = macro(352, 60, 772, 900, .17, .76)
+        save(im, 'edge-tall', [1080, 780], 88)
     if want('aisle'):    # an aisle of AI supercomputer cabinets
         im = crop('ironwood-hero.png', .4685, 0, 1, 1, .3)
         save(burn(im.point([round(255 * (i / 255) ** 1.28) for i in range(256)] * 3), (-.35, -.2, 1.05, 1.1), .5, .12), 'aisle', [1114], 86)
