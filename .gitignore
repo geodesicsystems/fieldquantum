@@ -1,0 +1,6 @@
+dist/
+preview.html
+node_modules/
+__pycache__/
+.vercel/
+.DS_Store

@@ -1,0 +1,655 @@
+{
+ "首页": [
+  "Home"
+ ],
+ "产品服务": [
+  "Products"
+ ],
+ "量启": [
+  "Qira"
+ ],
+ "乾坤大模型": [
+  "Qiankun Model"
+ ],
+ "乾坤云": [
+  "QASM",
+  "QASM Cloud"
+ ],
+ "元材智库": [
+  "Material Hub"
+ ],
+ "蛋白设计": [
+  "Protein Design"
+ ],
+ "材料生长": [
+  "Growth Design"
+ ],
+ "电池设计": [
+  "Battery Design"
+ ],
+ "关于我们": [
+  "About",
+  "About Us"
+ ],
+ "新闻动态": [
+  "News"
+ ],
+ "联系我们": [
+  "Contact"
+ ],
+ "科研智能体": [
+  "Research Agent"
+ ],
+ "用自然语言开启科研计算": [
+  "Start research computations in natural language"
+ ],
+ "用自然语言描述科研需求，辅助规划计算流程、发起任务并查看结果。": [
+  "Describe a research task in natural language, plan a computational workflow, launch tasks, and inspect results."
+ ],
+ "自然语言": [
+  "Natural Language"
+ ],
+ "计算流程": [
+  "Workflows"
+ ],
+ "描述需求与选择任务": [
+  "Describe needs and select tasks"
+ ],
+ "查看、调整计算流程": [
+  "Inspect and adjust workflows"
+ ],
+ "跟踪运行与查看结果": [
+  "Track runs and inspect results"
+ ],
+ "科研问题及任务所需参数": [
+  "A research question and task parameters"
+ ],
+ "计算流程、运行状态与结果": [
+  "Workflows, run status, and results"
+ ],
+ "可浏览和描述需求；提交计算需登录，支持范围以页面提示为准。": [
+  "Explore and describe tasks; computation submission requires login. See the product for supported tasks."
+ ],
+ "晶体结构与性质": [
+  "Crystal Structure and Properties",
+  "Crystal structures"
+ ],
+ "探索晶体结构与材料性质": [
+  "Explore crystal structures and material properties"
+ ],
+ "导入 CIF，查看三维晶格、晶胞参数和原子位点，估算弹性模量。": [
+  "Import CIF, inspect lattices and atomic sites, and estimate elastic moduli."
+ ],
+ "晶体展示": [
+  "Crystal Viewer"
+ ],
+ "本地估算": [
+  "Local Estimates"
+ ],
+ "CIF 导入与三维交互": [
+  "CIF import and 3D interaction"
+ ],
+ "晶胞与原子位点信息": [
+  "Cell and atomic site information"
+ ],
+ "体积模量与剪切模量估算": [
+  "Bulk and shear modulus estimates"
+ ],
+ "单个晶体结构的 CIF 文件": [
+  "A CIF file describing one crystal structure"
+ ],
+ "结构视图、晶胞信息与弹性模量估算": [
+  "Structure views, cell data and elastic modulus estimates"
+ ],
+ "文件在浏览器中处理；文本生成晶体服务尚未开放。": [
+  "Files are processed in the browser. Text-to-crystal generation is not available yet."
+ ],
+ "科研计算云平台": [
+  "Research Compute Cloud"
+ ],
+ "提交计算任务，跟踪运行结果": [
+  "Submit compute tasks and track results"
+ ],
+ "提交量子电路及平台已支持的计算任务，查看任务状态和计算结果。": [
+  "Submit quantum circuits and supported compute tasks, then track their status and results."
+ ],
+ "量子电路": [
+  "Quantum Circuits"
+ ],
+ "云端任务": [
+  "Cloud Tasks"
+ ],
+ "编辑或导入量子电路": [
+  "Edit or import quantum circuits"
+ ],
+ "选择平台支持的计算任务": [
+  "Select supported compute tasks"
+ ],
+ "查看任务记录与计算结果": [
+  "Review task history and results"
+ ],
+ "量子电路或所选任务的输入": [
+  "A quantum circuit or supported task inputs"
+ ],
+ "云端任务状态与计算结果": [
+  "Cloud task status and results"
+ ],
+ "提交任务需登录；账号权限及可用能力以页面提示为准。": [
+  "Task submission requires login; access and available capabilities are shown in the product."
+ ],
+ "分子性质预测与数据工具": [
+  "Molecular Properties and Data"
+ ],
+ "查询参考数据，预测分子性质": [
+  "Explore reference data and predict molecular properties"
+ ],
+ "查询实验参考数据、预测分子性质、筛选候选分子，并保存预测结果。": [
+  "Explore experimental reference data, predict molecular properties, screen candidates, and save predictions."
+ ],
+ "参考数据": [
+  "Reference Data"
+ ],
+ "性质预测": [
+  "Property Prediction"
+ ],
+ "浏览实验金标参考库": [
+  "Browse experimental reference datasets"
+ ],
+ "预测性质与筛选候选分子": [
+  "Predict properties and screen molecules"
+ ],
+ "保存与复用预测结果": [
+  "Save and reuse prediction results"
+ ],
+ "分子结构及目标性质条件": [
+  "Molecular structures and target property criteria"
+ ],
+ "参考数据、预测结果与候选分子": [
+  "Reference data, predictions, and candidate molecules"
+ ],
+ "可浏览参考数据；计算和保存结果的权限以页面提示为准。": [
+  "Browse reference data; see the product for computation and saving permissions."
+ ],
+ "蛋白设计与评估工具": [
+  "Protein Design and Evaluation"
+ ],
+ "从已有输入选择设计与评估工具": [
+  "Choose design and evaluation tools for your inputs"
+ ],
+ "根据已有序列、靶点或结构，选择筛查、设计和评估工具。": [
+  "Choose screening, design, and evaluation tools based on available sequences, targets, or structures."
+ ],
+ "序列筛查": [
+  "Sequence Screening"
+ ],
+ "结构评估": [
+  "Structure Evaluation"
+ ],
+ "筛查序列的可开发性": [
+  "Screen sequence developability"
+ ],
+ "选择设计、折叠与评分任务": [
+  "Choose design, folding, and scoring tasks"
+ ],
+ "评估已有结构预测结果": [
+  "Evaluate existing structure predictions"
+ ],
+ "序列、靶点或结构文件": [
+  "Sequences, targets, or structure files"
+ ],
+ "候选与评估证据": [
+  "Candidates and evaluation evidence"
+ ],
+ "不同工具所需输入、权限与计算条件以页面提示为准。": [
+  "Input requirements, permissions, and compute availability vary by tool."
+ ],
+ "材料生长分析与优化工具": [
+  "Material Growth Analysis and Optimization"
+ ],
+ "分析工艺条件，辅助选择实验参数": [
+  "Analyze process conditions and guide experiments"
+ ],
+ "结合文献、历史实验及反应器条件，分析生长工艺并辅助选择实验参数。": [
+  "Use literature, experimental history, and reactor conditions to analyze growth processes and guide parameter selection."
+ ],
+ "工艺分析": [
+  "Process Analysis"
+ ],
+ "实验优化": [
+  "Experiment Optimization"
+ ],
+ "分析文献与历史实验数据": [
+  "Analyze literature and historical experiments"
+ ],
+ "评估反应器及工艺条件": [
+  "Evaluate reactor and process conditions"
+ ],
+ "辅助选择下一轮实验参数": [
+  "Guide the next experimental settings"
+ ],
+ "文献、历史实验或反应器条件": [
+  "Literature, historical experiments, or reactor conditions"
+ ],
+ "工艺分析、参数建议与验证结果": [
+  "Process analysis, suggested settings, and validation results"
+ ],
+ "不同分析模块的数据与计算条件以页面提示为准。": [
+  "Data and compute requirements depend on the selected analysis."
+ ],
+ "电池研发工具": [
+  "Battery Research Tools"
+ ],
+ "从材料筛选到电芯分析": [
+  "From material screening to cell analysis"
+ ],
+ "提供正极材料筛选、电解液配方评估、充电策略比较和无负极钠电分析。": [
+  "Screen cathode materials, assess electrolytes, compare charging strategies, and analyze anode-free sodium cells."
+ ],
+ "材料与配方": [
+  "Materials and Formulations"
+ ],
+ "工况与电芯": [
+  "Conditions and Cells"
+ ],
+ "筛选正极材料与评估电解液": [
+  "Screen cathodes and assess electrolytes"
+ ],
+ "比较充电策略": [
+  "Compare charging strategies"
+ ],
+ "分析无负极钠电的容量衰减": [
+  "Analyze capacity loss in anode-free sodium cells"
+ ],
+ "材料条件、配方或工况参数": [
+  "Material criteria, formulations, or operating conditions"
+ ],
+ "候选材料、配方评估与电芯趋势": [
+  "Material candidates, formulation assessments, and cell trends"
+ ],
+ "各工具研究对象与适用范围不同，结果以对应页面说明为准。": [
+  "Tools cover different systems and validity ranges; consult the corresponding product explanations."
+ ],
+ "物理约束的精确计算": [
+  "Physics-Constrained Precision Computing"
+ ],
+ "从「数据驱动的预测」时代进入「物理约束的精确计算」时代，以量子力学第一原理为基础，实现经典方法无法企及的计算精度。": [
+  "Moving from 'data-driven prediction' to 'physics-constrained precision computing' — grounded in quantum mechanical first principles for accuracy beyond classical methods."
+ ],
+ "可规模化的科学求解": [
+  "Scalable Scientific Solving"
+ ],
+ "用有限量子资源解决大规模问题：20 量子比特模拟等效 10,000 比特体系，打破传统模拟的规模天花板，让原本「难以求解」的问题变得可解、可快解。": [
+  "Solving large-scale problems with finite quantum resources: 20 qubits simulate 10,000-qubit systems, making 'unsolvable' problems solvable and fast."
+ ],
+ "科研成果工程化落地": [
+  "From Research to Industry"
+ ],
+ "不止于发论文，将顶尖科研成果封装为标准化产品，聚焦半导体、新能源、创新药物等真实产业场景，以可规模化的商业价值为目标。": [
+  "Beyond publishing — packaging frontier research into standardized products, targeting semiconductors, new energy, and innovative drug development with commercial scalability."
+ ],
+ "关于量坤": [
+  "About FieldQuantum"
+ ],
+ "使命与价值，": [
+  "Mission & Values, "
+ ],
+ "驱动产业变革": [
+  "Driving Industrial Change"
+ ],
+ "使命与愿景": [
+  "Mission & Vision"
+ ],
+ "推动产业重大变革": [
+  "Driving Industrial Transformation"
+ ],
+ "让原本「难以求解」的重大科研问题变得可解、可快解、可产业化": [
+  "Making intractable scientific problems solvable, fast, and industrially scalable"
+ ],
+ "量坤科技是一家专注以「量子+AI」重塑科学研发范式的创新型企业，打造面向未来的科学计算基础设施与生态体系。创始团队来自清华、北大、微软、华为、字节等顶尖学府与国际一流科研机构，兼具前沿理论突破与产业经验。": [
+  "FieldQuantum Technology focuses on reshaping the scientific R&D paradigm with Quantum+AI, building next-generation computing infrastructure. Our founding team comes from Tsinghua, Peking University, Microsoft, Huawei, and ByteDance — combining frontier research with industry experience."
+ ],
+ "使命：": [
+  "Mission: "
+ ],
+ "从真实产业难题出发，构建新一代「量子 × AI × HPC」异构智能计算平台，让重大研发问题的求解效率实现数量级提升。": [
+  "Starting from real industrial challenges, building a Quantum × AI × HPC heterogeneous platform to deliver order-of-magnitude gains in R&D efficiency."
+ ],
+ "愿景：": [
+  "Vision: "
+ ],
+ "成为全球产业科研智能化的引领者，重构科学领域的研发路径，大幅缩短从机理发现到工程验证的周期。": [
+  "To lead global industrial scientific intelligence — reconstructing R&D pathways and dramatically shortening discovery-to-validation cycles."
+ ],
+ "我们的价值观": [
+  "Our Values"
+ ],
+ "驱动我们前行的信念": [
+  "What Drives Us Forward"
+ ],
+ "精度 · 规模 · 落地，三位一体定义量坤的工程哲学": [
+  "Precision · Scale · Impact — the trinity defining our engineering philosophy"
+ ],
+ "量坤科技正式成立": [
+  "FieldQuantum Technology Founded"
+ ],
+ "量坤科技于北京正式成立，核心团队汇聚量子计算、人工智能与高性能计算领域顶尖人才，开启「量子+AI+HPC」异构智能计算平台的研发征程。": [
+  "FieldQuantum Technology was officially founded in Beijing. The core team brought together experts in quantum computing, AI, and HPC to begin developing the Quantum+AI+HPC heterogeneous intelligent computing platform."
+ ],
+ "参与组建北京量电融合产业创新中心": [
+  "Co-Founded Beijing Quantum-Electric Convergence Innovation Center"
+ ],
+ "2026年3月31日，量坤科技作为股东单位，在北京经济技术开发区（北京亦庄）参与组建「北京量电融合产业创新中心」，联合中电信量子、中兴通讯等9家单位共同推动量子与AI产业生态建设。": [
+  "On March 31, 2026, FieldQuantum co-founded the Beijing Quantum-Electric Convergence Industrial Innovation Center in Beijing E-Town (Yizhuang), together with China Telecom Quantum, ZTE, and 7 other institutions to advance the quantum-AI industrial ecosystem."
+ ],
+ "入选北京市创新型中小企业": [
+  "Selected as a Beijing Innovative SME"
+ ],
+ "2026年5月8日，量坤科技入选第五批北京市创新型中小企业，企业创新能力与成长潜力获官方认定。": [
+  "On May 8, 2026, FieldQuantum was selected into the fifth batch of Beijing Innovative SMEs, an official recognition of its innovation capability and growth potential."
+ ],
+ "设立海淀子公司": [
+  "Haidian Subsidiary Established"
+ ],
+ "2026年5月9日，完成海淀子公司「量坤前沿科技有限公司」的注册设立，进一步完善公司主体布局。": [
+  "On May 9, 2026, FieldQuantum completed the registration of its Haidian subsidiary, FieldQuantum Frontier Technology Co., Ltd., further refining the corporate structure."
+ ],
+ "完成天使＋轮融资": [
+  "Closed Angel+ Financing Round"
+ ],
+ "2026年5月底，量坤科技完成天使＋轮融资，由国汽投资、明势资本、东方嘉富、北京科创基金、力合金融及老股东共同投资。": [
+  "In late May 2026, FieldQuantum closed its Angel+ financing round, jointly invested by Guoqi Investment, Mingshi Capital, Oriental Fortune Capital, Beijing Sci-Tech Innovation Fund, Leaguer Financial, and existing shareholders."
+ ],
+ "联合发布国内首份量子纠错系统白皮书": [
+  "Co-Released China's First Quantum Error Correction White Paper"
+ ],
+ "2026年5月29日，量坤科技联合中国移动、相干科技、中科酷原，于6月初在 arXiv 预印本平台共同发布国内首份量子纠错系统白皮书《Real-Time Quantum Error Correction System Stack: Architecture, Algorithms, and Engineering Practice》。该成果是国内研究力量在量子纠错系统工程方向的首次联合发声，填补了产业联合体在纠错领域缺乏公开技术架构白皮书的空白，标志着国内联合研究力量迈入国际视野。": [
+  "On May 29, 2026, together with China Mobile, Coherent Technology, and Quanta CT, FieldQuantum co-released China's first quantum error correction system white paper, \"Real-Time Quantum Error Correction System Stack: Architecture, Algorithms, and Engineering Practice,\" on the arXiv preprint platform in early June. As the first joint statement by domestic research forces on QEC system engineering, it fills the gap of having no public technical-architecture white paper in this field among industry consortia, marking domestic joint research efforts stepping onto the international stage."
+ ],
+ "异构智能计算平台持续迭代": [
+  "Heterogeneous Intelligent Computing Platform Iteration"
+ ],
+ "量坤科技「量子+AI+HPC」异构智能计算科研平台进入密集研发阶段，聚焦生物医药、半导体与高端材料三大应用领域，持续深化与合作高校及科研机构的联合研发。": [
+  "FieldQuantum's Quantum+AI+HPC platform enters intensive development, focusing on biopharmaceuticals, semiconductors, and advanced materials, deepening joint R&D with partner universities and research institutions."
+ ],
+ "WAIC 2026 首发三大核心产品": [
+  "Three Core Products Launched at WAIC 2026"
+ ],
+ "2026年7月19日，量坤科技于世界人工智能大会（WAIC 2026）主办「量超智融合论坛」，创始人吕定顺博士发表主题演讲，并正式发布量启 AI Agent、fieldqkit 与元材智库三款核心产品，打通从算法到算力再到产品的完整技术闭环。": [
+  "On July 19, 2026, FieldQuantum hosted the Quantum-HPC-AI Convergence Forum at WAIC 2026 in Shanghai, where founder Dr. Lyu Dingshun launched three core products — the Qiqi AI Agent, fieldqkit, and MetaBank — closing the loop from algorithms to compute to product."
+ ],
+ "亮相 HICOOL 全球创业者峰会": [
+  "Exhibiting at the HICOOL Global Entrepreneur Summit"
+ ],
+ "2026年8月26日至29日，量坤科技参展 HICOOL 全球创业者峰会（北京中国国际展览中心顺义馆），携「量子×AI×HPC」量超智融合技术体系与异构智能计算解决方案亮相，集中展示量子计算实用化落地的最新成果。": [
+  "From August 26 to 29, 2026, FieldQuantum exhibits at the HICOOL Global Entrepreneur Summit (China International Exhibition Center, Shunyi Hall, Beijing), presenting its Quantum x AI x HPC convergence stack and heterogeneous intelligent computing solutions."
+ ],
+ "发展历程": [
+  "Our Journey"
+ ],
+ "量坤的": [
+  ""
+ ],
+ "成长足迹": [
+  "FieldQuantum's Milestones"
+ ],
+ "查看新闻动态": [
+  "Read the news"
+ ],
+ "产品": [
+  "Product",
+  "Products"
+ ],
+ "公司": [
+  "Company"
+ ],
+ "资源": [
+  "Resources"
+ ],
+ "技术博客": [
+  "Tech Blog"
+ ],
+ "投诉举报": [
+  "Report"
+ ],
+ "定价方案": [
+  "Pricing"
+ ],
+ "量子 · AI · HPC": [
+  "Quantum · AI · HPC"
+ ],
+ "量子计算 · 人工智能 · 高性能计算\n融合技术的探索者与实践者": [
+  "Quantum Computing · AI · HPC\nPioneers of convergence technology"
+ ],
+ "保留所有权利": [
+  "All rights reserved"
+ ],
+ "大模型": [
+  "Model"
+ ],
+ "智库": [
+  "Hub"
+ ],
+ "蛋白": [
+  "Protein"
+ ],
+ "生长": [
+  "Growth"
+ ],
+ "电池": [
+  "Battery"
+ ],
+ "公司新闻": [
+  "Company News"
+ ],
+ "行业洞察": [
+  "Research",
+  "Research Insight"
+ ],
+ "阅读全文": [
+  "Read More"
+ ],
+ "全部": [
+  "All"
+ ],
+ "量坤科技将亮相 HICOOL 2026 全球创业者峰会": [
+  "FieldQuantum to Exhibit at the HICOOL 2026 Global Entrepreneur Summit"
+ ],
+ "2026年8月26日至29日，HICOOL 全球创业者峰会将在北京中国国际展览中心（顺义馆）举办。量坤科技将携「量子×AI×HPC」量超智融合技术体系与异构智能计算解决方案参展，集中展示量子计算实用化落地的最新成果。": [
+  "From August 26 to 29, 2026, the HICOOL Global Entrepreneur Summit will be held at the China International Exhibition Center (Shunyi) in Beijing. FieldQuantum will exhibit its Quantum x AI x HPC convergence stack and heterogeneous intelligent computing solutions."
+ ],
+ "作为国内顶尖的创新创业标杆盛会，HICOOL 全球创业者峰会聚焦硬科技前沿，集聚优质科创项目、头部投资机构及产业资源，是国内硬科技展示、产业对接、资本联动的核心平台。2026年8月26日至29日，峰会将在北京中国国际展览中心（顺义馆）举办。量坤科技将重磅参展，携「量子×AI×HPC」量超智融合技术体系与异构智能计算解决方案亮相，集中展示量子计算实用化落地的最新成果。\n\n**立足产业痛点**\n\n当前，量子科技与人工智能已成为我国重点布局的核心战略赛道。伴随科研产业快速迭代，材料、生物医药、新能源、高端制造等领域的研发难度持续提升，传统计算方式存在精度不足、效率偏低、研发成本高昂等现实痛点，难以适配高端科研的复杂求解需求。立足产业实际需求，量坤科技专注 Quantum AI for Science 领域，以量子计算实用化为核心目标，深耕量子、人工智能与高性能计算的深度融合，搭建新一代科学计算基础设施。\n\n**发展与资质**\n\n量坤科技于 2026 年 1 月正式成立，先后完成数亿元天使轮、天使＋轮两轮融资，获得英诺天使基金、BV 百度风投、水木清华校友基金等机构加持。公司已获评北京市创新型中小企业资质，深度参与筹建北京量电融合产业创新中心，并联合中国移动发布量子纠错白皮书。\n\n**全栈式量子 AI 团队**\n\n公司组建了业内稀缺的全栈式量子 AI 核心团队，核心成员来自清华、北大、中科院等院校，核心研发骨干拥有华为、字节跳动等企业的产业经验，覆盖量子算法、高性能计算、AI 科学计算与产业化落地等关键领域。团队曾参与九章光量子计算机研发验证，完成谷歌量子优越性电路模拟突破，多分辨率量子嵌入算法有效解决大规模复杂体系的模拟难题，多项成果发表于 Nature 系列期刊。\n\n**量超智融合技术体系**\n\n本次亮相 HICOOL 峰会，量坤科技将展示升级迭代的量超智融合技术体系与产业化解决方案。公司的量子-经典混合调度架构，打通智能建模、异构算力调度、高精度仿真、科学数据预测全流程能力，依托「量子高精度求解、AI 智能化加速、超算高算力赋能」的融合优势，缩短科研迭代周期，降低实体产业的试错成本与研发投入。\n\n**多场景落地验证**\n\n目前，量坤科技的核心技术正在锂电电解液配方研发、高温超导材料模拟、创新药物分子筛选等多个重点场景落地验证。公司已构建从算力层、算法层、工具层到产业应用层的四层技术架构：依托多类型异构算力底座，结合量子经典混合算法，沉淀标准化软硬件工具链与调度能力，最终落地于材料、生物医药、新能源等真实产业场景。\n\n**展会信息**\n\n时间：2026 年 8 月 26 日 — 29 日；地点：北京 · 顺义国展中心。": [
+  "The HICOOL Global Entrepreneur Summit is one of China's flagship innovation and entrepreneurship events, bringing together deep-tech ventures, leading investors, and industrial resources. The 2026 edition runs from August 26 to 29 at the China International Exhibition Center (Shunyi Hall) in Beijing, where FieldQuantum will exhibit its Quantum x AI x HPC convergence stack.\n\n**Addressing Real Industrial Pain Points**\n\nAs R&D in materials, biopharmaceuticals, new energy, and advanced manufacturing grows harder, conventional computing hits limits in accuracy, throughput, and cost. FieldQuantum focuses on Quantum AI for Science, building next-generation scientific computing infrastructure on the deep integration of quantum computing, AI, and HPC.\n\n**Milestones and Credentials**\n\nFounded in January 2026, FieldQuantum has closed Angel and Angel+ rounds totalling several hundred million RMB, backed by Innoangel Fund, Baidu Ventures, and the Tsinghua Alumni Fund among others. The company is a certified Beijing Innovative SME, a founding participant of the Beijing Quantum-Electric Convergence Industrial Innovation Center, and co-published a quantum error correction white paper with China Mobile.\n\n**Full-Stack Quantum AI Team**\n\nThe core team comes from Tsinghua, Peking University, and the Chinese Academy of Sciences, with senior engineers from Huawei and ByteDance. Members contributed to the Jiuzhang photonic quantum computer validation and to a breakthrough in simulating Google's quantum supremacy circuits, with results published in the Nature family of journals.\n\n**Validated Across Multiple Scenarios**\n\nCore technology is being validated in lithium-battery electrolyte formulation, high-temperature superconductor simulation, and drug molecule screening, on a four-layer architecture spanning compute, algorithms, tooling, and industrial applications.\n\n**Event**\n\nAugust 26-29, 2026, Shunyi Hall, China International Exhibition Center, Beijing."
+ ],
+ "量坤科技携三大核心产品亮相 WAIC 2026": [
+  "FieldQuantum Unveils Three Core Products at WAIC 2026"
+ ],
+ "2026年7月19日，世界人工智能大会（WAIC 2026）期间，量坤科技主办「量超智融合论坛」，正式发布量启 AI Agent、fieldqkit 与元材智库三款核心产品，展示从算法到算力再到产品的完整技术闭环。": [
+  "On July 19, 2026, at WAIC 2026 in Shanghai, FieldQuantum hosted its Quantum-HPC-AI Convergence Forum and launched three products: the Qiqi AI Agent platform, the fieldqkit control suite, and the MetaBank materials prediction platform."
+ ],
+ "日前，2026 世界人工智能大会（WAIC 2026）于上海正式开幕。量坤科技携旗下最新「量子×AI×HPC」异构智能计算平台登陆本届大会，并主办「量超智融合论坛」。\n\n7 月 19 日，量坤科技创始人吕定顺博士于论坛期间发表「当量子计算遇见 AI 与 HPC」主题演讲，并正式发布三款核心产品：国内首个量子智能体平台「量启 AI Agent」、量子软硬件统一控制套件「fieldqkit」，以及材料科学数据智能预测平台「元材智库」。三款产品同期发布，展示了量坤科技「量超智」融合技术从算法到算力再到产品的完整技术闭环。\n\n「量子计算不只是少数物理学家书桌上的精致玩具，而应成为驱动千行百业创新的底层动力。」吕定顺博士在论坛上表示，「量坤科技利用现有的工具——量子技术、人工智能、高性能计算，通过技术融合让重大研发问题的求解效率实现数量级的提升，从而解决真实的产业需求。」\n\n**三大产品**\n\n**量启 AI Agent**：作为国内首个量子智能体平台，首次将「量」（QPU）、「超」（HPC）、「智」（AI）三线能力在统一架构下深度融合，构建具备自主推理、自动纠错与闭环迭代能力的智能科研系统。用户无需掌握专业量子算法知识，只需用自然语言描述科研问题，即可自动完成量子线路搭建、算力调度与结果分析的全流程。\n\n**fieldqkit**：量子软硬件统一控制套件，一套 API 跨接国内六家主流量子云平台，屏蔽底层硬件差异，自动编译、误差缓解、变分算法开箱即用，开发者一次编写、多平台运行，解决量子云平台碎片化难题。\n\n**元材智库**：材料科学数据智能预测平台，以真实、公开的实验金标数据为底座，输入一个分子即可预测其性质、逆向筛选候选分子，再通过双计算物理引擎逐一验证，对百万级候选库做高通量打分。覆盖结合能、折射率、介电常数、吸收光谱等性质，聚焦新药研发、高分子材料、光电材料和新材料数据库四大场景。\n\n**「量超智」三线交汇**\n\n量坤科技认为，就目前量子硬件发展态势而言，与其等待完美的硬件出现，不如通过算法和系统层面的创新，率先发挥出现有硬件的价值。这正是「量超智融合」技术路线的由来：量子技术负责最难啃的「一小块骨头」，AI 负责快速精准筛选方向，HPC 超算负责提供无噪声、无幻觉的「锚点」。\n\n**落地四大产业领域**\n\n量启 AI Agent 将率先在生物医药（蛋白质-配体结合自由能计算、AI 力场仿真、ADMET 性质预测）、新材料（缺陷态量子仿真、能带结构计算、二维材料性质预测）、锂电池（电极材料离子输运模拟、电解液配方优化）、高温超导（电子结构计算、超导材料制备工艺机制研究）四大高研发强度领域展开落地应用。\n\n吕定顺博士以新能源电池电解液研发为例阐述技术落地路径：元材智库首先通过 AI4S 生成模型对候选材料构型进行批量预测与初步打分，将候选空间压缩至千级规模；随后交由 fieldqkit 调用量子资源进行高精度计算，输出经典方法难以企及的性质排序；最终结果被推送至真实合成与表征环节，实验数据回流后进一步校准前两个环节的计算引擎，形成命中率逐轮提升的闭环。": [
+  "WAIC 2026 opened in Shanghai in July. FieldQuantum brought its Quantum x AI x HPC heterogeneous intelligent computing platform to the conference and hosted the Quantum-HPC-AI Convergence Forum.\n\nOn July 19, founder Dr. Lyu Dingshun delivered the keynote \"When Quantum Computing Meets AI and HPC\" and launched three core products: the Qiqi AI Agent, China's first quantum agent platform; fieldqkit, a unified quantum software-hardware control suite; and MetaBank, a materials-science data prediction platform. Together they close the loop from algorithms to compute to product.\n\n\"Quantum computing should not remain an elegant toy on a few physicists' desks — it should become the underlying engine driving innovation across industries,\" said Dr. Lyu.\n\n**Three Products**\n\n**Qiqi AI Agent**: the first domestic quantum agent platform, unifying QPU, HPC, and AI capabilities in a single architecture with autonomous reasoning, self-correction, and closed-loop iteration. Users describe a research problem in natural language; circuit construction, compute scheduling, and result analysis are handled automatically.\n\n**fieldqkit**: one API across six major domestic quantum cloud platforms, abstracting hardware differences with automatic compilation, error mitigation, and out-of-the-box variational algorithms — write once, run anywhere.\n\n**MetaBank**: grounded in real, public gold-standard experimental data. Input a molecule to predict its properties or run inverse screening, then validate with dual computational physics engines and score candidate libraries at scale. Covers binding energy, refractive index, dielectric constant, and absorption spectra across drug discovery, polymers, optoelectronic materials, and materials databases.\n\n**Why Convergence**\n\nRather than waiting for perfect hardware, FieldQuantum extracts value from today's devices through algorithmic and systems innovation: quantum handles the hardest kernel, AI narrows the search space, and HPC provides a noise-free, hallucination-free anchor.\n\n**Four Target Industries**\n\nQiqi AI Agent targets biopharmaceuticals, advanced materials, lithium batteries, and high-temperature superconductors — all high-intensity, high-value R&D domains."
+ ],
+ "量坤科技参与组建北京量电融合产业创新中心": [
+  "FieldQuantum Co-Founds Beijing Quantum-Electric Convergence Industrial Innovation Center"
+ ],
+ "2026年3月31日，量坤科技作为股东单位，联合中电信量子、中兴通讯等9家机构，在北京经济技术开发区共同组建「北京量电融合产业创新中心」，推动量子计算与智能计算产业生态建设。": [
+  "On March 31, 2026, FieldQuantum co-founded the Beijing Quantum-Electric Convergence Industrial Innovation Center in Beijing E-Town, together with China Telecom Quantum, ZTE, and 7 other institutions."
+ ],
+ "2026年3月31日，在北京经济技术开发区（北京亦庄），量坤科技作为股东单位之一，参与共同组建了「北京量电融合产业创新中心」。\n\n**创新中心概况**\n\n北京量电融合产业创新中心由中电信量子担任控股股东，联合通明湖信息城、中科弧光、伊辛智能、玻色量子、正则量子、摩笔生成、中兴通讯、国光量超及量坤科技共 9 家单位共同出资设立。\n\n**战略目标**\n\n创新中心旨在整合各股东在量子计算、智能计算及高速互联领域的技术资源，构建量电融合全栈生态，重点推进：\n\n**量子计算与 AI 融合**：探索量子算法与人工智能的深度协同，加速量子启发式优化在工程场景中的落地；\n\n**产业化应用**：聚焦生物医药、半导体材料、金融优化等高价值应用领域，推动量子技术从实验室走向产业；\n\n**标准与生态建设**：联合成员单位制定量电融合技术标准，构建开放的产业创新生态。\n\n**量坤科技的角色**\n\n量坤科技将以「量子+AI+HPC」异构智能计算平台为核心，在创新中心内重点承担量子计算化学与材料模拟相关的技术研发与产业化落地工作，助力构建量电融合的完整技术栈。\n\n量坤科技表示：\"加入北京量电融合产业创新中心，是量坤推动量子计算产业化落地的重要一步。我们相信，通过与各方伙伴的深度合作，能够更快地实现量子计算在生物医药、半导体等关键领域的实际应用价值。\"": [
+  "On March 31, 2026, FieldQuantum Technology participated in the co-founding of the Beijing Quantum-Electric Convergence Industrial Innovation Center at the Beijing Economic and Technological Development Area (Beijing E-Town / Yizhuang).\n\n**About the Innovation Center**\n\nThe center was established with China Telecom Quantum as controlling shareholder, jointly funded by Tongminhu Information City, SIOM Arc Light, Ising Intelligence, Bose Quantum, Canonical Quantum, Mobi Generation, ZTE, Guoguang Quantum Super, and FieldQuantum Technology — a total of 9 institutions.\n\n**Strategic Objectives**\n\nThe center aims to integrate member institutions' resources in quantum computing, intelligent computing, and high-speed interconnects to build a full-stack quantum-electric convergence ecosystem, focusing on:\n\n**Quantum-AI Integration**: Exploring deep synergy between quantum algorithms and AI to accelerate quantum-inspired optimization in engineering applications;\n\n**Industrial Applications**: Driving quantum technology deployment in high-value sectors including biopharmaceuticals, semiconductor materials, and financial optimization;\n\n**Standards & Ecosystem**: Jointly establishing quantum-electric convergence technical standards to build an open industrial innovation ecosystem."
+ ],
+ "「量子+AI+HPC」：重构下一代科研计算基础设施": [
+  "Quantum+AI+HPC: Reconstructing Next-Generation Scientific Computing Infrastructure"
+ ],
+ "本文深度解析量坤科技的核心技术路线——异构智能计算平台如何融合量子算法、AI 优化与高性能计算，加速生物医药、半导体与高端材料的科研进程。": [
+  "This article analyzes FieldQuantum's core technology approach — how the heterogeneous intelligent computing platform integrates quantum algorithms, AI optimization, and HPC to accelerate R&D in biopharmaceuticals, semiconductors, and advanced materials."
+ ],
+ "量坤科技提出的「量子+AI+HPC」异构智能计算路线，是对下一代科研计算基础设施的系统性重构。\n\n**为什么需要三者融合？**\n\n传统高性能计算在面对大规模量子体系模拟时，面临指数级计算量壁垒；纯量子计算受限于当前硬件的量子比特数量和噪声水平，尚无法直接处理真实复杂系统；而 AI 虽然在经验性预测上表现出色，却缺乏对量子效应的物理准确性保障。\n\n三者的深度融合，是突破这一困境的关键路径：\n\n**量子计算**提供对量子效应的精确描述能力，处理经典计算无法有效求解的核心子问题；\n\n**人工智能**通过机器学习加速量子化学计算中的势能面拟合、分子性质预测等关键环节，将计算成本降低数个量级；\n\n**高性能计算**提供算力底座，保障大规模并行任务的高效调度与执行。\n\n**三大核心应用场景**\n\n**生物医药**：量子精度的蛋白质-配体结合能计算，加速药物分子筛选与设计；\n\n**半导体材料**：量子力学精度的缺陷态模拟与能带结构计算，辅助新型半导体材料设计；\n\n**高端材料**：结合量子计算与 AI 的材料基因组计算，大幅缩短新材料从设计到验证的研发周期。\n\n量坤科技致力于将上述能力整合为一个可被科学家直接使用的统一计算平台，降低量子计算技术的使用门槛，让跨领域技术融合真正服务于产业科学研究。": [
+  "FieldQuantum Technology's Quantum+AI+HPC heterogeneous intelligent computing approach represents a systematic reconstruction of next-generation scientific computing infrastructure.\n\n**Why Do We Need All Three?**\n\nTraditional HPC faces exponential computational barriers when simulating large-scale quantum systems; pure quantum computing is limited by current hardware qubit counts and noise levels; while AI excels at empirical prediction but lacks physical accuracy guarantees for quantum effects.\n\nTheir deep integration is the key pathway to breaking through these limitations:\n\n**Quantum Computing** provides precise descriptions of quantum effects, handling core subproblems that classical computing cannot effectively solve;\n\n**Artificial Intelligence** accelerates key steps in quantum chemistry calculations — potential energy surface fitting, molecular property prediction — reducing computational costs by several orders of magnitude;\n\n**High-Performance Computing** provides the computational foundation for efficient scheduling and execution of large-scale parallel tasks.\n\n**Three Core Application Domains**\n\n**Biopharmaceuticals**: Quantum-accuracy protein-ligand binding energy calculations to accelerate drug molecule screening and design;\n\n**Semiconductor Materials**: Quantum mechanics-precision defect state simulation and band structure calculations to assist next-generation semiconductor material design;\n\n**Advanced Materials**: Materials genome calculations combining quantum computing and AI to dramatically shorten the R&D cycle from material design to validation."
+ ],
+ "量子计算如何加速生物医药研发：从机理发现到工程验证": [
+  "How Quantum Computing Accelerates Biopharmaceutical R&D: From Discovery to Validation"
+ ],
+ "生物医药领域的分子模拟是量子计算最具前景的应用方向之一。本文探讨量坤科技如何通过「量子+AI+HPC」平台，将药物分子筛选周期从数年压缩至数月。": [
+  "Molecular simulation in biopharmaceuticals is one of the most promising quantum computing applications. This article explores how FieldQuantum's platform aims to compress drug screening cycles from years to months."
+ ],
+ "生物医药是量坤科技重点布局的三大应用领域之一。在药物研发领域，量子计算的介入正在从根本上改变分子设计与筛选的范式。\n\n**传统药物研发的计算困境**\n\n一款新药从靶点发现到临床试验，通常需要 10-15 年时间，花费数十亿美元。其中，分子筛选与结合自由能计算是最耗时的环节之一。传统基于分子动力学或密度泛函理论（DFT）的计算方法，在面对蛋白质-配体复合体系时，往往存在精度不足或计算成本过高的两难困境。\n\n**量子方法的突破**\n\n量子化学方法（如 VQE、QITE 等）在原理上可以提供超越经典方法的计算精度，精确描述电子相关效应——而这正是影响分子结合亲和力的关键量子效应。\n\n量坤科技的「量子+AI+HPC」平台，通过以下技术组合实现对传统方法的突破：\n\n**量子内核 + 经典外层**：用量子算法精确处理关键量子子系统（活性位点电子结构），经典计算处理外层环境，大幅降低量子资源需求；\n\n**AI 势能面加速**：训练深度神经网络拟合量子精度势能面，将昂贵的量子计算变为高效的 AI 推理；\n\n**HPC 大规模并行**：在 HPC 集群上并行运行大量候选分子的筛选任务，实现高通量虚拟筛选。\n\n量坤科技与多家生物医药企业及科研机构开展合作，致力于将上述技术组合转化为可用的科研工具，帮助药物化学家大幅缩短从分子设计到临床候选化合物的研发周期。": [
+  "Biopharmaceuticals is one of FieldQuantum Technology's three key application domains. In drug development, quantum computing is fundamentally transforming molecular design and screening paradigms.\n\n**The Computational Challenge in Traditional Drug R&D**\n\nA new drug typically takes 10-15 years and billions of dollars to go from target discovery to clinical trials. Molecular screening and binding free energy calculation are among the most time-consuming steps. Traditional methods based on molecular dynamics or DFT face a dilemma of insufficient accuracy or prohibitive computational cost when dealing with protein-ligand complex systems.\n\n**The Quantum Breakthrough**\n\nQuantum chemistry methods (VQE, QITE, etc.) can in principle provide accuracy beyond classical methods, precisely describing electron correlation effects — the key quantum effects that influence molecular binding affinity.\n\nFieldQuantum's Quantum+AI+HPC platform achieves breakthroughs through the following technical combination:\n\n**Quantum Kernel + Classical Outer Layer**: Quantum algorithms precisely handle the critical quantum subsystem (active site electronic structure) while classical computing handles the outer environment, dramatically reducing quantum resource requirements;\n\n**AI Potential Energy Surface Acceleration**: Training deep neural networks to fit quantum-accuracy potential energy surfaces, transforming expensive quantum calculations into efficient AI inference;\n\n**HPC Large-Scale Parallelism**: Running screening tasks for large numbers of candidate molecules in parallel on HPC clusters for high-throughput virtual screening."
+ ],
+ "准备好加速您的研究了吗？": [
+  "Ready to Accelerate Your Research?"
+ ],
+ "立即联系量坤团队，了解定制化的量子-AI 融合计算解决方案。": [
+  "Contact the FieldQuantum team today to learn about customized quantum-AI convergence computing solutions."
+ ],
+ "立即联系我们": [
+  "Contact Us Now"
+ ],
+ "浏览产品": [
+  "Browse Products"
+ ],
+ "算法层：多分辨率量子嵌入": [
+  "Algorithm Layer: Multi-Resolution Quantum Embedding"
+ ],
+ "多分辨率量子嵌入算法（SIE），突破传统模拟规模限制：20 量子比特可模拟等效 10,000 比特体系，以量子力学第一原理实现实验级精度。同步研发 AI for Quantum 与 Quantum for AI 双向协同能力。": [
+  "Proprietary multi-resolution quantum embedding (SIE) breaks traditional simulation scale limits: 20 qubits simulate 10,000-qubit systems. First-principles quantum accuracy meets industrial scale, with bi-directional AI for Quantum and Quantum for AI synergy."
+ ],
+ "算力层：量子×经典异构调度": [
+  "Compute Layer: Quantum×Classical Heterogeneous Scheduling"
+ ],
+ "深度理解顶级量子系统与超算集群的协同应用，构建超越传统极限的「量子+经典」算力效率底座。核心成员曾在神威超算上将谷歌量子优越性验证时间从万年压缩至 8.5 天。": [
+  "Deep expertise in co-scheduling top quantum systems with supercomputing clusters. Core members compressed Google's quantum supremacy verification from 10,000 years to 8.5 days on the Sunway supercomputer."
+ ],
+ "工具层：标准化产品与行业智能体": [
+  "Tool Layer: Standardized Products & Industry Agents"
+ ],
+ "核心技术能力": [
+  "Core Technology"
+ ],
+ "三层技术架构，": [
+  "Three-Layer Architecture, "
+ ],
+ "重构科研计算范式": [
+  "Reconstructing Scientific Computing"
+ ],
+ "Quantum AI for Science": [
+  "Quantum AI for Science"
+ ],
+ "以": [
+  "Break Precision Ceiling with "
+ ],
+ "量子": [
+  "Quantum"
+ ],
+ "突破精度天花板": [
+  ""
+ ],
+ "以 ": [
+  "Reshape Efficiency with "
+ ],
+ "AI": [
+  "AI"
+ ],
+ " 重塑效率边界": [
+  ""
+ ],
+ "量坤科技以「量子 × AI × HPC」异构智能计算平台，让原本「难以求解」的重大科研问题变得可解、可快解、可产业化，推动产业重大变革。": [
+  "FieldQuantum's Quantum × AI × HPC heterogeneous platform makes previously intractable scientific problems solvable, fast, and industrially scalable — driving transformative breakthroughs across industries."
+ ],
+ "体验产品": [
+  "Explore Products"
+ ],
+ "联系团队": [
+  "Contact Our Team"
+ ],
+ "科研对话": [
+  "Research assistant"
+ ],
+ "用自然语言描述科研问题，规划计算任务。": [
+  "Describe your research question in natural language and plan a computation."
+ ],
+ "进入量启": [
+  "Open Qira"
+ ],
+ "导入 CIF，探索三维晶体结构与弹性模量估算。": [
+  "Import CIF to explore crystal structures and estimated elastic moduli."
+ ],
+ "进入乾坤大模型": [
+  "Open Qiankun Model"
+ ],
+ "云端计算": [
+  "Cloud computing"
+ ],
+ "提交量子电路，查看任务进度与运行结果。": [
+  "Submit quantum circuits and follow their progress and results."
+ ],
+ "进入乾坤云": [
+  "Open QASM Cloud"
+ ],
+ "材料数据": [
+  "Materials data"
+ ],
+ "查阅材料数据，浏览性质预测与参考结果。": [
+  "Explore materials data, property predictions and reference results."
+ ],
+ "进入元材智库": [
+  "Open Material Hub"
+ ],
+ "产品体验": [
+  "Explore our products"
+ ],
+ "从你的科研任务开始": [
+  "Start with your research task"
+ ],
+ "选择适合的产品，探索对话、计算与材料数据。": [
+  "Choose a product for research conversations, computation or materials data."
+ ],
+ "产品亮点": [
+  "Product Highlights"
+ ],
+ "面向科研的": [
+  "Products for "
+ ],
+ "产品与工具": [
+  "Scientific Research"
+ ],
+ "从描述科研需求、提交计算任务，到查询数据与预测性质，选择适合当前任务的产品。": [
+  "Choose a product for describing research tasks, submitting computations, or exploring data and molecular properties."
+ ],
+ "查看全部产品与工具 →": [
+  "Explore all products and tools →"
+ ],
+ "已完成融资": [
+  "Angel Round Completed"
+ ],
+ "硕博士及以上": [
+  "Master's Degree or Higher"
+ ],
+ "合作硬件方": [
+  "Hardware Partners"
+ ],
+ "单卡 GPU 相对 CPU 加速": [
+  "GPU vs CPU Speedup (Single Card)"
+ ],
+ "按任务选择": [
+  "Choose by Task"
+ ],
+ "产品使用一览": [
+  "Product Guide"
+ ],
+ "产品使用对照表，可横向滚动": [
+  "Scrollable product comparison"
+ ],
+ "各产品所需输入、主要结果及入口": [
+  "Product inputs, outputs, and entry points"
+ ],
+ "需要准备": [
+  "Inputs"
+ ],
+ "主要结果": [
+  "Outputs"
+ ],
+ "产品入口": [
+  "Open"
+ ]
+}

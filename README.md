@@ -1,0 +1,57 @@
+# FieldQuantum website
+
+23 pages, each in English and Chinese. Static files: no framework, no trackers, no requests to other servers.
+
+- `node build.mjs` writes the finished site to `dist/`, which can go on any static host. It needs Node 20 or later and nothing else. `404.html` is the error page.
+- `content.mjs` and `detail.mjs` hold the copy, both languages side by side. `lib.mjs` and `build.mjs` hold the page templates.
+- `src/style.css` is the design. `src/site.js` runs the opening, the movement on scroll, the circuit simulator, the menus and in-frame navigation. `src/drawings.js` draws the molecule and the crystal. `src/lenis.js` is Lenis 1.3 (MIT), which smooths the scroll on the pages led by a photograph.
+- `calc/` holds the script behind `src/static/field.bin`, the electron density of benzene.
+- `tools/bundle.mjs preview.html` packs the whole site into one file for review. `tools/share.cjs` makes the pictures shown when a link is shared.
+- `tests/test.cjs` checks links, layout at eight widths, contrast (also over photographs), how far each photograph is stretched on high-density screens, the opening, movement, the simulator (against a second, separate calculation) and the fallbacks. `tests/preview.cjs` checks the one-file preview. Set `PW` to a playwright-core path and `CHROME` to a browser. `ONLY=api.html,index.html` narrows it.
+
+After changing Chinese copy, rebuild the font subset so new characters are included:
+`HAN=path/to/alibaba-pu-hui-ti-3-0 PYFT=pyftsubset node build.mjs`
+
+## Hosting on Vercel
+
+`vercel.json` holds every setting, so importing the repository is enough: Vercel runs `node build.mjs` and serves `dist/`. Each push to `main` publishes a new version.
+
+Every page is sent with `X-Robots-Tag: noindex, nofollow`, so search engines leave the site alone while it is under review. Before launch, take that header out of `vercel.json`.
+
+## The brackets
+
+Dirac's bra-ket notation is the one device of the site. ⟨ and ⟩ are drawn upright with straight strokes, and they mean one thing: this can be done, you are here, or this is pointed at. Two actions side by side share the bar, ⟨this|that⟩.
+
+- They are made in one place, `--bra` and `--ket` in `src/style.css`. Four properties fit them to any text: `--w` and `--h` their size, `--o` the distance from the text, `--y` the shift to the middle of the letters.
+- They hang outside the text, so every line keeps the same left edge.
+- The circuits, the map and the opening draw the same shape in SVG. The logo keeps its own.
+
+## Where the words come from
+
+Every statement about the company, its products and its numbers is from fieldquantum.tech as it was on 24 December 2026.
+
+- The Chinese is the text of that site. `tools/trace.py <crawled pages>` looks up every Chinese sentence there and prints what it cannot find word for word: page titles, descriptions of pictures for screen readers, interface words such as "skip to content", and lines that the original splits over several elements.
+- The English is the company's own wherever the original site has English in its scripts (216 pairs, kept in `official_en.json`). The rest is translated from the Chinese. `tools/pairs.mjs <file.json>` lists every line of the site in both languages.
+- The circuit on the home and QASM Cloud pages is the one the original simulator opens with. The molecule is the one Material Hub opens with (benzene, `c1ccccc1`). The three crystals are the example structures of the original crystal page: strontium titanate, silicon and rock salt.
+
+## Pictures
+
+There are no renders and no AI-generated pictures. Every picture is a real photograph or a real microscope picture. `tools/pictures.py <originals> <output>` crops them, gives them one colour treatment and saves the sizes. Nothing was added to any of them. In `lab`, four small patches are darkened: two that the photographer had already blurred, a note on a rack, and a supplier's name.
+
+The photographs are Google's press pictures and show Google's hardware. The foot of each page credits them. Originals: `https://storage.googleapis.com/gweb-uniblog-publish-prod/original_images/<file>`.
+
+| Picture | Where it is | File | Where it was published |
+|---|---|---|---|
+| `lab` | home, opening | `Q_Lab_tour_Still006_1.jpg` | https://blog.google/innovation-and-ai/technology/research/behind-the-scenes-google-quantum-ai-lab/ |
+| `chip` | home, algorithm layer | `GoogleQuantumAI_WillowChip_Closeup04.jpg` | https://blog.google/innovation-and-ai/technology/research/quantum-echoes-willow-verifiable-quantum-advantage/ |
+| `die` | Technology, opening | the same file | the same article |
+| `racks` | Technology, compute layer | `Ironwood_superpod.jpg` | https://blog.google/innovation-and-ai/infrastructure-and-cloud/google-cloud/ironwood-google-tpu-things-to-know/ |
+| `wire` | home, beside the company text: quantum computing | `QuantumComputer.png` | https://blog.google/innovation-and-ai/technology/research/quantum-hardware-verifiable-advantage/ |
+| `board` | home, beside the company text: AI | `ironwood-hero.png` | the Ironwood article above |
+| `row` | home, beside the company text: HPC | `ironwood-hero.png` | the Ironwood article above |
+| `aisle` | Qira | `ironwood-hero.png` | the Ironwood article above |
+| `coils` | Company | `L1001386.jpg` | https://blog.google/technology/ai/what-our-quantum-computing-milestone-means/ |
+| `tower` | Careers | `L1001386.jpg` | the same article |
+| `cells`, `drift` | Protein Design, Industries | human fat cells, actin stain, dataset `cpg0011-lipocyteprofiler`, plate `BR00112232`, wells C09 and G10 | Broad Institute, Cell Painting Gallery, https://registry.opendata.aws/cellpainting-gallery/ (CC0, public domain; the gallery asks to be cited) |
+
+The molecule, the crystals, the ten thousand marks, the circuit, the charts and the office map are drawings made from numbers. The molecule is drawn live from the calculation in `calc/`, each crystal from its own lattice.
