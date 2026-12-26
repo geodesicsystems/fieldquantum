@@ -8,7 +8,7 @@ const sizes = n => FILES.map(f => f.match(new RegExp(`^${n}-(\\d+)\\.webp$`))).f
 export const ALT = {
   lab: ['An open quantum computer hanging in its laboratory, with tiers of gold plates and hundreds of signal lines', '实验室中打开的量子计算机，多层镀金圆盘与数百条信号线'],
   chip: ['The edge of a quantum chip under a macro lens, with a row of bond pads', '微距镜头下的量子芯片边缘与一排焊盘'],
-  die: ['A quantum chip under a macro lens: the dark processor and the bond pads along its edge', '微距镜头下的量子芯片：深色处理器与边缘的焊盘'],
+  gold: ['The lower stages of a quantum computer: gold-plated plates, coiled signal lines, and connectors against a black background', '量子计算机的下部：镀金圆盘、盘绕的信号线与接头，背景全黑'],
   coils: ['Curved signal lines, copper braids, and coils between the gold plates of a quantum computer', '量子计算机镀金圆盘之间弯曲的信号线、铜编织带与盘管'],
   racks: ['A long curved row of server racks filled with cables', '一排布满线缆的机柜'],
   wire: ['The gold plates and signal lines of a quantum computer', '量子计算机的镀金圆盘与信号线'],
@@ -24,7 +24,7 @@ Object.assign(ALT, { cells: ['A row of battery test cells in blue holders, each 
   vessel: ['A whole quantum computer in its vessel: gold plates one below the other, and the chip at the foot', '真空筒内完整的量子计算机：层层镀金圆盘，芯片位于底部'] });
 Object.assign(ALT, { plates: ['The gold plates, coils, and white signal lines of a quantum computer', '量子计算机的镀金圆盘、盘管与白色信号线'], chips: ALT.board, hall: ['An aisle of server racks with bundles of cables running into the distance', '一条机柜通道，成束线缆向远处延伸'], trio: ['A quantum computer, AI chips on their board, and an aisle of server racks, side by side', '量子计算机、电路板上的 AI 芯片与机柜通道'] });
 // Whose photograph it is. Google's, unless it says so here.
-export const CREDIT = { cells: 'IBM', corridor: 'Connie Zhou / IBM', core: 'IBM', vessel: 'IBM' };
+export const CREDIT = { cells: 'IBM', corridor: 'Connie Zhou / IBM', gold: 'Graham Carlow / IBM', core: 'IBM', vessel: 'IBM' };
 export const shotBy = n => t('Photograph: ', '摄影：') + (CREDIT[n] || 'Google');
 export const photo = (n, at = '100vw', eager = 0) => { const w = sizes(n), tall = sizes(n + '-tall'), big = w.at(-1), r = size(`${n}-${big}.webp`), set = (k, a) => a.map(x => `@/photo/${k}-${x}.webp ${x}w`).join(', ');
   const img = `<img src="@/photo/${n}-${big}.webp" srcset="${set(n, w)}" sizes="${at}" width="${r[0]}" height="${r[1]}" alt="${T(ALT[n])}"${eager ? ' fetchpriority="high"' : ' loading="lazy"'} decoding="async">`;
