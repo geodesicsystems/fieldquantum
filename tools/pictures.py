@@ -95,11 +95,15 @@ if __name__ == '__main__':
         im = macro(925, 350, 1740, 599.5)
         save(im, 'chip', [im.width, 2400, 1500], 92)
         save(im.crop((int(im.width * .16), 0, int(im.width * .16) + int(im.height * 1.12), im.height)), 'chip-tall', [1200], 92)
-    if want('die'):      # the same chip, framed for a full window
-        im = macro(585, 196, 1226, 597, .17, .76)
-        save(im, 'die', [im.width, 1600], 92)
-        im = macro(896, 214, 1172, 811, .17, .76)
-        save(im, 'die-tall', [im.width, 780], 92)
+    if want('gold'):     # the lower stages of a quantum computer against black. The black is carried on to the left and below, so that the machine hangs free
+        im = ImageEnhance.Color(Image.open(SRC / 'quantum-computers-and-accelerated-discovery_40645906341_o.jpg').convert('RGB').filter(LUT[.42])).enhance(.86)
+        im = im.point([max(0, round((i - 12) * 255 / 243)) for i in range(256)] * 3)      # the last glow of the backdrop goes, or its edge would show
+        im.paste((0, 0, 0), (3335, 3150, 3384, 3360))                                      # one stray reflection beside the machine
+        wide, tall = Image.new('RGB', (7904, 4446)), Image.new('RGB', (3300, 4125))
+        wide.paste(im, (7904 - im.width, 0))
+        tall.paste(im, (-2040, 0))
+        save(wide, 'gold', [3840, 1920], 86)
+        save(tall, 'gold-tall', [1320, 780], 84)
     if want('coils'):    # signal lines inside an open quantum computer
         full = Image.open(SRC / 'L1001386.jpg').convert('RGB')
         save(burn(full.crop((3189, 1125, 5826, 2292)).filter(LUT[.42]), (.075, -.9, .76, 1.9), .36, .034), 'coils', [2637, 1600], 86)
@@ -110,7 +114,7 @@ if __name__ == '__main__':
         save(im.crop((int(im.width * .3), 0, int(im.width * .3) + im.height, im.height)), 'racks-tall', [im.height], 86)
     if want('tower'):    # the wiring of a quantum computer, upright
         save(Image.open(SRC / 'L1001386.jpg').convert('RGB').crop((3930, 1165, 5110, 2958)).filter(LUT[.42]), 'tower', [1180, 820], 86)
-    if want('edge'):     # the same chip once more: its rim on a metal mesh, with lines drawn by lithography that split the light
+    if want('edge'):     # the same chip: its rim on a metal mesh, with lines drawn by lithography that split the light
         im = macro(130, 26, 1150, 638, .17, .76)
         save(im, 'edge', [2880, 1600], 88)
         im = macro(352, 60, 772, 900, .17, .76)
