@@ -159,19 +159,19 @@ const whole = h => h.replace(/(<h[123][^>]*>)([^<]+)(?=<span class="k">)/g, (m, 
 const marks = h => L !== 'zh' ? h : h.replace(/(<(?:svg|pre|textarea)[\s\S]*?<\/(?:svg|pre|textarea)>|<[^>]*>)|([」）》，。、；：])(?=[，。、；：）」》「（《])/g, (m, tag, a) => tag || `<span class="hw">${a}</span>`);
 // Chinese has no spaces, so a browser breaks a heading anywhere. Here a line can only end between words.
 const words = new Intl.Segmenter('zh', { granularity: 'word' }), CJK = /^(?:[\u4e00-\u9fff]{2,}|[」）》][的了])$/;
-const OWN = /(工程化|创新型|电解液|实验室|数据库|错误码|量坤科技|乾坤大模型|元材智库|第一性原理|高温超导|海淀子公司|多分辨率|一句话|乾坤云|量子云|工程师|研究员|实习生|创业者|白皮书|规模化|标准化|反应器|保真度|全栈式|量超智|冷启动|光刻胶|大模型|智能体|算法层|算力层|工具层|量坤|量启|靶点|真炉|电芯|机理|重构|范式|算力|首份|量子|纠错|新药|在招|首发|三线|交汇|三种|前行|异构|资质|组建|全栈|步骤|展会|重塑|举报|优化|虚拟|闭环|一览|角色|量电|预览|接入|文档|可用|可快解|可产业化|亮相|随时|欢迎|智库|金标|首个|三个|四级)/; // terms the general dictionary cuts in the wrong place
+const OWN = /(自由能|蛋白质|工程化|创新型|电解液|实验室|数据库|错误码|量坤科技|乾坤大模型|元材智库|第一性原理|高温超导|海淀子公司|多分辨率|一句话|乾坤云|量子云|工程师|研究员|实习生|创业者|白皮书|规模化|标准化|反应器|保真度|全栈式|量超智|冷启动|光刻胶|大模型|智能体|算法层|算力层|工具层|量坤|量启|靶点|真炉|电芯|机理|重构|范式|算力|首份|量子|纠错|新药|在招|首发|三线|交汇|三种|前行|异构|资质|组建|全栈|步骤|展会|重塑|举报|优化|虚拟|闭环|一览|角色|量电|预览|接入|文档|可用|可快解|可产业化|亮相|随时|欢迎|智库|金标|首个|三个|四级)/; // terms the general dictionary cuts in the wrong place
 // and terms it cuts to pieces: no line ends inside one of them
 const TERMS = new RegExp(`(?:${`横场伊辛 自旋链 自旋态 海森堡 对数正态 量子比特 比特 基态 弛豫 全脱 满电 脱嵌 脱锂 含锂率 含锂 邻域 降权 挑点 巯基 实测 残基 归约 后端 云端 离线 在线 束流 网格 插值 外推 扎堆 读数器 读数 开环 基线 二硫键 侧链 主链 跨链 靶链 链对 链内 链路 基团 配体场 配体 带隙 苏氨酸 酪氨酸 胱氨酸 赝势 组分 海淀区 北四环西路 腺苷 二联体 阈值 归因 归类 归一 达标 门控 傅里叶 伊马替尼 四氢呋喃 高通量 数量级 量级 五险一金 中科酷原 吕定顺 顺义国展中心 顺义馆 千行百业 开箱即用 贝叶斯 三选一 五选一 三分类 钛酸锶 钙钛矿 帕累托 价态 多价 配比 超算 端到端 国汽投资 预印本 银谷大厦 半高宽 位错 薪资 带薪 评测 封装 账号 内测 白名单 字段 真机 滚轮 缩放 中位数 径向 横向 留出集 留出 谷歌 神威 优越性 万年 体相 空位 加权 适配 高端 晶圆 托盘 卷芯 晶胞 位点 占位 模量 能垒 能带 构建 构型 构象 建模 判据 判别力 工况 炉次 开炉 评分 钠电 锂电 两个 每个 这个 这些 这条 这套 这是 那条 单个 逐个 逐位 逐点 逐轮 每轮 每条 每篇 每点 每档 两项 两种 两条 两组 两批 两倍 两轮 七种 三款 一款 一组 一门 四维 二维 一维 五帧 上传 页面 产出 做过 配对 通量 用来 出处 博客 仍需 仍可 校验 收敛 总盐 为准 个月 数月 数年 数亿元 华为 清华 硕博 亦庄 科创 参展 您的 插补 空值 真值 均值 差值 取值 给定 给出 铺开 铺满 气相 回合 可选 所选 判错 判为 误判 铜基 铁基 超导 套件 无需 仅需 筛查 初筛 装进 装有 读出 对齐 点选 链接 轮询 对账 更早 铜箔 虚线 此处 渗流 耗时 后续 墙钟 掺杂 前驱体 前两个 单隐层 隐层 响应面 响应体 响应头 同台 上界 下界 上下界 方差 同构 载气 瞬态 对拍 对标 边界层 算例池 算例 回验 热壁 选型 硬罚 回显 接线 几炉 一炉 外扩 重放 回放 回填 回落 各向 填完 填好 维数 核函数 靶材 腔体 气路 折中 测温 成核 旋钮 唯象 自检 自带 自研 自洽 顶级 顶会 激酶 光刻 极紫外 芯片 复用 脂水 去盐 去重 真算 直算 现算 现跑 暂未 暂不 折射率 量纲 乙腈 亚砜 含铂 子串 子集 子样本 泛函 亲和力 内核 微信 对接 赛道 英诺天使 百度风投 东方嘉富 明势资本 中兴 字节跳动 赋能 工具链 玻色 摩笔 旨在 互联 变分 锚点 制备 交由 调用 调研 运维 开源 涵盖 容错 预处理 期权 专项 大厂 投递 汇聚 征程 迈入 引领 骨架 整条 跑完 数组 外网 补上 院所 势能面 拟合 联动 试错 获评 千级 多肽 键长 基组 单点 胜率 灰度 模块 多体 多模态 多项 收录 未见 选中 选错 重磅 困境 两难 两件事 一小块 科普 语料 套用 核聚变 竞争力 岛密度 指数级 实验级 计算量 全流程 工作流 人工智能 基因组 缺陷态 第一原理 新材料 新能源 创新药物 创新药 量电融合`.split(/\s+/).sort((a, b) => b.length - a.length).join('|')})`, 'g');
 // A word that only leans on the one before it, such as 的, does not begin a line.
 const LEAN = /^[的了吗性化率度器式者员]$/;
-const keep = x => x.replace(/<span class="nb">[^<]*<\/span>|<[^>]*>|[^<]+/g, m => {
-  if (m[0] === '<') return m;
+const cut = m => {
   const ends = new Set(), out = []; let at = 0, from = 0;
   for (const s of m.split(OWN).flatMap(x => OWN.test(x) ? [x] : [...words.segment(x)].map(y => y.segment))) { if (LEAN.test(s) && /[\u4e00-\u9fff」）》]/.test(m[at - 1] || '')) ends.delete(at); ends.add(at += s.length); }
   for (const t of m.matchAll(TERMS)) for (let i = 1; i < t[0].length; i++) ends.delete(t.index + i);
   for (const e of ends) { out.push(m.slice(from, e)); from = e; }
-  return out.map(w => CJK.test(w) ? `<span class="nb">${w}</span>` : w).join('');
-});
+  return out;
+};
+const keep = x => x.replace(/<span class="nb">[^<]*<\/span>|<[^>]*>|[^<]+/g, m => m[0] === '<' ? m : cut(m).map(w => CJK.test(w) ? `<span class="nb">${w}</span>` : w).join(''));
 const ASIDE = '<(?:svg|pre|textarea|button|select)[\\s\\S]*?<\\/(?:svg|pre|textarea|button|select)>|<a class="(?:btn|txt)\\b[^>]*>[^<]*', NAME = new RegExp(`(${ASIDE}|<span class="nb">[^<]*<\\/span>|<[^>]*>)|(北京量电融合)(产业创新中心)|((?:量子|QPU|HPC)[ \u00a0][×+][ \u00a0](?:经典|AI)(?:[ \u00a0][×+][ \u00a0]HPC)?|量启 AI Agent|量坤科技|元材智库|乾坤大模型|乾坤云|中电信量子|中科弧光|玻色量子|正则量子|国光量超|伊辛智能|摩笔生成|中兴通讯|通明湖信息城|中国国际展览中心|天使[＋+]轮|(?:\\d{4}年)?\\d{1,2}月(?:\\d{1,2}日)?)`, 'g');
 const names = h => L !== 'zh' ? h : h.replace(NAME, (m, tag, a, b, n) => tag || (a ? `<span class="nb long"><span class="nb">${a}</span><wbr><span class="nb">${b}</span></span>` : `<span class="nb">${n.replace('＋', '+').replaceAll(' ', NB)}</span>`));
 // A heading that begins with 「 lets it hang outside, so that its first character stands on the edge.
@@ -182,7 +182,7 @@ const zhLeads = h => L !== 'zh' ? h : h.split(/(<div class="prose">[\s\S]*?<\/di
 const counts = h => L !== 'zh' ? h : h.replace(new RegExp(`(${ASIDE}|<[^>]*>)|(?<![\\d.,-])(\\d[\\d,.]*%?) (?=[\u4e00-\u9fff])| = (?=[\\d.−])`, 'g'), (m, tag, n, at, all) => tag || (!n ? NB + '=' + NB : /^20\d\d$/.test(n) && all[at + 5] !== '年' ? m : n + NB));
 // The closing words of a paragraph stay together, so that no last line is left with a single scrap.
 const tail = x => {
-  const parts = L === 'zh' ? [...words.segment(x)].map(y => y.segment) : x.split(/(?<= )/), full = L === 'zh' ? 5 : 9;
+  const parts = L === 'zh' ? cut(x) : x.split(/(?<= )/), full = L === 'zh' ? 5 : 9;
   let n = parts.length, end = '';
   while (n > 1 && (end.trim().length < full || /^[\s，。、；：）」？！·×+=/-]/.test(end))) end = parts[--n] + end;
   return n > 1 && end.length < (L === 'zh' ? 14 : 26) ? parts.slice(0, n).join('') + `<span class="nb">${end}</span>` : x;
