@@ -4,7 +4,7 @@ Every picture is a real photograph. Nothing is added or removed: each one is cro
 colour grade, and in some cases darkened in places, the way a print is burned in."""
 import sys, colorsys
 from pathlib import Path
-from PIL import Image, ImageEnhance, ImageFilter, ImageDraw
+from PIL import Image, ImageChops, ImageEnhance, ImageFilter, ImageDraw
 Image.MAX_IMAGE_PIXELS = None
 SRC, OUT = Path(sys.argv[1]), Path(sys.argv[2])
 
@@ -110,11 +110,20 @@ if __name__ == '__main__':
         im = macro(925, 350, 1740, 599.5)
         save(im, 'chip', [im.width, 2400, 1500], 92)
         save(im.crop((int(im.width * .16), 0, int(im.width * .16) + int(im.height * 1.12), im.height)), 'chip-tall', [1200], 92)
-    if want('die'):      # the same chip, framed for a full window
-        im = macro(585, 196, 1226, 597, .17, .76)
-        save(im, 'die', [im.width, 1600], 92)
-        im = macro(896, 214, 1172, 811, .17, .76)
-        save(im, 'die-tall', [im.width, 780], 92)
+    if want('gold'):     # the lower stages of a quantum computer against black. The black is carried on to the left and below, so that the machine hangs free
+        im = ImageEnhance.Color(Image.open(SRC / 'quantum-computers-and-accelerated-discovery_40645906341_o.jpg').convert('RGB').filter(LUT[.42])).enhance(.86)
+        im = im.point([max(0, round((i - 12) * 255 / 243)) for i in range(256)] * 3)      # the last glow of the backdrop goes, or its edge would show
+        im.paste((0, 0, 0), (3335, 3150, 3384, 3360))                                      # one stray reflection beside the machine
+        dusk = Image.new('L', (1, im.height), 255)        # the top comes out of the dark, so that no edge cuts the machine off
+        for y in range(460):
+            dusk.putpixel((0, y), round(255 * (v := y / 460) * v * (3 - 2 * v)))
+        im = Image.composite(im, Image.new('RGB', im.size), dusk.resize(im.size))
+        wide, tall = Image.new('RGB', (7904, 4446)), Image.new('RGB', (3300, 4125))
+        wide.paste(im, (7904 - im.width, 0))
+        tall.paste(im, (-2040, 0))
+        # black becomes the navy of the page already here, so that not even a hairline shows where the window begins
+        save(ImageChops.lighter(wide, Image.new('RGB', wide.size, '#0b1527')), 'gold', [3840, 1920], 88)
+        save(ImageChops.lighter(tall, Image.new('RGB', tall.size, '#0b1527')), 'gold-tall', [1320, 780], 86)
     if want('coils'):    # signal lines inside an open quantum computer
         full = Image.open(SRC / 'L1001386.jpg').convert('RGB')
         save(burn(full.crop((3189, 1125, 5826, 2292)).filter(LUT[.42]), (.075, -.9, .76, 1.9), .36, .034), 'coils', [2637, 1600], 86)
@@ -123,7 +132,7 @@ if __name__ == '__main__':
         im = crop('Ironwood_superpod.jpg', 0, 0, 1, 1)
         save(im, 'racks', [1600, 900], 86)
         save(im.crop((int(im.width * .3), 0, int(im.width * .3) + im.height, im.height)), 'racks-tall', [im.height], 86)
-    if want('edge'):     # the same chip once more: its rim on a metal mesh, with lines drawn by lithography that split the light
+    if want('edge'):     # the same chip: its rim on a metal mesh, with lines drawn by lithography that split the light
         im = macro(130, 26, 1150, 638, .17, .76)
         save(im, 'edge', [2880, 1600], 88)
         im = macro(352, 60, 772, 900, .17, .76)

@@ -77,6 +77,7 @@ There are two kinds, and the line under each picture says which one it is: real 
 - `leads`: a finger in the corner.
 - `vessel`: the lit ceiling, the reflections in the glass, the edges and the foot.
 - `cells` and `corridor` are darker as a whole.
+- `gold`: the top edge, and one stray reflection beside the machine. Its black backdrop is carried on to the left and below, and is turned into the navy of the page in the file itself.
 
 The photographs are press pictures of Google and IBM and show their hardware and laboratories, not FieldQuantum's. The foot of each page credits them. They have not been cleared for use. Originals from Google: `https://storage.googleapis.com/gweb-uniblog-publish-prod/original_images/<file>`. Originals from IBM: https://newsroom.ibm.com/media-quantum-innovation
 
@@ -84,8 +85,8 @@ The photographs are press pictures of Google and IBM and show their hardware and
 |---|---|---|---|
 | `lab` | home, opening | `Q_Lab_tour_Still006_1.jpg` | https://blog.google/innovation-and-ai/technology/research/behind-the-scenes-google-quantum-ai-lab/ |
 | `chip` | home, algorithm layer | `GoogleQuantumAI_WillowChip_Closeup04.jpg` | https://blog.google/innovation-and-ai/technology/research/quantum-echoes-willow-verifiable-quantum-advantage/ |
-| `die` | Technology, opening | the same file | the same article |
-| `edge` | Industries, opening | the same file | the same article |
+| `gold` | Technology, opening | `quantum-computers-and-accelerated-discovery_40645906341_o.jpg` | Graham Carlow for IBM, https://newsroom.ibm.com/media-quantum-innovation |
+| `edge` | Industries, opening | the same file as `chip` | the same article |
 | `racks` | Technology, compute layer; Products, Qira; home, card of the article on quantum, AI and HPC | `Ironwood_superpod.jpg` | https://blog.google/innovation-and-ai/infrastructure-and-cloud/google-cloud/ironwood-google-tpu-things-to-know/ |
 | `wire` | home, beside the company text: quantum computing | `QuantumComputer.png` | https://blog.google/innovation-and-ai/technology/research/quantum-hardware-verifiable-advantage/ |
 | `board` | home, beside the company text: AI | `ironwood-hero.png` | the Ironwood article above |
