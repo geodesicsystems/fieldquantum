@@ -16,16 +16,40 @@ export const ALT = {
   row: ['A row of server racks with yellow and blue cables', '一排布满黄色与蓝色线缆的机柜'],
   tower: ['The gold plates, coils, and white signal lines of a quantum computer', '量子计算机的镀金圆盘、盘管与白色信号线'],
   aisle: ['An aisle of server racks with bundles of cables running into the distance', '一条机柜通道，成束线缆向远处延伸'],
+  signal: ['The gold plates of a quantum computer, and behind them electronics with blue cables', '量子计算机的镀金圆盘，背后是连着蓝色线缆的电子设备'],
   edge: ['The rim of a quantum chip on a metal mesh: fine lines drawn by lithography split the light into its colors', '金属网上的量子芯片边缘，光刻形成的细密线条将光线分解成七彩'] };
+Object.assign(ALT, { plates: ALT.tower, chips: ALT.board, hall: ALT.aisle, trio: ['A quantum computer, AI chips on their board, and an aisle of server racks, side by side', '量子计算机、电路板上的 AI 芯片与机柜通道'] });
 export const photo = (n, at = '100vw', eager = 0) => { const w = sizes(n), tall = sizes(n + '-tall'), big = w.at(-1), r = size(`${n}-${big}.webp`), set = (k, a) => a.map(x => `@/photo/${k}-${x}.webp ${x}w`).join(', ');
   const img = `<img src="@/photo/${n}-${big}.webp" srcset="${set(n, w)}" sizes="${at}" width="${r[0]}" height="${r[1]}" alt="${T(ALT[n])}"${eager ? ' fetchpriority="high"' : ' loading="lazy"'} decoding="async">`;
   if (!tall.length) return `<picture class="pic">${img}</picture>`; const q = size(`${n}-tall-${tall.at(-1)}.webp`);
   return `<picture class="pic"><source media="(max-width:700px) and (orientation:portrait)" srcset="${set(n + '-tall', tall)}" sizes="100vw" width="${q[0]}" height="${q[1]}">${img}</picture>`; };
-// The main action stands between ⟨ and ⟩. A link that leaves the site says so with an arrow.
+// The rendered loops, by name: what each one shows, the point a narrow window keeps in view, and the line of credit. All of them are drawn
+// by calculation, from measured structures where there are any. None is a photograph. A third number moves a wide window up or down.
+export const FILMS = {
+  pocket: [50, ['the drug imatinib in the pocket of Abl kinase, after the crystal structure PDB 1OPJ', '药物伊马替尼与 Abl 激酶的口袋，依据晶体结构 PDB 1OPJ']],
+  drug: [52, ['Abl kinase with the drug imatinib in its pocket, after the crystal structure PDB 1OPJ', 'Abl 激酶与其口袋中的药物伊马替尼，依据晶体结构 PDB 1OPJ']],
+  materials: [46, ['a patterned silicon wafer', '带图形的硅晶圆'], 6],
+  euv: [54, ['one field of a wafer being exposed. Real EUV light is invisible; the violet is illustrative', '晶圆上一个曝光场正在曝光。真实的极紫外光不可见，紫色为示意']],
+  superconductors: [50, ['a magnet floating above a cooled superconductor', '磁体悬浮在冷却的超导体上方']],
+  protein: [52, ['the protein CD19 and the antibody fragment FMC63 that binds it, after the structure PDB 7URV', 'CD19 蛋白与其结合的抗体片段 FMC63，依据结构 PDB 7URV']],
+  growth: [50, ['wafers on a glowing carrier in a reactor for crystal growth', '晶体生长反应室中，加热托盘上的晶圆']],
+  battery: [66, ['battery cells, and one winding opened: copper, graphite, separator, aluminum', '圆柱电芯与展开的卷芯：铜箔、石墨、隔膜、铝箔']],
+  hub: [46, ['sample vials with fluorescent solutions', '装有荧光溶液的样品瓶']],
+  crystal: [62, ['the crystal lattice of strontium titanate, SrTiO₃, as a model in glass and brass', '钛酸锶 SrTiO₃ 晶格的玻璃与黄铜模型']] };
+// The still is the first frame of the loop. src/site.js starts the loop when it comes near, and stops it when it has gone.
+// Phones get a tall cut, unless the window stays a lying one there too (flat).
+const REEL = fs.readdirSync('src/static/film');
+// The line under a rendering says what it is. Beside a loop it also holds the button that stops it, shown by site.js.
+export const drawnBy = n => t('Rendering: ', '渲染图：') + T(FILMS[n][1]) + (REEL.includes(n + '.mp4') ? ` <button class="hush" type="button" data-play="${t('Play', '播放')}" hidden>${t('Pause', '暂停')}</button>` : '');
+export const film = (n, at = '100vw', eager = 0, flat = 0) => { const f = '@/film/' + n, [x, s, y = 50] = FILMS[n], w = REEL.map(k => k.match(new RegExp(`^${n}-(\\d+)\\.webp$`))).filter(Boolean).map(m => +m[1]).sort((a, b) => a - b), big = w.at(-1);
+  return `<div class="pic film f-${n}" style="--x:${x}%;--y:${y}%${flat ? '' : `;--t:${((x * 28.8 - 648) / 15.84).toFixed(1)}%`}"><picture>${flat ? '' : `<source media="(max-width:700px) and (orientation:portrait)" srcset="${f}-tall-1080.webp" width="1080" height="1350">`}<img src="${f}-${big}.webp" srcset="${w.map(k => `${f}-${k}.webp ${k}w`).join(', ')}" sizes="${at}" width="${big}" height="${big * 9 / 16}" alt="${T(s)}"${eager ? ' fetchpriority="high"' : ' loading="lazy"'} decoding="async"></picture>${REEL.includes(n + '.mp4') ? `<video data-film="${f}.mp4"${!flat && REEL.includes(n + '-tall.mp4') ? ` data-tall="${f}-tall.mp4"` : ''} muted loop playsinline disablepictureinpicture preload="none" tabindex="-1" aria-hidden="true"></video>` : ''}</div>`; };
+// The tall cut of a rendering as a small card. The words beside it say what it stands for, so it has no text of its own. It moves while the mouse rests on it.
+export const card = n => `<div class="shot"><img class="pic" src="@/film/${n}-tall-1080.webp" width="1080" height="1350" alt="" loading="lazy" decoding="async">${REEL.includes(n + '-tall.mp4') ? `<video class="pic" data-touch="@/film/${n}-tall.mp4" muted loop playsinline disablepictureinpicture preload="none" tabindex="-1" aria-hidden="true"></video>` : ''}</div>`;
+// The main action stands in a ket, |this⟩. A link that leaves the site says so with an arrow.
 const away = h => /^https?:/.test(h) ? '<svg class="away-mark" viewBox="0 0 10 10" aria-hidden="true"><path d="M1.2 8.8 8.6 1.4M2.6 1.2h6.2v6.2"/></svg>' : '';
 export const btn = (h, s) => `<a class="btn" href="${h}">${s}${away(h)}</a>`, txt = (h, s) => `<a class="txt" href="${h}">${s}${away(h)}</a>`;
-// Two actions side by side share the bar: ⟨this|that⟩.
-export const pair = (c, ...a) => `<span class="pair${c}">${a.map(([h, s]) => `<a href="${h}">${s}${away(h)}</a>`).join('')}</span>`;
+// The two actions on the front page make a bra-ket and share the bar: ⟨this|that⟩. Everywhere else each action has a ket of its own.
+export const pair = (...a) => `<span class="pair">${a.map(([h, s]) => `<a href="${h}">${s}${away(h)}</a>`).join('')}</span>`;
 export const fmt = s => new Intl.DateTimeFormat(t('en-US', 'zh-CN'), { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(s + 'T00:00Z'));
 export const time = s => `<time datetime="${s}">${fmt(s)}</time>`;
 export const lines = a => a.map(s => `<span class="ln"><i>${s}</i></span>`).join(t(' ', ''));
@@ -36,4 +60,7 @@ export const sec = (tag, h, inner, o = {}) => `<section class="sec g"${o.id ? ` 
 // The gates of the original palette, in its own groups: name, what the group is called, and the word in OpenQASM where it differs from the name.
 export const PALETTE = [['Pauli', 'Pauli', ['I id', 'X', 'Y', 'Z']], ['Hadamard', 'Hadamard', ['H']], ['Phase', 'Phase', ['S', 'S† sdg', '√X sx', '√X† sxdg', 'T', 'T† tdg']], ['Single-qubit rotation', '单 qubit 旋转', ['Rx', 'Ry', 'Rz', 'U']], ['Two-qubit', '双 qubit', ['CX', 'CY', 'CZ', 'SWAP', 'iSWAP', 'ECR']], ['Two-qubit rotation', '双 qubit 旋转', ['Rxx', 'Ryy', 'Rzz']], ['Three-qubit', '三 qubit', ['CCX', 'CCZ']], ['Other', '其它', ['barrier', 'measure']]];
 // Three photographs cut on the slant of the logo and set side by side, in the order in which the sentence beside them names the three.
-export const trio = () => `<figure class="trio" data-trio>${['wire', 'board', 'row'].map(n => photo(n, '(max-width:820px) 58vw, 30vw').replace('class="pic"', `class="pic ${n}"`)).join('')}<figcaption>${[t('Quantum', '量子计算'), 'AI', 'HPC'].map(x => `<span>${x}</span>`).join('')}</figcaption></figure>`;
+const cut = (names, at) => ['wire', 'board', 'row'].map((c, i) => photo(names[i], at).replace('class="pic"', `class="pic ${c}"`)).join('');
+export const trio = () => `<figure class="trio" data-trio>${cut(['wire', 'board', 'row'], '(max-width:820px) 58vw, 30vw')}<figcaption>${[t('Quantum', '量子计算'), 'AI', 'HPC', t('Photographs: Google', '摄影：Google')].map(x => `<span>${x}</span>`).join('')}</figcaption></figure>`;
+// The same three across a whole window, or in a card.
+export const band = at => `<div class="trio even" data-trio>${cut(['plates', 'chips', 'hall'], at)}</div>`;

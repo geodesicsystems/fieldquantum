@@ -130,3 +130,18 @@ if __name__ == '__main__':
         for y in range(im.height):
             foot.putpixel((0, y), round(255 * (1 - .5 * max(0, (y / im.height - .6) / .4))))
         save(Image.composite(im, Image.new('RGB', im.size, (4, 5, 6)), foot.resize(im.size)), 'row', [733], 88)
+    # the article on quantum, AI and HPC opens with the same three subjects across the whole page. Each part is cut wide enough to stay sharp there
+    if want('plates'):   # quantum
+        save(Image.open(SRC / 'L1001386.jpg').convert('RGB').crop((3930, 1165, 5290, 2740)).filter(LUT[.42]), 'plates', [1360, 800], 86)
+    if want('chips'):    # AI
+        im = Image.open(SRC / 'ironwood-hero.png').convert('RGB').crop((0, 0, 950, 1182)).filter(LUT[.42])
+        save(ImageEnhance.Color(ImageEnhance.Brightness(im).enhance(.84)).enhance(.82), 'chips', [950], 88)
+    if want('hall'):     # HPC, with the pale floor burned in as above
+        im = Image.open(SRC / 'ironwood-hero.png').convert('RGB').crop((984, 0, 2090, 1182)).filter(LUT[.42])
+        foot = Image.new('L', (1, im.height))
+        for y in range(im.height):
+            foot.putpixel((0, y), round(255 * (1 - .56 * max(0, (y / im.height - .52) / .48))))
+        save(Image.composite(im, Image.new('RGB', im.size, (4, 5, 6)), foot.resize(im.size)), 'hall', [1106], 86)
+    if want('signal'):   # the open quantum computer once more, lying: its plates, and the electronics behind it
+        im = Image.open(SRC / 'L1001386.jpg').convert('RGB').crop((3930, 1165, 5826, 2350)).filter(LUT[.42])
+        save(burn(im, (-.4, -.4, .86, 1.4), .5, .11), 'signal', [1896, 1200], 86)

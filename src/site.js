@@ -35,7 +35,7 @@
     };
   };
   /* A wide photograph travels slowly sideways, or an upright one upwards, as it passes. */
-  const drift = box => { const img = box.querySelector('img'), side = box.classList.contains('band'); return () => { const r = box.getBoundingClientRect(); if (r.bottom < -80 || r.top > innerHeight + 80) return;
+  const drift = box => { const img = box.querySelector('.film') || box.querySelector('img'), side = box.classList.contains('band'); return () => { const r = box.getBoundingClientRect(); if (r.bottom < -80 || r.top > innerHeight + 80) return;
     const k = clamp((innerHeight - r.top) / (innerHeight + r.height)) - .5; img.style.transform = side ? `scale(1.12) translateX(${(-k * 8).toFixed(2)}%)` : `scale(1.08) translateY(${(-k * 6).toFixed(2)}%)`; }; };
 
   /* The three photographs beside the company text travel at three speeds. */
@@ -63,7 +63,9 @@
     const draw = () => { const g = -root.getBoundingClientRect().top; if (g < -H || g > all + H) return; const [i, k0, over] = place(clamp(g, 0, all)), k = ease(k0), f = i + k, r = Math.round(f), D = i < N - 1 ? mix(ev[i].at, ev[i + 1].at, k) : ev[i].at, near = ease(clamp(1 - Math.abs(f - r) / .3)); let y = 0; const top = [];
       for (let j = 0; j < N; j++) { const v = ev[j], d = Math.abs(f - j), s = mix(thin ? .8 : .7, 1, ease(clamp(1 - d))), o = ease(clamp(1 - d / .62)); v.s = s; v.o = o; top.push([y, v.lh * s / 2]); y += v.th * s + o * v.mh + (thin ? 20 : mix(18, 34, o)); }
       const mid = j => top[j][0] + (thin ? 0 : top[j][1]), at = i < N - 1 ? mix(mid(i) + over, mid(i + 1), k) : mid(i) + over;
-      ev.forEach((v, j) => { const past = f - j; v.e.style.transform = `translate3d(0,${(T + top[j][0] - at).toFixed(1)}px,0)`; v.h.style.transform = `scale(${v.s.toFixed(4)})`; v.h.style.opacity = (mix(.34, 1, ease(clamp(1 - Math.abs(past)))) * (thin && past > 0 ? clamp(1 - past * 1.7) : 1)).toFixed(3); v.m.style.transform = `translate3d(0,${(v.th * v.s + (1 - v.o) * 16).toFixed(1)}px,0)`; v.m.style.opacity = ease(clamp(1 - Math.abs(past) / .32)).toFixed(3); v.m.style.pointerEvents = Math.abs(past) < .3 ? '' : 'none'; });
+      /* at rest every line stands on whole pixels, so that the letters are sharp */
+      const px = k0 ? y => y.toFixed(1) : y => Math.round(y * dpr) / dpr;
+      ev.forEach((v, j) => { const past = f - j; v.e.style.transform = `translate3d(0,${px(T + top[j][0] - at)}px,0)`; v.h.style.transform = `scale(${v.s.toFixed(4)})`; v.h.style.opacity = (mix(.34, 1, ease(clamp(1 - Math.abs(past)))) * (thin && past > 0 ? clamp(1 - past * 1.7) : 1)).toFixed(3); v.m.style.transform = `translate3d(0,${px(v.th * v.s + (1 - v.o) * 16)}px,0)`; v.m.style.opacity = ease(clamp(1 - Math.abs(past) / .32)).toFixed(3); v.m.style.pointerEvents = Math.abs(past) < .3 ? '' : 'none'; });
       const day = Math.round(D), tell = Math.abs(f - r) < .16 ? ev[r].now : name.format(date(day)); if (tell !== said) { text.textContent = said = tell; text.style.marginRight = /[月日底]$/.test(tell) ? '-.13em' : ''; } const q = Math.abs(f - r) < .16 ? ev[r].q : `2026 Q${1 + Math.floor(date(day).getUTCMonth() / 3)}`; if (small.textContent !== q) small.textContent = q;
       hold.style.setProperty('--part', (1 - near).toFixed(3)); scale(D, near, r); };
     /* the page comes to rest on the next entry in the direction of the scroll */
@@ -75,7 +77,14 @@
   };
 
   /* An opening photograph comes a little closer as you leave it. */
-  const push = box => { const img = box.querySelector('img'); return () => { const k = clamp(scrollY / box.offsetHeight); if (k < 1) img.style.transform = `scale(${(1 + .14 * ease(k)).toFixed(4)})`; }; };
+  const push = box => { const img = box.querySelector('.film') || box.querySelector('img'); return () => { const k = clamp(scrollY / box.offsetHeight); if (k < 1) img.style.transform = `scale(${(1 + .14 * ease(k)).toFixed(4)})`; }; };
+
+  /* A rendered loop: its first frame stands as a picture until the film has loaded. It moves only while it is on the screen, until someone stops it. */
+  const films = vs => { if (navigator.connection?.saveData) return; const off = new Set(), here = new Set(), tall = matchMedia('(max-width:700px) and (orientation:portrait)').matches, run = v => { if (!v.src) v.src = tall && v.dataset.tall || v.dataset.film; v.play().then(() => v.classList.add('on')).catch(() => {}); };
+    const io = new IntersectionObserver(es => es.forEach(({ target: v, isIntersecting: seen }) => { if (!seen) { here.delete(v); return v.pause(); } here.add(v); if (!off.has(v)) run(v); }), { rootMargin: '25% 0px' });
+    for (const v of vs) { io.observe(v); const b = v.closest('li,section').querySelector('.hush'); if (!b) continue; const say = b.textContent; b.hidden = false; on(b, 'click', () => { const quiet = !off.delete(v); if (quiet) { off.add(v); v.pause(); } else if (here.has(v)) run(v); b.textContent = quiet ? b.dataset.play : say; }); }
+    stop.push(() => { io.disconnect(); vs.forEach(v => v.pause()); }); };
+  const touched = v => { if (navigator.connection?.saveData) return; const a = v.closest('a'); on(a, 'pointerenter', e => { if (e.pointerType !== 'mouse') return; if (!v.src) v.src = v.dataset.touch; v.play().then(() => v.classList.add('on')).catch(() => {}); }); on(a, 'pointerleave', () => v.pause()); };
 
   /* A drawing that turns with the scroll, the pointer and the arrow keys. It is made when it comes near, and drawn only when something changes. */
   const turn = (root, make, o) => { const c = root.querySelector('canvas'); let d = null, x = 0, y = 0, vx = 0, id = 0, down = null, alive = 1;
@@ -102,7 +111,7 @@
 
   /* The list of news shows one kind at a time. A link such as news.html#research opens it with that kind chosen. */
   let aim = location.hash.slice(1);
-  const filter = root => { const b = [...root.querySelectorAll('button')], li = [...root.parentElement.querySelectorAll('.news > li')], show = x => { b.forEach(y => y.setAttribute('aria-pressed', y === x)); li.forEach(l => { l.hidden = !!x.dataset.k && l.dataset.cat !== x.dataset.k; }); };
+  const filter = root => { const b = [...root.querySelectorAll('button')], li = [...root.parentElement.querySelectorAll('[data-cat]')], show = x => { b.forEach(y => y.setAttribute('aria-pressed', y === x)); li.forEach(l => { l.hidden = !!x.dataset.k && l.dataset.cat !== x.dataset.k; }); };
     const to = () => { const x = aim && b.find(y => y.id === aim); if (x) show(x); }; b.forEach(x => on(x, 'click', () => show(x))); on(window, 'hashchange', () => { aim = location.hash.slice(1); to(); }); to(); };
 
   const chart = root => { const tip = root.querySelector('.tip'), pts = [...root.querySelectorAll('.pt')];
@@ -115,7 +124,7 @@
   const start = () => {
     const $ = s => [...document.querySelectorAll(s)], fs = [], move = !still.matches;
     if (move && window.Lenis && document.body.classList.contains('over')) { lenis = new Lenis({ lerp: .1, wheelMultiplier: 1, autoRaf: true }); stop.push(() => { lenis.destroy(); lenis = null; }); }
-    if (move) { $('[data-hero]').forEach(r => fs.push(hero(r))); $('[data-drift]').forEach(r => fs.push(drift(r))); $('[data-push]').forEach(r => fs.push(push(r))); $('[data-trio]').forEach(r => fs.push(trio(r))); if (innerHeight > 460) $('[data-time]').forEach(r => fs.push(story(r))); first();
+    if (move) { $('[data-hero]').forEach(r => fs.push(hero(r))); $('[data-drift]').forEach(r => fs.push(drift(r))); $('[data-push]').forEach(r => fs.push(push(r))); $('[data-trio]').forEach(r => fs.push(trio(r))); films($('[data-film]')); $('[data-touch]').forEach(touched); if (innerHeight > 460) $('[data-time]').forEach(r => fs.push(story(r))); first();
       const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting || e.boundingClientRect.top < 0) { e.target.classList.add('seen'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -10% 0px' });
       $('[data-in]').forEach(x => io.observe(x)); stop.push(() => io.disconnect()); }
     const base = document.querySelector('script[src*="site.js"]')?.src.replace(/site\.js.*/, '') || '';

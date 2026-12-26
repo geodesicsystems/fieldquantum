@@ -7,13 +7,14 @@
 - `src/style.css` is the design. `src/site.js` runs the opening, the movement on scroll, the milestones, the menus and in-frame navigation. `src/drawings.js` draws the molecule and the crystal. `src/lenis.js` is Lenis 1.3 (MIT), which smooths the scroll on the pages led by a photograph.
 - `calc/` holds the script behind `src/static/field.bin`, the electron density of benzene.
 - `tools/bundle.mjs preview.html` packs the whole site into one file for review. `tools/share.cjs` makes the pictures shown when a link is shared.
-- `tests/test.cjs` checks links, layout at eight widths, contrast (also over photographs), how far each photograph is stretched on high-density screens, the opening, movement, the milestones and the fallbacks. `tests/preview.cjs` checks the one-file preview. Set `PW` to a playwright-core path and `CHROME` to a browser. `ONLY=api.html,index.html` narrows it.
+- `tests/test.cjs` checks links, layout at eight widths, contrast (also over photographs), how far each photograph is stretched on high-density screens, the opening, movement, the loops, the milestones and the fallbacks. `tests/preview.cjs` checks the one-file preview. Set `PW` to a playwright-core path and `CHROME` to a browser. `ONLY=api.html,index.html` narrows it.
 
 ## Typefaces
 
 Everything is set in one face and one weight: Zhuque Fangsong (朱雀仿宋), drawn after a Chinese book type of the 1930s. Its own Latin letters are Alegreya, so the English pages, and the letters and numbers on the Chinese ones, are set in Alegreya itself, which adds the kerning. Code, and only code, is in CMU Typewriter Text, the typewriter face of physics papers. All three are under the SIL Open Font License, which allows commercial use; the copyright and licence stand in each font file.
 
 - Size and shade make the difference between a heading, a paragraph and a note. There is no bold.
+- Chinese has no spaces, so a browser would end a line inside a word. `build.mjs` wraps words, names and terms in `<w-w>`, which never breaks; only the paragraphs of the articles are left to break anywhere.
 - `tools/fonts.py` cuts the files down to the characters the site uses, and brings the sizes and heights of the two scripts in line. It needs Python with fontTools and brotli. English pages load only an 11 KB file with the few Chinese characters they show.
 
 After changing Chinese copy, cut the fonts again so that new characters are included:
@@ -21,15 +22,15 @@ After changing Chinese copy, cut the fonts again so that new characters are incl
 
 ## Hosting on Vercel
 
-`vercel.json` holds every setting, so importing the repository is enough: Vercel runs `node build.mjs` and serves `dist/`. Each push to `main` publishes a new version.
+`vercel.json` holds every setting, so importing the repository is enough: Vercel runs `node build.mjs` and serves `dist/`. Once a Vercel project is linked to this repository, each push to `main` publishes a new version.
 
 Every page is sent with `X-Robots-Tag: noindex, nofollow`, so search engines leave the site alone while it is under review. Before launch, take that header out of `vercel.json`.
 
 ## The brackets
 
-Dirac's bra-ket notation is the one device of the site. ⟨ and ⟩ are drawn upright with straight strokes, and they mean one thing: this can be done, you are here, or this is pointed at. Two actions side by side share the bar, ⟨this|that⟩.
+Dirac's ket, |this⟩, is the one device of the site. | and ⟩ are drawn upright, with sharp ends and a little more weight in the middle, like the strokes of the typeface, and they mean one thing: this can be done, you are here, or this is pointed at. Two actions side by side are two kets. The one exception is the front page, where the two actions make a whole bra-ket, ⟨this|that⟩.
 
-- They are made in one place, `--bra` and `--ket` in `src/style.css`. Four properties fit them to any text: `--w` and `--h` their size, `--o` the distance from the text, `--y` the shift to the middle of the letters.
+- They are made in one place, `--bar` and `--ket` (and `--bra` and `--mid` for the front page) in `src/style.css`. Four properties fit them to any text: `--w` and `--h` their size, `--o` the distance from the text, `--y` the shift to the middle of the letters.
 - They hang outside the text, so every line keeps the same left edge.
 - The circuits, the map and the opening draw the same shape in SVG. The logo keeps its own.
 
@@ -47,7 +48,11 @@ The Company page shows the milestones on a scale of days that runs past as the p
 
 ## Pictures
 
-There are no renders and no AI-generated pictures. Every picture is a real photograph. `tools/pictures.py <originals> <output>` crops them, gives them one colour treatment and saves the sizes. Nothing was added to any of them. In `lab`, four small patches are darkened: two that the photographer had already blurred, a note on a rack, and a supplier's name.
+There are two kinds, and the line under each picture says which one it is: real photographs, and renderings of scenes built for this site. No image generator was used for either.
+
+### Photographs
+
+`tools/pictures.py <originals> <output>` crops them, gives them one colour treatment and saves the sizes. Nothing was added to any of them. In `lab`, four small patches are darkened: two that the photographer had already blurred, a note on a rack, and a supplier's name.
 
 The photographs are Google's press pictures and show Google's hardware. The foot of each page credits them. Originals: `https://storage.googleapis.com/gweb-uniblog-publish-prod/original_images/<file>`.
 
@@ -57,12 +62,38 @@ The photographs are Google's press pictures and show Google's hardware. The foot
 | `chip` | home, algorithm layer | `GoogleQuantumAI_WillowChip_Closeup04.jpg` | https://blog.google/innovation-and-ai/technology/research/quantum-echoes-willow-verifiable-quantum-advantage/ |
 | `die` | Technology, opening | the same file | the same article |
 | `edge` | Industries, opening | the same file | the same article |
-| `racks` | Technology, compute layer | `Ironwood_superpod.jpg` | https://blog.google/innovation-and-ai/infrastructure-and-cloud/google-cloud/ironwood-google-tpu-things-to-know/ |
+| `racks` | Technology, compute layer; Products, Qira; home, card of the article on quantum, AI and HPC | `Ironwood_superpod.jpg` | https://blog.google/innovation-and-ai/infrastructure-and-cloud/google-cloud/ironwood-google-tpu-things-to-know/ |
 | `wire` | home, beside the company text: quantum computing | `QuantumComputer.png` | https://blog.google/innovation-and-ai/technology/research/quantum-hardware-verifiable-advantage/ |
 | `board` | home, beside the company text: AI | `ironwood-hero.png` | the Ironwood article above |
 | `row` | home, beside the company text: HPC | `ironwood-hero.png` | the Ironwood article above |
 | `aisle` | Qira | `ironwood-hero.png` | the Ironwood article above |
+| `chips`, `hall` | the article on quantum, AI and HPC: AI and HPC | `ironwood-hero.png` | the Ironwood article above |
 | `coils` | Company | `L1001386.jpg` | https://blog.google/technology/ai/what-our-quantum-computing-milestone-means/ |
 | `tower` | Careers | `L1001386.jpg` | the same article |
+| `plates` | the article on quantum, AI and HPC: quantum computing | `L1001386.jpg` | the same article |
+| `signal` | Products, QASM Cloud | `L1001386.jpg` | the same article |
+
+### Renderings
+
+They are in `src/static/film/`: a still in three widths, a tall cut for phones, and a loop (`.mp4`) that begins on that still. `FILMS` in `lib.mjs` holds their captions. The scenes were built and lit in Blender, and in a light simulation written for the two wafers and the reactor.
+
+| Rendering | Where it is | What it shows | What its shape follows |
+|---|---|---|---|
+| `drug` | home, Industries: drug discovery | Abl kinase as ribbons with the drug imatinib | crystal structure [PDB 1OPJ](https://www.rcsb.org/structure/1OPJ) |
+| `pocket` | the article on biopharmaceuticals | the same drug from close by | the same structure |
+| `materials` | home, Industries: materials | a silicon wafer with chips on it | the colours follow from light bent by the fine lines of the chips; the chip pattern is made up |
+| `euv` | home, Industries: EUV photoresists | one field of a wafer being exposed | real EUV light is invisible, the violet is chosen |
+| `superconductors` | home, Industries: superconductors | a magnet floating above a cooled superconductor | the well-known experiment with liquid nitrogen |
+| `protein` | Protein Design | the protein CD19 with the antibody fragment FMC63 | structure [PDB 7URV](https://www.rcsb.org/structure/7URV) |
+| `growth` | Growth Design | wafers on a glowing carrier under a gas shower head | the usual build of such reactors |
+| `battery` | Battery Design | cells, and one winding opened | the layers of a lithium-ion cell: copper, graphite, separator, aluminum |
+| `hub` | Material Hub | sample vials with fluorescent solutions | crimped glass vials as laboratories use them |
+| `crystal` | Qiankun Model | the lattice of strontium titanate as a glass and brass model | the cubic perovskite structure of SrTiO₃ |
+
+The page's navy, `#0b1527`, is graded into every still and loop, so that none of them shows an edge. If the background colour changes, they have to be graded again from the masters, which, like the scenes, are too large for this repository.
+
+Loops play only while they are on the screen, have a button that stops them, and stay still pictures where less motion or less data is asked for.
+
+### Drawings
 
 The molecule, the crystals, the ten thousand marks, the circuit, the charts and the office map are drawings made from numbers. The molecule is drawn live from the calculation in `calc/`, each crystal from its own lattice.
