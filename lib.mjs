@@ -48,7 +48,7 @@ export const card = n => `<div class="shot"><img class="pic" src="@/film/${n}-ta
 // The main action stands in a ket, |this⟩. A link that leaves the site says so with an arrow.
 const away = h => /^https?:/.test(h) ? '<svg class="away-mark" viewBox="0 0 10 10" aria-hidden="true"><path d="M1.2 8.8 8.6 1.4M2.6 1.2h6.2v6.2"/></svg>' : '';
 export const btn = (h, s) => `<a class="btn" href="${h}">${s}${away(h)}</a>`, txt = (h, s) => `<a class="txt" href="${h}">${s}${away(h)}</a>`;
-// The two actions on the front page make a bra-ket and share the bar: ⟨this|that⟩. Everywhere else each action has a ket of its own.
+// The two actions on the front page, and the two on Careers, make a bra-ket and share the bar: ⟨this|that⟩. Everywhere else each action has a ket of its own.
 export const pair = (...a) => `<span class="pair">${a.map(([h, s]) => `<a href="${h}">${s}${away(h)}</a>`).join('')}</span>`;
 export const fmt = s => new Intl.DateTimeFormat(t('en-US', 'zh-CN'), { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(s + 'T00:00Z'));
 export const time = s => `<time datetime="${s}">${fmt(s)}</time>`;

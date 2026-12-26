@@ -16,7 +16,7 @@
  /* one ladder of times and one spring: things settle, nothing bounces */
  --d1:.08s;--d2:.12s;--d3:.24s;--rest:.62s;--spring:linear(0,.1147,.3213,.5171,.6717,.7837,.8606,.9116,.9447,.9658,.979,.9872,.9923,.9953,.9972,.9983,1);--out:cubic-bezier(.16,1,.3,1);--snap:cubic-bezier(.2,.9,.25,1);
  /* Dirac notation: | and ⟩ make a ket, upright, with sharp ends and a little more weight in the middle, as in the strokes of the typeface. --bar stands close to its text.
-    ⟨ and the bar in the middle are for the two actions on the front page */
+    ⟨ and the bar in the middle are for a pair of actions, on the front page and on Careers */
  --bra:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18.4 64' preserveAspectRatio='none'%3E%3Cpath d='M17.5 0h-1.7Q6 16.6 0 32Q6 47.4 15.8 64h1.7Q10.5 47 6.1 33.2Q5.6 32 6.1 30.8Q10.5 17 17.5 0z'/%3E%3C/svg%3E");--mid:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18.4 64' preserveAspectRatio='none'%3E%3Cpath d='M8.4 0H10Q13.35 32 10 64H8.4Q5.05 32 8.4 0z'/%3E%3C/svg%3E");--bar:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18.4 64' preserveAspectRatio='none'%3E%3Cpath d='M13.85 0h1.6Q18.8 32 15.45 64h-1.6Q10.5 32 13.85 0z'/%3E%3C/svg%3E");--ket:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18.4 64' preserveAspectRatio='none'%3E%3Cpath d='M.9 0h1.7Q12.4 16.6 18.4 32Q12.4 47.4 2.6 64H.9Q7.9 47 12.3 33.2Q12.8 32 12.3 30.8Q7.9 17 .9 0z'/%3E%3C/svg%3E");
  --sans:Alegreya,Zhuque,Georgia,"Songti SC",FangSong,STFangsong,serif;--mono:Code,Zhuque,ui-monospace,Menlo,monospace}
 *{box-sizing:border-box}
@@ -54,7 +54,7 @@ a{color:inherit;text-decoration-thickness:1px;text-underline-offset:.22em;text-d
 .tag{color:var(--dim);margin-bottom:1em}
 
 /* A ket holds what can be done, where you are, and what is pointed at: |this⟩. | and ⟩ hang outside the text, so that every line
-   keeps the same left edge. Only the two actions on the front page make a whole bra-ket and share the bar, ⟨this|that⟩.
+   keeps the same left edge. Only the two actions on the front page, and the two on Careers, make a whole bra-ket and share the bar, ⟨this|that⟩.
    --w and --h: their size, --o: how far from the text, --y: from the middle of the line down to the middle of the letters */
 .btn,.pair,.bar nav li a{--w:.38em;--h:1.36em;--o:.32em;--y:.18em}.hold,.one .t1{--w:.27em;--h:1.04em;--o:.2em;--y:.09em}
 :lang(zh) :is(.btn,.pair,.bar nav li a){--y:.07em}:lang(zh) :is(.hold,.one .t1){--y:.08em}
@@ -63,7 +63,7 @@ a{color:inherit;text-decoration-thickness:1px;text-underline-offset:.22em;text-d
 :is(.btn,.pair,.hold,.bar nav li a,.one .t1):after{-webkit-mask-image:var(--ket);mask-image:var(--ket)}
 :is(.btn,.pair,.hold,.bar nav li a):before,:is(.btn,.pair,.hold,.bar nav li a):after{position:absolute;top:calc(50% + var(--y));margin-top:calc(var(--h)/-2);transition:transform .15s var(--snap),opacity .1s}
 /* they snap to what is pointed at in a tenth of a second, and let go a little more slowly */
-@media(hover:hover){:is(.btn,.pair,.bar nav li a):hover:before,:is(.btn,.pair,.bar nav li a):hover:after,:is(.index a,.next a):hover .hold:before,:is(.index a,.next a):hover .hold:after{transition-duration:.09s,.04s}}
+@media(hover:hover){:is(.btn,.pair,.bar nav li a):hover:before,:is(.btn,.pair,.bar nav li a):hover:after,:is(.index,.next,.news,.big) a:hover .hold:before,:is(.index,.next,.news,.big) a:hover .hold:after{transition-duration:.09s,.04s}}
 :is(.btn,.pair,.hold,.bar nav li a):before{right:calc(100% + var(--o))}:is(.btn,.pair,.hold,.bar nav li a):after{left:calc(100% + var(--o))}
 /* actions, at the size of the paragraph they follow */
 .go{display:flex;flex-wrap:wrap;gap:4px 44px;align-items:center;margin-top:clamp(18px,1.7vw,28px)}.go:has(.btn+.btn){column-gap:76px}
@@ -106,14 +106,16 @@ a{color:inherit;text-decoration-thickness:1px;text-underline-offset:.22em;text-d
 .rows>div{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,5fr);gap:6px var(--gap);padding:18px 0 20px}.rows dd small{display:block;font-size:var(--s);margin-top:6px;color:var(--dim)}
 .index a{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:6px var(--gap);align-items:baseline;padding:21px 0 23px;text-decoration:none}
 .index b{font-weight:400;font-size:calc((var(--t2) + var(--t3))/2);margin-left:var(--o2);line-height:1.13;letter-spacing:-.008em}:lang(zh) .index b{letter-spacing:0;line-height:1.3}.index a>span{color:var(--dim);transition:color var(--d2)}
-.index a:focus-visible .hold:before,.index a:focus-visible .hold:after,.next a:focus-visible .hold:before,.next a:focus-visible .hold:after,.hold.on:before,.hold.on:after{opacity:1;transform:none}
-@media(hover:hover){.index a:hover .hold:before,.index a:hover .hold:after,.next a:hover .hold:before,.next a:hover .hold:after{opacity:1;transform:none}.index a:hover>span{color:var(--ink)}}
+:is(.index,.next,.news,.big) a:focus-visible .hold:before,:is(.index,.next,.news,.big) a:focus-visible .hold:after,.hold.on:before,.hold.on:after{opacity:1;transform:none}
+@media(hover:hover){:is(.index,.next,.news,.big) a:hover .hold:before,:is(.index,.next,.news,.big) a:hover .hold:after{opacity:1;transform:none}.index a:hover>span{color:var(--ink)}}
 .facts>div{display:flex;justify-content:space-between;align-items:baseline;gap:var(--gap);padding:clamp(11px,.95vw,17px) 0 clamp(12px,1.05vw,19px);border-top:1px solid var(--line)}.facts>div:last-child{border-bottom:1px solid var(--line)}.facts dt{color:var(--dim);max-width:38em}.facts dd{font-size:var(--t3);line-height:1.2;white-space:nowrap}.about .facts dd{font-size:var(--t2);line-height:1.13}
 .full>.index,.news{margin-top:clamp(24px,2.4vw,44px)}.four{margin-top:clamp(24px,2.4vw,44px);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));column-gap:var(--gap)}.four>li{display:grid;grid-template-rows:subgrid;grid-row:span 2;border-top:1px solid var(--line);padding-top:16px}.four h3 a{text-decoration:none}.four h3 a:hover{text-decoration:underline;text-decoration-thickness:1px;text-decoration-color:var(--hot);text-underline-offset:.2em}.four p.dim{margin-top:.25em}
 .three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:48px var(--gap)}.three>li{border-top:1px solid var(--line);padding-top:16px}.three h3{margin-bottom:.6em}
 
 /* news */
-.news a{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,6fr) minmax(0,4fr);gap:6px var(--gap);padding:24px 0 28px;text-decoration:none}.news h3{max-width:22em}.news .s{color:var(--dim)}.news a:hover h3{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.2em;text-decoration-color:var(--hot)}
+.news a{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,6fr) minmax(0,4fr);gap:6px var(--gap);padding:24px 0 28px;text-decoration:none}.news h3{max-width:22em}.news .s{color:var(--dim)}
+/* a headline can run over several lines: | stands before its first word and ⟩ after its last, and neither takes any room */
+.news .hold{display:inline}.news .hold:before,.news .hold:after{display:inline-block;position:static;margin-block:-.1em;vertical-align:-.06em}.news .hold:before{margin-inline:calc(0em - var(--w) - var(--o)) var(--o)}.news .hold:after{margin-inline:var(--o) calc(0em - var(--w) - var(--o))}
 
 /* closing and footer */
 .ask{padding-block:var(--room)}
@@ -146,7 +148,7 @@ footer a{color:inherit;text-decoration:none}@media(hover:hover){footer a:hover{c
 .marks{margin:clamp(40px,4.6vw,84px) var(--m) 0}.marks svg{width:100%;height:auto}.marks .mt{display:none}.marks .lit rect{fill:var(--hot)}.marks p{display:flex;flex-wrap:wrap;gap:4px 34px;margin-top:16px}.marks i{display:inline-block;width:.5em;height:.5em;margin:0 .7em .08em 0;background:#8b9093}.marks i.lit{background:var(--hot)}
 /* tables and fold-outs */
 .scroll{overflow-x:auto;scrollbar-width:thin;scrollbar-color:var(--line) transparent}.sheet{width:100%;border-collapse:collapse;text-align:left}.sheet caption{text-align:left;color:var(--dim);padding-bottom:18px;font-size:var(--b)}.sheet th,.sheet td{font-weight:400;vertical-align:top;padding:14px var(--gap) 16px 0;border-top:1px solid var(--line)}.sheet tbody tr:last-child>*{border-bottom:1px solid var(--line)}.sheet thead th{color:var(--dim);font-size:var(--s);border-top:0;padding-block:0 10px}.sheet>*>tr>:last-child{padding-right:0}
-.sheet.big{margin-top:0}.sheet.big tbody th{width:24%;font-size:var(--t2);font-weight:400;line-height:1.13;letter-spacing:-.008em}:lang(zh) .sheet.big tbody th{line-height:1.3;letter-spacing:0}.sheet.big tbody a{text-decoration-color:transparent}.sheet.num td,.sheet.num thead th:not(:first-child){text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}.sheet.num{font-size:var(--s);min-width:940px}.sheet small{display:block;margin-top:4px;font-size:var(--s);color:var(--dim)}.sheet.num thead th{white-space:nowrap}.sheet.num tbody th{white-space:nowrap}
+.sheet.big{margin-top:0}.sheet.big tbody th{width:24%;font-size:var(--t2);font-weight:400;line-height:1.13;letter-spacing:-.008em}:lang(zh) .sheet.big tbody th{line-height:1.3;letter-spacing:0}.sheet.big tbody a{text-decoration:none}.sheet.num td,.sheet.num thead th:not(:first-child){text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}.sheet.num{font-size:var(--s);min-width:940px}.sheet small{display:block;margin-top:4px;font-size:var(--s);color:var(--dim)}.sheet.num thead th{white-space:nowrap}.sheet.num tbody th{white-space:nowrap}
 .hotnum{font-weight:400;white-space:nowrap}.full>h2+.scroll,.full>h2+.roles,.under-h+.roles{margin-top:clamp(28px,3vw,54px)}
 .fold{border-top:1px solid var(--line)}.fold:last-of-type{border-bottom:1px solid var(--line)}.fold summary{display:flex;align-items:baseline;gap:6px var(--gap);padding:19px 46px 21px 0;cursor:pointer;list-style:none;position:relative}.fold summary::-webkit-details-marker{display:none}.fold summary h3{font-size:var(--b);line-height:1.5;letter-spacing:0}.fold .body h4{margin-top:2.2em}.fold .body h4+*{margin-top:.8em}.fold .body>h4:first-child{margin-top:0}
 /* tools that open where they stand: what each is for, then how it works */

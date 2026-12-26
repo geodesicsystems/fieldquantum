@@ -28,9 +28,9 @@ Every page is sent with `X-Robots-Tag: noindex, nofollow`, so search engines lea
 
 ## The brackets
 
-Dirac's ket, |this⟩, is the one device of the site. | and ⟩ are drawn upright, with sharp ends and a little more weight in the middle, like the strokes of the typeface, and they mean one thing: this can be done, you are here, or this is pointed at. Two actions side by side are two kets. The one exception is the front page, where the two actions make a whole bra-ket, ⟨this|that⟩.
+Dirac's ket, |this⟩, is the one device of the site. | and ⟩ are drawn upright, with sharp ends and a little more weight in the middle, like the strokes of the typeface, and they mean one thing: this can be done, you are here, or this is pointed at. Two actions side by side are two kets. The exceptions are the front page and Careers, where the two actions make a whole bra-ket, ⟨this|that⟩.
 
-- They are made in one place, `--bar` and `--ket` (and `--bra` and `--mid` for the front page) in `src/style.css`. Four properties fit them to any text: `--w` and `--h` their size, `--o` the distance from the text, `--y` the shift to the middle of the letters.
+- They are made in one place, `--bar` and `--ket` (and `--bra` and `--mid` for the pairs) in `src/style.css`. Four properties fit them to any text: `--w` and `--h` their size, `--o` the distance from the text, `--y` the shift to the middle of the letters.
 - They hang outside the text, so every line keeps the same left edge.
 - The circuits, the map and the opening draw the same shape in SVG. The logo keeps its own.
 
