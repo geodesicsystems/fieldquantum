@@ -2,7 +2,7 @@
   const still = matchMedia('(prefers-reduced-motion: reduce)');
   const zh = () => document.documentElement.lang.startsWith('zh');
   const mix = (a, b, k) => a + (b - a) * k, clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v)), ease = k => k * k * (3 - 2 * k), ramp = (v, a, b) => clamp((v - a) / (b - a));
-  const one = window.__fqBundle;
+  const one = window.__fqBundle, base = document.querySelector('script[src*="site.js"]')?.src.replace(/site\.js.*/, '') || '';   /* read once: the address changes later */
   let stop = [];                                   // undo list for the page on screen
   const on = (t, e, f, o) => { t.addEventListener(e, f, o); stop.push(() => t.removeEventListener(e, f, o)); };
   let lenis = null; const jump = (y, now) => lenis ? lenis.scrollTo(y, { immediate: !!now, force: true }) : typeof y === 'number' ? scrollTo(0, y) : y.scrollIntoView();
@@ -80,11 +80,12 @@
   const push = box => { const img = box.querySelector('.film') || box.querySelector('img'); return () => { const k = clamp(scrollY / box.offsetHeight); if (k < 1) img.style.transform = `scale(${(1 + .14 * ease(k)).toFixed(4)})`; }; };
 
   /* A rendered loop: its first frame stands as a picture until the film has loaded. It moves only while it is on the screen, until someone stops it. */
+  const drop = v => { v.pause(); v.removeAttribute('src'); v.load(); };   /* a film that is left behind stops loading, too */
   const films = vs => { if (navigator.connection?.saveData) return; const off = new Set(), here = new Set(), tall = matchMedia('(max-width:700px) and (orientation:portrait)').matches, run = v => { if (!v.src) v.src = tall && v.dataset.tall || v.dataset.film; v.play().then(() => v.classList.add('on')).catch(() => {}); };
     const io = new IntersectionObserver(es => es.forEach(({ target: v, isIntersecting: seen }) => { if (!seen) { here.delete(v); return v.pause(); } here.add(v); if (!off.has(v)) run(v); }), { rootMargin: '25% 0px' });
     for (const v of vs) { io.observe(v); const b = v.closest('li,section').querySelector('.hush'); if (!b) continue; const say = b.textContent; b.hidden = false; on(b, 'click', () => { const quiet = !off.delete(v); if (quiet) { off.add(v); v.pause(); } else if (here.has(v)) run(v); b.textContent = quiet ? b.dataset.play : say; }); }
-    stop.push(() => { io.disconnect(); vs.forEach(v => v.pause()); }); };
-  const touched = v => { if (navigator.connection?.saveData) return; const a = v.closest('a'); on(a, 'pointerenter', e => { if (e.pointerType !== 'mouse') return; if (!v.src) v.src = v.dataset.touch; v.play().then(() => v.classList.add('on')).catch(() => {}); }); on(a, 'pointerleave', () => v.pause()); };
+    stop.push(() => { io.disconnect(); vs.forEach(drop); }); };
+  const touched = v => { if (navigator.connection?.saveData) return; const a = v.closest('a'); on(a, 'pointerenter', e => { if (e.pointerType !== 'mouse') return; if (!v.src) v.src = v.dataset.touch; v.play().then(() => v.classList.add('on')).catch(() => {}); }); on(a, 'pointerleave', () => v.pause()); stop.push(() => drop(v)); };
 
   /* A drawing that turns with the scroll, the pointer and the arrow keys. It is made when it comes near, and drawn only when something changes. */
   const turn = (root, make, o) => { const c = root.querySelector('canvas'); let d = null, x = 0, y = 0, vx = 0, id = 0, down = null, alive = 1;
@@ -123,11 +124,10 @@
 
   const start = () => {
     const $ = s => [...document.querySelectorAll(s)], fs = [], move = !still.matches;
-    if (move && window.Lenis && document.body.classList.contains('over')) { lenis = new Lenis({ lerp: .1, wheelMultiplier: 1, autoRaf: true }); stop.push(() => { lenis.destroy(); lenis = null; }); }
+    if (move && window.Lenis && document.body.classList.contains('over')) { lenis = new Lenis({ lerp: .16, wheelMultiplier: 1, autoRaf: true }); stop.push(() => { lenis.destroy(); lenis = null; }); }
     if (move) { $('[data-hero]').forEach(r => fs.push(hero(r))); $('[data-drift]').forEach(r => fs.push(drift(r))); $('[data-push]').forEach(r => fs.push(push(r))); $('[data-trio]').forEach(r => fs.push(trio(r))); films($('[data-film]')); $('[data-touch]').forEach(touched); if (innerHeight > 460) $('[data-time]').forEach(r => fs.push(story(r))); first();
       const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting || e.boundingClientRect.top < 0) { e.target.classList.add('seen'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -10% 0px' });
       $('[data-in]').forEach(x => io.observe(x)); stop.push(() => io.disconnect()); }
-    const base = document.querySelector('script[src*="site.js"]')?.src.replace(/site\.js.*/, '') || '';
     const drawn = () => window.fqCloud ? 0 : window.__fqDrawn ||= new Promise((ok, no) => { const s = document.createElement('script'); s.src = base + 'drawings.js'; s.onload = ok; s.onerror = no; document.head.append(s); });
     $('[data-cloud]').forEach(r => fs.push(turn(r, async c => (await drawn(), fqCloud(c, base + 'field.bin')), { name: 'cloud', spin: .5, sweep: .9, tilt: 1.02, lean: -.7, lo: 0, hi: 1.5 }))); $('[data-crystal]').forEach(r => fs.push(turn(r, async c => (await drawn(), fqCrystal(c)), { name: 'crystal', spin: .16, sweep: .62, tilt: .36, lean: -.3, lo: -1.4, hi: 1.4 })));
     header(); clock(fs);
@@ -135,22 +135,51 @@
   };
   on(document, 'click', e => { const a = e.target.closest?.('a[href^="#"]'); if (!a || e.defaultPrevented) return; const el = document.getElementById(a.getAttribute('href').slice(1)); if (!el) return; e.preventDefault(); jump(el.getBoundingClientRect().top + scrollY); el.setAttribute('tabindex', '-1'); el.focus({ preventScroll: true }); if (!one && self === top) history.replaceState(null, '', a.getAttribute('href')); }); stop = [];
 
-  /* Inside a frame (a preview, or an app's viewer) links between files can fail, so pages are swapped in place. */
-  if (one || self !== top) {
-    let here = one ? 'https://preview.invalid/index.html' : location.href.split('#')[0]; const home = here;
-    const go = async (url, hash, back) => {
-      let html; if (one) { const f = new URL(url).pathname.slice(1); html = one.pages[f] || one.pages[(/^en\//.test(f) ? 'en/' : '') + '404.html']; } else { const res = await fetch(url); if (!res.ok) throw res.status; html = await res.text(); }
-      const doc = new DOMParser().parseFromString(html, 'text/html');
-      if (!one) doc.querySelectorAll('img,source').forEach(i => { for (const a of ['src', 'srcset']) if (i.hasAttribute(a)) i.setAttribute(a, i.getAttribute(a).replace(/(^|, )(\S+)/g, (_, c, u) => c + new URL(u, url).href)); });
-      const swap = () => { stop.forEach(f => f()); stop = []; document.title = doc.title; document.documentElement.lang = doc.documentElement.lang; document.body.lang = doc.body.lang; document.body.className = doc.body.className; document.body.replaceChildren(...doc.body.childNodes); here = url; aim = hash || ''; if (!back) { try { history.pushState({ url, hash }, ''); } catch {} } scrollTo(0, 0); start(); const el = hash && document.getElementById(hash); if (el) jump(el.getBoundingClientRect().top + scrollY, 1); };
-      if (document.startViewTransition && !still.matches) { const v = document.startViewTransition(swap); v.ready.catch(() => {}); v.finished.catch(() => {}); await v.updateCallbackDone; } else swap();
-    };
-    addEventListener('popstate', e => { go(e.state?.url || home, e.state?.hash, 1).catch(() => {}); });
-    document.addEventListener('click', e => {
-      const a = e.target.closest?.('a[href]'); if (!a || e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;
-      const raw = a.getAttribute('href'); if (/^(https?:|mailto:|#)/.test(raw)) return;
-      e.preventDefault(); const u = new URL(raw, here), h = u.hash.slice(1); u.hash = ''; go(u.href, h).catch(() => { location.href = a.href; });
-    });
+  /* From page to page. The next page takes the place of this one without a reload: the style, the typefaces and this script stay, so a click is
+     answered in the same moment. Pages are fetched ahead while nothing else is going on, and the opening picture of a page is loaded as soon as its
+     link is pointed at. Inside a frame (a preview, or an app's viewer) the address stays as it is; everywhere else it changes, and going back works.
+     Where any of this fails, the link does what links do. */
+  const html = document.documentElement, real = !one && self === top, web = one || /^http/.test(location.protocol), key = () => Math.random().toString(36).slice(2), same = (a, b) => a.replace(/index\.html$/, '') === b.replace(/index\.html$/, '');
+  let here = one ? 'https://preview.invalid/index.html' : location.href.split('#')[0], trip = 0, dwell = 0, spot = history.state?.k || key(), ys = {}; const home = here, texts = new Map(), built = [];
+  const ask = (url, priority) => { const had = texts.get(url); if (had && Date.now() - had.at < 3e5) return had; const t = { at: Date.now() }; texts.set(url, t);
+    if (one) { const f = new URL(url).pathname.slice(1); t.html = one.pages[f] || one.pages[(/^en\//.test(f) ? 'en/' : '') + '404.html']; }
+    t.wait = one ? Promise.resolve() : fetch(url, { priority }).then(async r => { if (!r.ok) throw r.status; t.html = await r.text(); }); t.wait.catch(() => texts.delete(url)); return t; };
+  /* The page as it will stand here, its files given in full: they are asked for before the address changes. */
+  const read = (url, text) => { const doc = new DOMParser().parseFromString(text, 'text/html'), files = ['src', 'srcset', 'data-film', 'data-tall', 'data-touch'];
+    if (!one) for (const x of doc.querySelectorAll('img,source,video')) for (const a of files) if (x.hasAttribute(a)) x.setAttribute(a, x.getAttribute(a).replace(/(^|, )(\S+)/g, (_, c, u) => c + new URL(u, url).href)); return doc; };
+  const build = (url, t) => { if (t.page) return t.page; const doc = read(url, t.html), body = document.importNode(doc.body, true), pic = body.querySelector('img[fetchpriority=high]'); built.push(t); if (built.length > 3) built.shift().page = null;
+    if (doc.documentElement.lang !== html.lang) for (const f of doc.documentElement.lang === 'en' ? ['Alegreya'] : ['Alegreya ZH', 'Zhuque']) document.fonts.load(`16px "${f}"`, 'a量').catch(() => {});
+    return t.page = { doc, body, pic }; };
+  const ready = url => { const t = ask(url, 'high'); t.html ? build(url, t) : t.wait.then(() => build(url, t)).catch(() => {}); };
+  const told = Object.assign(document.createElement('p'), { className: 'sr' }); told.setAttribute('role', 'status'); told.style.cssText = 'position:fixed;top:0;margin:0'; html.append(told);
+
+  /* how: 0 a link, 1 back or forward, 2 the page that is already here */
+  const go = async (url, hash, how) => { const n = ++trip, t = ask(url, 'high'); if (!t.html) await t.wait; if (n !== trip) return; const { doc, body, pic } = build(url, t); t.page = null; if (doc.documentElement.dataset.v !== html.dataset.v) throw 'a new version';
+    stop.forEach(f => f()); stop = []; for (const i of document.images) if (!i.complete) { i.parentElement.querySelectorAll('source').forEach(x => x.remove()); i.removeAttribute('srcset'); i.removeAttribute('src'); }   /* what is still on its way for the old page makes room */
+    if (!how) { ys[spot] = scrollY; if (real) history.scrollRestoration = 'manual'; try { history.pushState({ k: spot = key(), url, hash }, '', real ? url + (hash && '#' + hash) : undefined); } catch (e) { if (real) throw e; } } else if (how === 2 && real) history.replaceState(history.state, '', url);
+    here = url; aim = hash; html.lang = doc.documentElement.lang; html.classList.add('moved'); html.classList.remove('first', 'play'); try { sessionStorage.fq = 1; } catch {}
+    document.title = told.textContent = doc.title; for (const s of ['link[rel=canonical],link[rel=alternate]', 'meta[name=description],meta[property^="og:"]']) { document.head.querySelectorAll(s).forEach(x => x.remove()); document.head.append(...doc.head.querySelectorAll(s)); }
+    if (pic?.complete) pic.decoding = 'sync'; else if (pic) { const box = pic.closest('.pic'); box.classList.add('late'); pic.decode().catch(() => {}).then(() => box.classList.remove('late')); }
+    document.body.lang = body.lang; document.body.className = body.className; document.body.replaceChildren(...body.childNodes); scrollTo(0, 0); start();
+    if (how === 1 && real) scrollTo(0, ys[spot] || 0); else if (hash) document.getElementById(hash)?.scrollIntoView(); ahead(); };
+  const link = e => { const a = e.target.closest?.('a[href]'); if (!a || a.target || /^(\w+:|#)/.test(a.getAttribute('href'))) return; const u = new URL(a.getAttribute('href'), here), hash = u.hash.slice(1); u.hash = ''; return [u.href, hash]; };
+  if (web) {
+    document.addEventListener('click', e => { const l = link(e); if (!l || e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button) return; const [url, hash] = l, stay = same(url, here); if (stay && hash && real) return; e.preventDefault(); go(url, hash, stay ? 2 : 0).catch(() => { location.href = url + (hash && '#' + hash); }); });
+    const near = (e, ms) => { clearTimeout(dwell); const l = link(e); if (l && !same(l[0], here)) dwell = setTimeout(ready, ms, l[0]); };
+    document.addEventListener('pointerover', e => near(e, 40), { passive: true }); document.addEventListener('focusin', e => near(e, 120)); document.addEventListener('pointerdown', e => near(e, e.pointerType === 'mouse' ? 0 : 40), { passive: true }); document.addEventListener('pointercancel', () => clearTimeout(dwell));
   }
-  start();
+  if (real) { for (const l of document.head.querySelectorAll('link[rel*=icon]')) l.href = l.href;   /* in full, for the same reason */
+    try { ys = JSON.parse(sessionStorage.fqY); } catch {} if (!history.state?.k) history.replaceState({ k: spot }, '');
+    addEventListener('popstate', e => { ys[spot] = scrollY; const k = e.state?.k, [url, hash = ''] = location.href.split('#'); spot = k || key(); if (!k) history.replaceState({ k: spot }, '');
+      if (!same(url, here)) go(url, hash, 1).catch(() => location.reload()); else { trip++; if (k && history.scrollRestoration === 'manual') scrollTo(0, ys[k] || 0); } });
+    /* a reload, or the way back from another site, is the browser's own business */
+    addEventListener('pagehide', () => { ys[spot] = scrollY; try { sessionStorage.fqY = JSON.stringify(ys); } catch {} history.scrollRestoration = 'auto'; }); addEventListener('pageshow', e => { if (e.persisted && html.classList.contains('moved')) history.scrollRestoration = 'manual'; });
+  } else addEventListener('popstate', e => { go(e.state?.url || home, e.state?.hash || '', 1).catch(() => {}); });
+
+  /* Fetched ahead, one after the other and at the lowest priority: every page this one links to, and on a large screen the opening pictures of the pages in the menu. */
+  const ahead = async () => { if (!real || !web || navigator.connection?.saveData) return; const n = trip, idle = () => new Promise(f => window.requestIdleCallback ? requestIdleCallback(f, { timeout: 2000 }) : setTimeout(f, 300)), to = s => [...new Set([...document.querySelectorAll(s)].map(a => link({ target: a })?.[0]).filter(u => u && !same(u, here)))];
+    await idle(); for (const u of to('a[href]')) { if (n !== trip) return; await ask(u, 'low').wait.catch(() => {}); } if (innerWidth <= 820) return;
+    for (const u of to('.bar a[href]')) { await idle(); if (n !== trip) return; const t = texts.get(u), i = t?.html && !t.seen && read(u, t.html).querySelector('img[fetchpriority=high]'); if (!i) continue; i.setAttribute('fetchpriority', 'low'); t.seen = 1;
+      const x = document.importNode(i.closest('picture') || i, true), y = x.querySelector?.('img') || x; await new Promise(f => { y.complete ? f() : y.onload = y.onerror = f; }); } };
+  start(); document.readyState === 'complete' ? ahead() : addEventListener('load', ahead, { once: true });
 })();

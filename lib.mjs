@@ -40,14 +40,14 @@ export const FILMS = {
 // Phones get a tall cut, unless the window stays a lying one there too (flat).
 const REEL = fs.readdirSync('src/static/film');
 // The line under a rendering says what it is. Beside a loop it also holds the button that stops it, shown by site.js.
-export const drawnBy = n => t('Rendering: ', '渲染图：') + T(FILMS[n][1]) + (REEL.includes(n + '.mp4') ? ` <button class="hush" type="button" data-play="${t('Play', '播放')}" hidden>${t('Pause', '暂停')}</button>` : '');
+export const drawnBy = n => t('Rendering: ', '渲染图：') + T(FILMS[n][1]) + (REEL.includes(n + '.mp4') ? ` <button class="hush hold" type="button" data-play="${t('Play', '播放')}" hidden>${t('Pause', '暂停')}</button>` : '');
 export const film = (n, at = '100vw', eager = 0, flat = 0) => { const f = '@/film/' + n, [x, s, y = 50] = FILMS[n], w = REEL.map(k => k.match(new RegExp(`^${n}-(\\d+)\\.webp$`))).filter(Boolean).map(m => +m[1]).sort((a, b) => a - b), big = w.at(-1);
   return `<div class="pic film f-${n}" style="--x:${x}%;--y:${y}%${flat ? '' : `;--t:${((x * 28.8 - 648) / 15.84).toFixed(1)}%`}"><picture>${flat ? '' : `<source media="(max-width:700px) and (orientation:portrait)" srcset="${f}-tall-1080.webp" width="1080" height="1350">`}<img src="${f}-${big}.webp" srcset="${w.map(k => `${f}-${k}.webp ${k}w`).join(', ')}" sizes="${at}" width="${big}" height="${big * 9 / 16}" alt="${T(s)}"${eager ? ' fetchpriority="high"' : ' loading="lazy"'} decoding="async"></picture>${REEL.includes(n + '.mp4') ? `<video data-film="${f}.mp4"${!flat && REEL.includes(n + '-tall.mp4') ? ` data-tall="${f}-tall.mp4"` : ''} muted loop playsinline disablepictureinpicture preload="none" tabindex="-1" aria-hidden="true"></video>` : ''}</div>`; };
 // The tall cut of a rendering as a small card. The words beside it say what it stands for, so it has no text of its own. It moves while the mouse rests on it.
 export const card = n => `<div class="shot"><img class="pic" src="@/film/${n}-tall-1080.webp" width="1080" height="1350" alt="" loading="lazy" decoding="async">${REEL.includes(n + '-tall.mp4') ? `<video class="pic" data-touch="@/film/${n}-tall.mp4" muted loop playsinline disablepictureinpicture preload="none" tabindex="-1" aria-hidden="true"></video>` : ''}</div>`;
 // The main action stands in a ket, |this⟩. A link that leaves the site says so with an arrow.
 const away = h => /^https?:/.test(h) ? '<svg class="away-mark" viewBox="0 0 10 10" aria-hidden="true"><path d="M1.2 8.8 8.6 1.4M2.6 1.2h6.2v6.2"/></svg>' : '';
-export const btn = (h, s) => `<a class="btn" href="${h}">${s}${away(h)}</a>`, txt = (h, s) => `<a class="txt" href="${h}">${s}${away(h)}</a>`;
+export const btn = (h, s) => `<a class="btn" href="${h}">${s}${away(h)}</a>`, txt = (h, s) => `<a class="txt hold" href="${h}">${s}${away(h)}</a>`;
 // The two actions on the front page, and the two on Careers, make a bra-ket and share the bar: ⟨this|that⟩. Everywhere else each action has a ket of its own.
 export const pair = (...a) => `<span class="pair">${a.map(([h, s]) => `<a href="${h}">${s}${away(h)}</a>`).join('')}</span>`;
 export const fmt = s => new Intl.DateTimeFormat(t('en-US', 'zh-CN'), { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(s + 'T00:00Z'));

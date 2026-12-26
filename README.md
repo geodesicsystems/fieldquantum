@@ -4,10 +4,10 @@
 
 - `node build.mjs` writes the finished site to `dist/`, which can go on any static host. It needs Node 20 or later and nothing else. `404.html` is the error page.
 - `content.mjs` and `detail.mjs` hold the copy, both languages side by side. `lib.mjs` and `build.mjs` hold the page templates.
-- `src/style.css` is the design. `src/site.js` runs the opening, the movement on scroll, the milestones, the menus and in-frame navigation. `src/drawings.js` draws the molecule and the crystal. `src/lenis.js` is Lenis 1.3 (MIT), which smooths the scroll on the pages led by a photograph.
+- `src/style.css` is the design. `src/site.js` runs the opening, the movement on scroll, the milestones, the menus and the way from page to page. `src/drawings.js` draws the molecule and the crystal. `src/lenis.js` is Lenis 1.3 (MIT), which smooths the scroll on the pages led by a photograph.
 - `calc/` holds the script behind `src/static/field.bin`, the electron density of benzene.
 - `tools/bundle.mjs preview.html` packs the whole site into one file for review. `tools/share.cjs` makes the pictures shown when a link is shared.
-- `tests/test.cjs` checks links, layout at eight widths, contrast (also over photographs), how far each photograph is stretched on high-density screens, the opening, movement, the loops, the milestones and the fallbacks. `tests/preview.cjs` checks the one-file preview. Set `PW` to a playwright-core path and `CHROME` to a browser. `ONLY=api.html,index.html` narrows it.
+- `tests/test.cjs` checks links, layout at eight widths, contrast (also over photographs), how far each photograph is stretched on high-density screens, the opening, movement, the loops, the milestones, the way from page to page, the ket on every link and the fallbacks. `tests/preview.cjs` checks the one-file preview. Set `PW` to a playwright-core path and `CHROME` to a browser. `ONLY=api.html,index.html` narrows it.
 
 ## Typefaces
 
@@ -26,12 +26,21 @@ After changing Chinese copy, cut the fonts again so that new characters are incl
 
 Every page is sent with `X-Robots-Tag: noindex, nofollow`, so search engines leave the site alone while it is under review. Before launch, take that header out of `vercel.json`.
 
+## From page to page
+
+A click is answered at once, in every browser, because nothing has to be loaded again. `src/site.js` puts the next page in the place of the one on screen; the style, the typefaces and the script stay. The address, the title, the way back and a reload work as they do without it, and without the script the links are plain links.
+
+- While nothing else is going on, the pages that can be reached from here are fetched ahead (about 150 KB in all), and on a large screen the opening pictures of the pages in the menu. Someone who asks their browser to save data gets none of this.
+- Pointing at a link, or touching it, loads the opening picture of its page, so that it is there with the words.
+- `build.mjs` writes the print of its content behind the name of every file in `assets/` (`style.css?v=1a2b3c4d`). `vercel.json` lets browsers keep such a file for a year; on another host, set the same: `Cache-Control: public, max-age=31536000, immutable` for `/assets/`, and nothing of the kind for the pages. After a new version has gone online, the next click loads the site in full.
+
 ## The brackets
 
 Dirac's ket, |this⟩, is the one device of the site. | and ⟩ are drawn upright, with sharp ends and a little more weight in the middle, like the strokes of the typeface, and they mean one thing: this can be done, you are here, or this is pointed at. Two actions side by side are two kets. The exceptions are the front page and Careers, where the two actions make a whole bra-ket, ⟨this|that⟩.
 
 - They are made in one place, `--bar` and `--ket` (and `--bra` and `--mid` for the pairs) in `src/style.css`. Four properties fit them to any text: `--w` and `--h` their size, `--o` the distance from the text, `--y` the shift to the middle of the letters.
 - They hang outside the text, so every line keeps the same left edge.
+- Every link and every small button takes a ket when it is pointed at, in place of an underline: class `hold`, on the link itself or on the words inside it that the ket stands around. In the two pairs, the side that is not meant steps back.
 - The circuits, the map and the opening draw the same shape in SVG. The logo keeps its own.
 
 ## Where the words come from

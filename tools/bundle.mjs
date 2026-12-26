@@ -3,10 +3,10 @@
 import fs from 'node:fs'; import path from 'node:path';
 const D = path.join(import.meta.dirname, '../dist/'), A = D + 'assets/', b64 = f => fs.readFileSync(process.env.FILM && f.endsWith('.mp4') ? path.join(process.env.FILM, path.basename(f)) : A + f).toString('base64');
 const mime = { webp: 'image/webp', woff2: 'font/woff2', svg: 'image/svg+xml' }, uri = f => `data:${mime[f.split('.').pop()]};base64,${b64(f)}`;
-const js = s => JSON.stringify(s).replaceAll('<', '\\u003c'), code = f => fs.readFileSync(A + f, 'utf8').replaceAll('</script', '<\\/script');
-const home = [...fs.readFileSync(D + 'index.html', 'utf8').matchAll(/data-touch="[^"]*?([\w-]+\.mp4)"/g)].map(m => m[1]), files = {}, walk = d => { for (const f of fs.readdirSync(A + d, { withFileTypes: true })) f.isDirectory() ? walk(d + f.name + '/') : (/(\.webp|\.svg|(?<!-tall)\.mp4)$/.test(f.name) || home.includes(f.name)) && (files[d + f.name] = b64(d + f.name)); }; walk('');
-const pages = {}; for (const d of ['', 'en/']) for (const f of fs.readdirSync(D + d)) if (f.endsWith('.html')) pages[d + f] = fs.readFileSync(D + d + f, 'utf8').replace(/<link rel="(?:preload|stylesheet|icon|apple-touch-icon|canonical|alternate)"[^>]*>\n?|<meta (?:property="og:|name="twitter:)[^>]*>\n?/g, '').replace(/<script[\s\S]*?<\/script>\n/g, '').replace(/ data-tall="[^"]*"/g, '');
-const css = fs.readFileSync(A + 'style.css', 'utf8').replace(/url\((\w[\w-]*\.woff2)\)/g, (_, f) => `url(${uri(f)})`);
+const js = s => JSON.stringify(s).replaceAll('<', '\\u003c'), text = f => fs.readFileSync(f, 'utf8').replace(/\?v=\w{8}/g, ''), code = f => text(A + f).replaceAll('</script', '<\\/script');
+const home = [...text(D + 'index.html').matchAll(/data-touch="[^"]*?([\w-]+\.mp4)"/g)].map(m => m[1]), files = {}, walk = d => { for (const f of fs.readdirSync(A + d, { withFileTypes: true })) f.isDirectory() ? walk(d + f.name + '/') : (/(\.webp|\.svg|(?<!-tall)\.mp4)$/.test(f.name) || home.includes(f.name)) && (files[d + f.name] = b64(d + f.name)); }; walk('');
+const pages = {}; for (const d of ['', 'en/']) for (const f of fs.readdirSync(D + d)) if (f.endsWith('.html')) pages[d + f] = text(D + d + f).replace(/<link rel="(?:preload|stylesheet|icon|apple-touch-icon|canonical|alternate)"[^>]*>\n?|<meta (?:property="og:|name="twitter:)[^>]*>\n?/g, '').replace(/<script[\s\S]*?<\/script>\n/g, '').replace(/ data-tall="[^"]*"/g, '');
+const css = text(A + 'style.css').replace(/url\((\w[\w-]*\.woff2)\)/g, (_, f) => `url(${uri(f)})`);
 const [head, rest] = pages['index.html'].split('</head>'), body = rest.match(/<body[^>]*>/)[0];
 const html = `${head}<link rel="icon" href="${uri('icon.svg')}">
 <style>${css}</style>
