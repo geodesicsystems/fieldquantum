@@ -47,7 +47,9 @@ Every page but the front page opens the same way: on the left the title with the
 
 ## Margins and sizes
 
-Everything stands in one column, the header too; only the opening of the front page fills the window. `--m` in `src/style.css` is the free space on each side: 7% of the window, from 1500px on whatever is left beside a column of 1290px, from 1800px on 14%. Up to 820px it is 5.2%. The type sizes `--t1` to `--s` and the space between sections, `--room`, are set beside it. The front page's opening has its own, larger sizes.
+Everything stands in one column, the header too; only the opening of the front page fills the window. `--m` in `src/style.css` is the free space on each side: 7% of the window, from 1500px on whatever is left beside a column of 1290px, from 1800px on 14%. Up to 820px it is 5.2%. The space between sections, `--room`, is set beside it.
+
+The whole site has three type sizes, the same in Chinese and English: `--t1` for titles, `--t2` for headings, `--b` for everything else, captions, tables, menu and footer included. What matters less is grey (`.dim`), never smaller. The front page's opening has its own, larger sizes. Code is set at 0.9 of the text, because its typeface is larger, and raised and lowered digits are smaller, as everywhere. `node tests/test.cjs legible` counts the sizes on every page.
 
 ## The brackets
 
