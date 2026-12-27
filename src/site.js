@@ -124,7 +124,7 @@
 
   const start = () => {
     const $ = s => [...document.querySelectorAll(s)], fs = [], move = !still.matches;
-    if (move && window.Lenis && document.body.classList.contains('over')) { lenis = new Lenis({ lerp: .16, wheelMultiplier: 1, autoRaf: true }); stop.push(() => { lenis.destroy(); lenis = null; }); }
+    if (move && window.Lenis && document.body.matches('.over,.led')) { lenis = new Lenis({ lerp: .16, wheelMultiplier: 1, autoRaf: true }); stop.push(() => { lenis.destroy(); lenis = null; }); }
     if (move) { $('[data-hero]').forEach(r => fs.push(hero(r))); $('[data-drift]').forEach(r => fs.push(drift(r))); $('[data-push]').forEach(r => fs.push(push(r))); $('[data-trio]').forEach(r => fs.push(trio(r))); films($('[data-film]')); $('[data-touch]').forEach(touched); if (innerHeight > 460) $('[data-time]').forEach(r => fs.push(story(r))); first();
       const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting || e.boundingClientRect.top < 0) { e.target.classList.add('seen'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -10% 0px' });
       $('[data-in]').forEach(x => io.observe(x)); stop.push(() => io.disconnect()); }
