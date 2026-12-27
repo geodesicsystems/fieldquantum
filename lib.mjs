@@ -29,7 +29,7 @@ export const shotBy = n => t('Photograph: ', '摄影：') + (CREDIT[n] || 'Googl
 export const photo = (n, at = '100vw', eager = 0) => { const w = sizes(n), tall = sizes(n + '-tall'), big = w.at(-1), r = size(`${n}-${big}.webp`), set = (k, a) => a.map(x => `@/photo/${k}-${x}.webp ${x}w`).join(', ');
   const img = `<img src="@/photo/${n}-${big}.webp" srcset="${set(n, w)}" sizes="${at}" width="${r[0]}" height="${r[1]}" alt="${T(ALT[n])}"${eager ? ' fetchpriority="high"' : ' loading="lazy"'} decoding="async">`;
   if (!tall.length) return `<picture class="pic">${img}</picture>`; const q = size(`${n}-tall-${tall.at(-1)}.webp`);
-  return `<picture class="pic"><source media="(max-width:700px) and (orientation:portrait)" srcset="${set(n + '-tall', tall)}" sizes="100vw" width="${q[0]}" height="${q[1]}">${img}</picture>`; };
+  return `<picture class="pic"><source media="(max-width:700px) and (orientation:portrait)" srcset="${set(n + '-tall', tall)}" sizes="92vw" width="${q[0]}" height="${q[1]}">${img}</picture>`; };
 // The rendered loops, by name: what each one shows, the point a narrow window keeps in view, and the line of credit. All of them are drawn
 // by calculation, from measured structures where there are any. None is a photograph. A third number moves a wide window up or down.
 export const FILMS = {
