@@ -51,7 +51,7 @@
     const months = [...Array(12).keys()].map(k => [(Date.UTC(2026, k, 1) - Date.UTC(2026, 0, 1)) / 864e5, k]);
     let H, W, thin, Y, T, step, all, left, pitch, dpr, said = '', way = 1, was = 0, finger = 0, wait = 0; root.classList.add('live');
     const measure = () => { const s = getComputedStyle(frame), size = parseFloat(getComputedStyle(hold).fontSize); H = frame.clientHeight; W = frame.clientWidth; thin = W <= 820; left = thin ? 0 : parseFloat(getComputedStyle(root.querySelector('h2')).left);
-      Y = thin ? clamp(H * .27, 168, 250) : H * .45; T = thin ? Y + size * .62 + 22 : Y; frame.style.setProperty('--line-y', Y + 'px'); step = H * (thin ? .5 : .54); pitch = thin ? 8 : 11; let g = 0;
+      Y = thin ? clamp(H * .27, 168, 250) : H * .45; T = thin ? Y + size * .62 + 22 : Y; frame.style.setProperty('--line-y', Y + 'px'); step = H * (thin ? .34 : .36); pitch = thin ? 8 : 11; let g = 0;
       for (const v of ev) { v.th = v.h.offsetHeight; v.lh = parseFloat(getComputedStyle(v.h).lineHeight); v.mh = v.m.offsetHeight; v.over = Math.max(0, T + (thin ? 0 : -v.lh / 2) + v.th + v.mh + (thin ? 18 : 40) - H); v.pos = g; g += v.over + step; } all = g - step; root.style.height = H + all + 'px';
       dpr = Math.min(devicePixelRatio || 1, 2); c.width = c.clientWidth * dpr; c.height = H * dpr; };
     /* where the page stands: the number of the entry, with the way to the next one as its fraction, and how far a long entry is scrolled */

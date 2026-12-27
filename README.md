@@ -39,7 +39,7 @@ A click is answered at once, in every browser, because nothing has to be loaded 
 Every page but the front page opens the same way: on the left the title with the short description under it, on the right one picture. `opening()` in `build.mjs` makes it and the `.intro` rules in `src/style.css` place it, so a new page gets it from one call.
 
 - The title begins at the same height on every page (`--drop` below the top of the picture), so nothing moves from page to page but the words. The title of an article is a headline: `long: 1` sets it smaller, so that it fits the left column.
-- The picture is 3:2 and never taller than the first screen. Nothing is written on it. On phones it is 4:5, from the picture's tall cut, and stands below the words. A film takes the same place: pass `film:` instead of `photo:`.
+- The picture is 3:2 and never taller than the first screen. Nothing is written on it. On phones it is square, from the picture's tall cut, and stands below the words, so that title, words and picture fit one screen. A film takes the same place: pass `film:` instead of `photo:`.
 - The line under the picture says who took the photograph (`CREDIT` in `lib.mjs`), or that it is a rendering.
 - The four applications on Industries stand in the same columns, `.case`: words on the left, the film on the right, on phones the film first.
 - The API page, the report and the three news items without a picture have the same title and paragraph and no picture.
@@ -68,7 +68,7 @@ Every statement about the company, its products and its numbers is from fieldqua
 
 ## The milestones
 
-The Company page shows the milestones on a scale of days that runs past as the page scrolls. `milestones` in `content.mjs` holds them, each with its first and last day. The dates are the ones the original gives. Where it gives no day, none is made up: the founding stands in January, the month its HICOOL article names, the Angel+ round at the end of May, and the platform work at Q2+. Without scripts, or where less motion is asked for, the same entries are a plain list.
+The Company page shows the milestones on a scale of days that runs past as the page scrolls. `milestones` in `content.mjs` holds them, each with its first and last day. The dates are the ones the original gives. Where it gives no day, none is made up: the founding stands in January, the month its HICOOL article names, the Angel+ round at the end of May, and the platform work at Q2+. One entry follows the next after about a third of a window's height (`step` in `src/site.js`). Without scripts, or where less motion is asked for, the same entries are a plain list.
 
 ## Pictures
 

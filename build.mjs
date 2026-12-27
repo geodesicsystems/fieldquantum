@@ -13,12 +13,13 @@ const closing = () => `<section class="sec g ask"><h2 class="a">${t('Ready to ac
 const KET = (x, x2, y, h) => { const k = h / 64, p = (x, d) => `<path class="bk" transform="translate(${+x.toFixed(2)} ${y}) scale(${+(k * .84).toFixed(4)} ${+k.toFixed(4)})" d="${d}"/>`;
   return p(x - 14.65 * k * .84, 'M13.85 0h1.6Q18.8 32 15.45 64h-1.6Q10.5 32 13.85 0z') + p(x2, 'M.9 0h1.7Q12.4 16.6 18.4 32Q12.4 47.4 2.6 64H.9Q7.9 47 12.3 33.2Q12.8 32 12.3 30.8Q7.9 17 .9 0z'); };
 const HALVES = [['l', 'M35.9 0h-3.4Q15.6 32 0 63.5Q15.6 95 32.5 127h3.4Q21.9 94 9 65.9Q8 63.5 9 61.1Q21.9 33 35.9 0z'], ['r', 'M0 0h3.4Q20.3 32 35.9 63.5Q20.3 95 3.4 127H0Q14 94 26.9 65.9Q27.9 63.5 26.9 61.1Q14 33 0 0z']].map(([k, d]) => `<svg class="wing ${k}" viewBox="0 0 35.9 127" aria-hidden="true"><path d="${d}"/></svg>`).join('');
-const newsList = a => `<ol class="rows news">${a.map(n => `<li data-cat="${T(n.cat)}"><a href="${n.id}.html"><span class="s">${time(n.date)}</span><h3><span class="hold">${T(n.h)}</span></h3><span class="s">${T(n.d)}</span></a></li>`).join('')}</ol>`;
+const newsList = (a, front) => `<ol class="rows news${front ? ' brisk' : ''}">${a.map(n => `<li data-cat="${T(n.cat)}"><a href="${n.id}.html"><span class="s">${time(n.date)}</span><h3><span class="hold">${T(n.h)}</span></h3><span class="s">${T(n.d)}</span></a></li>`).join('')}</ol>`;
 
 // The two essays by the research team stand with a picture each: the drug in its protein, and the machines that the three kinds of computing run on.
 const ESSAY = { 'news-biopharma': (at, e, f) => film('pocket', at, e, f), 'news-convergence': () => band('(max-width:820px) 60vw, 26vw') }, ESSAYS = news.filter(n => ESSAY[n.id]), PLAIN = news.filter(n => !ESSAY[n.id]);
-// The front page already shows the three photographs beside the company text, so its card for that article has the machine hall instead.
-const essays = (a, front) => `<ul class="essays">${a.map(n => `<li data-cat="${T(n.cat)}"><a href="${n.id}.html"><div class="shot">${(front && n.id === 'news-convergence' ? at => photo('racks', at) : ESSAY[n.id])('(max-width:820px) 92vw, 45vw', 0, 1)}</div><h3><span class="hold">${T(n.h)}</span></h3><p>${T(n.d)}</p><p class="s dim"><span>${T(n.cat)}</span><span>${T(n.by)}</span><span>${time(n.date)}</span></p></a></li>`).join('')}</ul>`;
+// The front page already shows the drug in its protein, and the three photographs beside the company text, so its cards have other pictures.
+const FRONT = { 'news-biopharma': (at, e, f) => film('protein', at, e, f), 'news-convergence': at => photo('racks', at) };
+const essays = (a, front) => `<ul class="essays">${a.map(n => `<li data-cat="${T(n.cat)}"><a href="${n.id}.html"><div class="shot">${(front ? FRONT : ESSAY)[n.id]('(max-width:820px) 92vw, 45vw', 0, 1)}</div><h3><span class="hold">${T(n.h)}</span></h3><p>${T(n.d)}</p><p class="s dim"><span>${T(n.cat)}</span><span>${T(n.by)}</span><span>${time(n.date)}</span></p></a></li>`).join('')}</ul>`;
 
 // The company's own account of its team, from its article on HICOOL 2026.
 const TEAM = news.find(n => n.id === 'news-hicool-2026').body.find(b => b[2].startsWith('公司组建了')).slice(1, 3);
@@ -48,7 +49,7 @@ index: () => ({ home: 1, title: t('FieldQuantum: quantum computing, AI, and high
  <div class="full"><ul class="rows index">${products.map(p => `<li><a href="${p.id}.html"><b><span class="hold">${T(p.name)}</span></b><span>${T(p.home)}</span></a></li>`).join('')}</ul>
  <p class="under-lab"><span>${t('From describing a research need and submitting compute tasks to looking up data and predicting properties, choose the product that fits the task at hand.', '从描述科研需求、提交计算任务，到查询数据与预测性质，选择适合当前任务的产品。')}</span>${txt('products.html', t('View all products and tools', '查看全部产品与工具'))}</p></div></div></section>
 <section class="sec g"><h2 class="a nm">${t('Industry applications', '行业应用场景')}</h2><p class="s dim end">${t('Renderings', '渲染图')}</p><ul class="four full shown">${industries.map(x => `<li><a href="industries.html#${x.id}">${card(CASE[x.id])}<h3><span class="hold">${T(x.h)}</span></h3></a><p class="dim">${T(x.k)}</p></li>`).join('')}</ul></section>
-<section class="sec g"><h2 class="a nm">${t('News', '新闻动态')}</h2><p class="end">${txt('news.html', t('All news', '全部新闻'))}</p><div class="full">${essays(ESSAYS, 1)}${newsList(PLAIN.slice(0, 3))}</div></section>
+<section class="sec g"><h2 class="a nm">${t('News', '新闻动态')}</h2><p class="end">${txt('news.html', t('All news', '全部新闻'))}</p><div class="full">${essays(ESSAYS, 1)}${newsList(PLAIN.slice(0, 3), 1)}</div></section>
 ${closing()}` }),
 technology: () => ({ title: t('Core technology | FieldQuantum', '核心技术能力｜量坤科技'), desc: t('Three-layer architecture, reconstructing scientific computing: the algorithm layer, the compute layer, and the tool layer.', '三层技术架构，重构科研计算范式：算法层、算力层、工具层。'), main: `
 ${opening(t('Core technology', '核心技术能力'), t('Three-layer architecture, reconstructing scientific computing', '三层技术架构，重构科研计算范式'), { photo: 'gold' })}
