@@ -49,7 +49,9 @@ Every page but the front page opens the same way: on the left the title with the
 
 Everything stands in one column, the header too; only the opening of the front page fills the window. `--m` in `src/style.css` is the free space on each side: 7% of the window, from 1500px on whatever is left beside a column of 1290px, from 1800px on 14%. Up to 820px it is 5.2%. The space between sections, `--room`, is set beside it.
 
-The whole site has three type sizes, the same in Chinese and English: `--t1` for titles, `--t2` for headings, `--b` for everything else, captions, tables, menu and footer included. What matters less is grey (`.dim`), never smaller. The front page's opening has its own, larger sizes. Code is set at 0.9 of the text, because its typeface is larger, and raised and lowered digits are smaller, as everywhere. `node tests/test.cjs legible` counts the sizes on every page.
+The whole site has three type sizes, the same in Chinese and English: `--t1` for titles, `--t2` for headings, `--b` for everything else, captions, tables, menu and footer included. What matters less is grey (`.dim`), never smaller. The front page's opening has its own, larger sizes. Code is set at 0.9 of the text, because its typeface is larger, and raised and lowered digits are smaller, as everywhere. `node tests/test.cjs legible` counts the sizes on every page. The lettering in the chart and on the map is set in `.plot` and `.map` to come out as large as the text beside it.
+
+A section has its heading in the first four columns and everything else, text, rows and pictures, in the other eight. A picture that belongs to a text stands under it, class `view`. The three layers on the technology page are built this way, and each layer’s name ends its first line.
 
 ## The brackets
 

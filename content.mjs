@@ -47,18 +47,19 @@ export const products = [
    note: ['Tools cover different systems and validity ranges; consult the corresponding product explanations.', '各工具研究对象与适用范围不同，结果以对应页面说明为准。'],
    need: ['Material criteria, formulations, or operating conditions', '材料条件、配方或工况参数'], get: ['Material candidates, formulation assessments, and cell trends', '候选材料、配方评估与电芯趋势'] }];
 
+// the name of each layer ends its first line, on every page and at every width
 export const layers = [
- { h: ['Algorithm layer: <span class="k">multi-resolution</span> <span class="k">quantum embedding</span>', '算法层：<span class="k">多分辨率量子嵌入</span>'],
+ { h: ['Algorithm layer:<br><span class="k">multi-resolution</span> <span class="k">quantum embedding</span>', '算法层：<br><span class="k">多分辨率量子嵌入</span>'],
    p: ['Multi-resolution quantum embedding (SIE) breaks traditional simulation scale limits: 20 qubits can simulate a system equivalent to 10,000 qubits, reaching experimental-grade accuracy from the first principles of quantum mechanics. AI for Quantum and Quantum for AI are developed together, with bi-directional synergy.', '多分辨率量子嵌入算法（SIE），突破传统模拟规模限制：20 量子比特可模拟等效 10,000 比特体系，以量子力学第一原理实现实验级精度。同步研发 AI for Quantum 与 Quantum for AI 双向协同能力。'] },
- { h: ['Compute layer: <span class="k">quantum × classical</span> <span class="k">heterogeneous scheduling</span>', '算力层：<span class="k">量子 × 经典异构调度</span>'],
+ { h: ['Compute layer:<br><span class="k">quantum × classical</span> <span class="k">heterogeneous scheduling</span>', '算力层：<br><span class="k">量子 × 经典异构调度</span>'],
    p: ['Deep expertise in co-scheduling top quantum systems with supercomputing clusters builds a “quantum + classical” compute base beyond traditional limits.', '深度理解顶级量子系统与超算集群的协同应用，构建超越传统极限的「量子 + 经典」算力效率底座。'],
    // the same layer’s second sentence, in four parts so that the home page can set the two times large
    feat: [['Core members compressed Google’s quantum supremacy verification from', '核心成员曾在神威超算上将谷歌量子优越性验证时间从'], ['10,000 years', '万年'], ['to 8.5 days', '压缩至 8.5 天'], ['on the Sunway supercomputer.', '']] },
- { h: ['Tool layer: standardized products and industry agents', '工具层：<span class="k">标准化产品与行业智能体</span>'],
+ { h: ['Tool layer:<br><span class="k">standardized products</span> <span class="k">and industry agents</span>', '工具层：<br><span class="k">标准化产品与行业智能体</span>'],
    p: ['Qira, Qiankun Model, QASM Cloud, and Material Hub give access to research conversations, cloud tasks, and molecular property data, alongside tools for protein design, material growth, and battery research.', '以量启、乾坤大模型、乾坤云、元材智库提供科研交互、云端任务和分子性质数据入口，并提供面向蛋白设计、材料生长和电池研发的工具。'] }];
 
 export const industries = [
- { id: 'biopharma', art: 'protein', k: ['Biopharmaceuticals', '生物医药'], h: ['Faster drug discovery', '新药研发加速'],
+ { id: 'biopharma', art: 'protein', k: ['Biopharma\u00adceuticals', '生物医药'], h: ['Faster drug discovery', '新药研发加速'],
    p: ['For the molecular simulation and materials design needs of universities, research institutes, and drug companies, FieldQuantum provides an integrated toolchain of quantum-accuracy computation and AI acceleration that dramatically shortens the R&D cycle from molecular design to candidate compound.', '针对高校、科研院所与制药企业的分子模拟与材料设计需求，量坤提供量子精度计算与 AI 加速的融合工具链，大幅缩短从分子设计到候选化合物的研发周期。'],
    list: [['Quantum-accuracy calculation of protein-ligand binding free energies', '蛋白质-配体结合自由能量子精度计算'], ['Large-scale molecular dynamics driven by AI force fields', 'AI 力场驱动的大规模分子动力学仿真'], ['Material properties predicted at quantum chemistry accuracy', '量子化学精度材料性质预测'], ['High-throughput virtual screening, accelerated by AI and quantum together', '高通量虚拟筛选，AI + 量子协同加速']] },
  { id: 'semiconductors', art: 'wafer', k: ['Semiconductors and new materials', '半导体 & 新材料'], h: ['Faster materials development', '材料研发加速'],
