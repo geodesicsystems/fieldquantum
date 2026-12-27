@@ -76,7 +76,7 @@ ${d.more(circuit)}<div class="g note"><p class="s dim">${T(p.note)}</p><p class=
 
 industries: () => ({ title: t('Industry applications | FieldQuantum', '行业应用场景｜量坤科技'), desc: t('Drug discovery, materials development, EUV photoresists, and high-temperature superconductors.', '新药研发加速、材料研发加速、EUV 光刻胶开发、高温超导材料设计。'), main: `
 ${opening(t('Industry applications', '行业应用场景'), t('Faster drug discovery, faster materials development, EUV photoresist development, and high-temperature superconductor design.', '新药研发加速、材料研发加速、EUV 光刻胶开发、<span class="nb">高温超导材料设计</span>。'), { photo: 'edge' })}
-<div class="inds">${industries.map(x => `<section class="case" id="${x.id}"><div class="shot" data-drift>${film(CASE[x.id], HALF)}</div><p class="s dim by">${drawnBy(CASE[x.id])}</p><div class="words"><h2 class="t2" data-in>${T(x.h)}</h2><p class="dim">${T(x.k)}</p><p class="lead">${T(x.p)}</p><ul class="rows plain">${x.list.map(y => `<li>${T(y)}</li>`).join('')}</ul>${x.id in CASES ? `<p class="go">${txt(x.id + '.html', t('About superconductor design', '了解' + x.h[1]))}</p>` : ''}</div></section>`).join('')}</div>
+<div class="inds">${industries.map(x => `<section class="case" id="${x.id}"><div class="shot" data-drift>${film(CASE[x.id], HALF)}</div><p class="s dim by">${drawnBy(CASE[x.id])}</p><div class="words"><h2 class="t2" data-in>${x.id in CASES ? `<a href="${x.id}.html"><span class="hold">${T(x.h)}</span></a>` : T(x.h)}</h2><p class="dim">${T(x.k)}</p><p class="lead">${T(x.p)}</p><ul class="rows plain">${x.list.map(y => `<li>${T(y)}</li>`).join('')}</ul></div></section>`).join('')}</div>
 ${closing()}` }),
 
 // A field with a film of its own has a page of its own. Its words are those of the page of all four, its opening has the loop it has there, and the film stands further down.
@@ -203,6 +203,9 @@ const SHARE = { index: 'lab', technology: 'gold', industries: 'edge', company: '
 const COMPANY = () => `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@type': 'Organization', name: 'FieldQuantum', legalName: '北京量坤科技有限公司', url: LIVE + '/', logo: LIVE + '/assets/touch.png', email: 'business@fieldquanta.com', address: { '@type': 'PostalAddress', streetAddress: t('Room 916, Yingu Mansion, 9 North Fourth Ring Road West, Haidian District', '海淀区北四环西路9号银谷大厦916室'), addressLocality: t('Beijing', '北京'), addressCountry: 'CN' } })}</script>`;
 const shell = (f, o) => { o.title = plain(o.title); o.desc = plain(o.desc); const up = L === 'en' ? '../' : '', other = (L === 'en' ? '../' : 'en/') + f + '.html', here = address(L, f), share = SHARE[f] || 'lab';
  const cur = k => k === f || (o.prod && k === 'products') || (o.field && k === 'industries') || (o.article && k === 'news') ? ' aria-current="page"' : '';
+ // The way back, at the top left of every page but the front page. The link itself leads one level up; whoever came from another page of the site goes back to that one (src/site.js).
+ const up1 = o.prod ? 'products' : o.field ? 'industries' : o.article ? 'news' : 'index';
+ o.main = o.main.replace(/<section class="intro[^>]*><div class="words">/, m => `${m}<a class="hold back" href="${up1}.html"><svg viewBox="0 0 15 10" aria-hidden="true"><path d="M14.4 5H1.2M5.2 1 1.2 5l4 4"/></svg>${t('Back', '返回')}</a>`);
  return `<!DOCTYPE html>
 <html lang="${t('en', 'zh-CN')}">
 <head>

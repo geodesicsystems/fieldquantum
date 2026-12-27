@@ -133,7 +133,7 @@
     header(); clock(fs);
     $('[data-tabs]').forEach(tabs); $('[data-filter]').forEach(filter); $('[data-chart]').forEach(chart);
   };
-  on(document, 'click', e => { const a = e.target.closest?.('a[href^="#"]'); if (!a || e.defaultPrevented) return; const el = document.getElementById(a.getAttribute('href').slice(1)); if (!el) return; e.preventDefault(); jump(el.getBoundingClientRect().top + scrollY); el.setAttribute('tabindex', '-1'); el.focus({ preventScroll: true }); if (!one && self === top) history.replaceState(null, '', a.getAttribute('href')); }); stop = [];
+  on(document, 'click', e => { const a = e.target.closest?.('a[href^="#"]'); if (!a || e.defaultPrevented) return; const el = document.getElementById(a.getAttribute('href').slice(1)); if (!el) return; e.preventDefault(); jump(el.getBoundingClientRect().top + scrollY); el.setAttribute('tabindex', '-1'); el.focus({ preventScroll: true }); if (!one && self === top) history.replaceState(history.state, '', a.getAttribute('href')); }); stop = [];
 
   /* From page to page. The next page takes the place of this one without a reload: the style, the typefaces and this script stay, so a click is
      answered in the same moment. Pages are fetched ahead while nothing else is going on, and the opening picture of a page is loaded as soon as its
@@ -153,10 +153,12 @@
   const ready = url => { const t = ask(url, 'high'); t.html ? build(url, t) : t.wait.then(() => build(url, t)).catch(() => {}); };
   const told = Object.assign(document.createElement('p'), { className: 'sr' }); told.setAttribute('role', 'status'); told.style.cssText = 'position:fixed;top:0;margin:0'; html.append(told);
 
-  /* how: 0 a link, 1 back or forward, 2 the page that is already here */
+  /* Every step remembers the page it came from, and whether that page is the step right before it. A change of language is no step away: the way back then leads to the same page in the new language. */
+  const other = u => { const root = new URL(html.lang === 'en' ? '../' : './', here).href, f = u.slice(root.length); return root + (/^en\//.test(f) ? f.slice(3) : 'en/' + f); };
+  /* how: 0 a link, 1 back or forward, 2 the page that is already here, 3 the same page in the other language */
   const go = async (url, hash, how) => { const n = ++trip, t = ask(url, 'high'); if (!t.html) await t.wait; if (n !== trip) return; const { doc, body, pic } = build(url, t); t.page = null; if (doc.documentElement.dataset.v !== html.dataset.v) throw 'a new version';
     stop.forEach(f => f()); stop = []; for (const i of document.images) if (!i.complete) { i.parentElement.querySelectorAll('source').forEach(x => x.remove()); i.removeAttribute('srcset'); i.removeAttribute('src'); }   /* what is still on its way for the old page makes room */
-    if (!how) { ys[spot] = scrollY; if (real) history.scrollRestoration = 'manual'; try { history.pushState({ k: spot = key(), url, hash }, '', real ? url + (hash && '#' + hash) : undefined); } catch (e) { if (real) throw e; } } else if (how === 2 && real) history.replaceState(history.state, '', url);
+    if (!how || how === 3) { const was = history.state?.from, from = how ? { from: was && other(was) } : { from: here, near: 1 }; ys[spot] = scrollY; if (real) history.scrollRestoration = 'manual'; try { history.pushState({ k: spot = key(), url, hash, ...from }, '', real ? url + (hash && '#' + hash) : undefined); } catch (e) { if (real) throw e; } } else if (how === 2 && real) history.replaceState(history.state, '', url);
     here = url; aim = hash; html.lang = doc.documentElement.lang; html.classList.add('moved'); html.classList.remove('first', 'play'); try { sessionStorage.fq = 1; } catch {}
     document.title = told.textContent = doc.title; for (const s of ['link[rel=canonical],link[rel=alternate]', 'meta[name=description],meta[property^="og:"]']) { document.head.querySelectorAll(s).forEach(x => x.remove()); document.head.append(...doc.head.querySelectorAll(s)); }
     if (pic?.complete) pic.decoding = 'sync'; else if (pic) { const box = pic.closest('.pic'); box.classList.add('late'); pic.decode().catch(() => {}).then(() => box.classList.remove('late')); }
@@ -165,7 +167,9 @@
     if (how === 1 && real) scrollTo(0, ys[spot] || 0); else if (hash) document.getElementById(hash)?.scrollIntoView(); ahead(); };
   const link = e => { const a = e.target.closest?.('a[href]'); if (!a || a.target || /^(\w+:|#)/.test(a.getAttribute('href'))) return; const u = new URL(a.getAttribute('href'), here), hash = u.hash.slice(1); u.hash = ''; return [u.href, hash]; };
   if (web) {
-    document.addEventListener('click', e => { const l = link(e); if (!l || e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button) return; const [url, hash] = l, stay = same(url, here); if (stay && hash && real) return; e.preventDefault(); go(url, hash, stay ? 2 : 0).catch(() => { location.href = url + (hash && '#' + hash); }); });
+    document.addEventListener('click', e => { let l = link(e); if (!l || e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button) return;
+      if (e.target.closest('.back')) { const s = history.state; if (s?.near) { e.preventDefault(); return history.back(); } if (s?.from) l = [s.from, '']; }
+      const [url, hash] = l, stay = same(url, here); if (stay && hash && real) return; e.preventDefault(); go(url, hash, stay ? 2 : e.target.closest('[data-lang]') ? 3 : 0).catch(() => { location.href = url + (hash && '#' + hash); }); });
     const near = (e, ms) => { clearTimeout(dwell); const l = link(e); if (l && !same(l[0], here)) dwell = setTimeout(ready, ms, l[0]); };
     document.addEventListener('pointerover', e => near(e, 40), { passive: true }); document.addEventListener('focusin', e => near(e, 120)); document.addEventListener('pointerdown', e => near(e, e.pointerType === 'mouse' ? 0 : 40), { passive: true }); document.addEventListener('pointercancel', () => clearTimeout(dwell));
   }
