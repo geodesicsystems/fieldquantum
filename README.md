@@ -36,13 +36,17 @@ A click is answered at once, in every browser, because nothing has to be loaded 
 
 ## How a page opens
 
-Every page but the front page opens the same way: the title at the left, one paragraph at the right, and one picture window below them. `opening()` in `build.mjs` makes it and the `.intro` rules in `src/style.css` place it, so a new page gets it from one call.
+Every page but the front page opens the same way: on the left the title with the short description under it, on the right one picture. `opening()` in `build.mjs` makes it and the `.intro` rules in `src/style.css` place it, so a new page gets it from one call.
 
-- The words stand on lines that are the same on every page. Their height, `--head`, is fixed, so the window begins at the same place too. The title of an article may run to more lines and push the window down.
-- The window is as wide as the page and 2:1, a little lower on a low screen. Nothing is written on the picture. On phones it is 4:5, from the picture's tall cut, and stands between the title and the paragraph.
-- The line under the window says who took the photograph (`CREDIT` in `lib.mjs`), or that it is a rendering.
-- The API page, the report and the three news items without a picture have the same title and paragraph and no window.
+- The title begins at the same height on every page (`--drop` below the top of the picture), so nothing moves from page to page but the words. The title of an article is a headline: `long: 1` sets it smaller, so that it fits the left column.
+- The picture is 3:2 and never taller than the first screen. Nothing is written on it. On phones it is 4:5, from the picture's tall cut, and stands below the words. A film takes the same place: pass `film:` instead of `photo:`.
+- The line under the picture says who took the photograph (`CREDIT` in `lib.mjs`), or that it is a rendering.
+- The API page, the report and the three news items without a picture have the same title and paragraph and no picture.
 - `node tests/test.cjs openings` compares the positions on the menu and product pages, in both languages and eight window sizes.
+
+## Margins and sizes
+
+Everything stands in one column, the header too; only the opening of the front page fills the window. `--m` in `src/style.css` is the free space on each side: 7% of the window, from 1500px on whatever is left beside a column of 1290px, from 1800px on 14%. Up to 820px it is 5.2%. The type sizes `--t1` to `--s` and the space between sections, `--room`, are set beside it. The front page's opening has its own, larger sizes.
 
 ## The brackets
 

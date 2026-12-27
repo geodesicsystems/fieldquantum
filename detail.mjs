@@ -38,7 +38,7 @@ const RANK = [['LiMnOâ‚‚', 2, 't', 69.6, 3.22, 286, 920, -3, -5, 6.2], ['LiMnOâ‚
 const SOLVENTS = 'PC, DEC, EC, EMC, TFP, EA, EFA, DMC, MA, Glyme, t_BC, 2-MeTHF, FEC, BUTY, Sulfolane, Triglyme, Tetraglyme, Diglyme, AN, TESA, EM, PM, EE, PE, THF, DMM, DEE, DEM, DOL, DMS, 2FEA, alpha-F-GBL, beta-F-GBL, PFPN, FDMB, F3DEE, F6DEE, F4DEE, F5DEE, DEG-FTEG, DME-FTEG, DEG-FTriG, DME-FTriEG, TMP, PhCF3, MTFA, FEBFP, EBFP, DEBFP, BFEFP, D2, DTF, DFDEC, DCEP, TTE, EMP, F1EMP, F2EMP, F3EMP, EP, VC, MF';
 // ---- small parts used by the product pages
 const table = (head, body, c = '') => `<div class="scroll" tabindex="0"><table class="sheet${c ? ' ' + c : ''}"><thead><tr>${head.map(h => `<th scope="col">${h}</th>`).join('')}</tr></thead><tbody>${body.map(r => `<tr>${r.map((x, i) => i ? `<td data-l="${head[i].replace(/<[^>]+>/g, '')}"><div>${x}</div></td>` : `<th scope="row">${x}</th>`).join('')}</tr>`).join('')}</tbody></table></div>`;
-const fold = (h, inner) => `<details class="fold"><summary><h3>${h}</h3></summary><div class="body">${inner}</div></details>`;
+const fold = (h, inner) => `<details class="fold"><summary><h3><span class="hold">${h}</span></h3></summary><div class="body">${inner}</div></details>`;
 const steps = a => `<ol class="steps">${a.map(([k, v]) => `<li><h4>${T(k)}</h4><p>${T(v)}</p></li>`).join('')}</ol>`;
 const P = (...a) => a.map(x => `<p>${T(x)}</p>`).join('');
 // The cleaning note belongs to three of the five properties.
