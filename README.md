@@ -85,17 +85,17 @@ There are two kinds, and the line under each picture says which one it is: real 
 - `lab`: two patches that the photographer had already blurred, a note on a rack, and a supplier's name. `cables`: a note and a supplier's name.
 - `leads`: a finger in the corner.
 - `vessel`: the lit ceiling, the reflections in the glass, the edges and the foot.
-- `cells` is darker as a whole.
+- `robot`: the names of two suppliers, on a strip behind glass and on three motors. The white frame around the published file is cut off.
 - `gold`: the top edge, and one stray reflection beside the machine. Its black backdrop is turned into the navy of the page in the file itself, and in the cut for phones it is carried on below the machine.
 
-All but `skyline` are press pictures of Google and IBM and show their hardware and laboratories, not FieldQuantum's. The foot of each page credits them. They have not been cleared for use. Originals from Google: `https://storage.googleapis.com/gweb-uniblog-publish-prod/original_images/<file>`. Originals from IBM: https://newsroom.ibm.com/media-quantum-innovation
+All but `skyline` and `works` are press pictures of Google and IBM and show their hardware and laboratories, not FieldQuantum's. The foot of each page credits them. They have not been cleared for use. Originals from Google: `https://storage.googleapis.com/gweb-uniblog-publish-prod/original_images/<file>`. Originals from IBM: https://newsroom.ibm.com/media-quantum-innovation
 
 | Picture | Where it is | File | Where it was published |
 |---|---|---|---|
 | `lab` | home, opening | `Q_Lab_tour_Still006_1.jpg` | https://blog.google/innovation-and-ai/technology/research/behind-the-scenes-google-quantum-ai-lab/ |
 | `chip` | home, algorithm layer | `GoogleQuantumAI_WillowChip_Closeup04.jpg` | https://blog.google/innovation-and-ai/technology/research/quantum-echoes-willow-verifiable-quantum-advantage/ |
 | `gold` | Technology, opening | `quantum-computers-and-accelerated-discovery_40645906341_o.jpg` | Graham Carlow for IBM, https://newsroom.ibm.com/media-quantum-innovation |
-| `edge` | Industries, opening | the same file as `chip` | the same article |
+| `works` | Industries, opening: a power station on the river in Shanghai, at night | `shanghai-works.jpg`, by Ye Massa | https://unsplash.com/photos/lighted-city-buildings-during-nighttime-w_CEyM1mdDU (Unsplash License) |
 | `racks` | Technology, compute layer; Products, Qira; home, card of the article on quantum, AI and HPC | `Ironwood_superpod.jpg` | https://blog.google/innovation-and-ai/infrastructure-and-cloud/google-cloud/ironwood-google-tpu-things-to-know/ |
 | `wire` | home, beside the company text: quantum computing | `QuantumComputer.png` | https://blog.google/innovation-and-ai/technology/research/quantum-hardware-verifiable-advantage/ |
 | `board` | home, beside the company text: AI | `ironwood-hero.png` | the Ironwood article above |
@@ -106,7 +106,7 @@ All but `skyline` are press pictures of Google and IBM and show their hardware a
 | `plates` | the article on quantum, AI and HPC: quantum computing | `L1001386.jpg` | the same article |
 | `signal` | Products, QASM Cloud | `L1001386.jpg` | the same article |
 | `cables` | QASM Cloud, opening | `Q_Lab_tour_Still006_1.jpg` | the article of `lab` |
-| `cells` | Products, opening: battery cells in IBM's laboratory in Almaden | `battery2.jpg` | IBM newsroom |
+| `robot` | Products, opening: a laboratory in which a robot, led by AI, does the chemistry | `ai-powered-autonomous-labs-are-accelerating-discovery_50263104466_o.jpg` | IBM newsroom, https://newsroom.ibm.com/media-center |
 | `skyline` | News, opening: Beijing's central business district at night | `beijing-night.jpg`, by Yuhan Wang | https://unsplash.com/photos/a-city-at-night-with-a-lot-of-tall-buildings-wTtUrr7PNoM (Unsplash License) |
 | `core` | Qira, opening: a processor in its tray | `p10.jpg` | IBM newsroom |
 | `vessel` | Contact, opening: a quantum computer at CES 2020 | `one.jpg` | IBM newsroom |

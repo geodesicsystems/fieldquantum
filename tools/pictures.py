@@ -2,9 +2,9 @@
 
 Every picture is a real photograph. Nothing is added or removed: each one is cropped, given the same
 colour grade, and in some cases darkened in places, the way a print is burned in."""
-import sys, colorsys
+import sys, io, colorsys
 from pathlib import Path
-from PIL import Image, ImageChops, ImageEnhance, ImageFilter, ImageDraw
+from PIL import Image, ImageChops, ImageCms, ImageEnhance, ImageFilter, ImageDraw
 Image.MAX_IMAGE_PIXELS = None
 SRC, OUT = Path(sys.argv[1]), Path(sys.argv[2])
 
@@ -32,7 +32,7 @@ def grade(r, g, b, cool=.42):
     return tuple(out)
 
 
-LUT = {c: ImageFilter.Color3DLUT.generate(33, lambda r, g, b, c=c: grade(r, g, b, c)) for c in (.3, .42, .8)}
+LUT = {c: ImageFilter.Color3DLUT.generate(33, lambda r, g, b, c=c: grade(r, g, b, c)) for c in (.3, .42, .6, .8)}
 
 
 def burn(im, box, dark, soft):
@@ -102,6 +102,23 @@ def rim(im):
     return Image.composite(im, Image.new('RGB', im.size, (24, 25, 27)), m.filter(ImageFilter.GaussianBlur(5)))
 
 
+def srgb(file):
+    """Opens a photograph that was saved with the colour profile of a screen, and turns it into plain sRGB."""
+    im = Image.open(SRC / file)
+    p = im.info.get('icc_profile')
+    return ImageCms.profileToProfile(im, ImageCms.ImageCmsProfile(io.BytesIO(p)), ImageCms.createProfile('sRGB'), outputMode='RGB') if p else im.convert('RGB')
+
+
+def names(im):
+    """The names of suppliers on the machine of a robotic laboratory are burned in: a strip behind glass, and the labels of three motors."""
+    m = Image.new('L', im.size, 255)
+    d = ImageDraw.Draw(m)
+    d.rectangle((1066, 280, 1690, 350), fill=26)
+    for box in ((2474, 272, 2546, 316), (2468, 494, 2536, 514), (1996, 312, 2062, 338)):
+        d.rectangle(box, fill=12)
+    return Image.composite(im, Image.new('RGB', im.size, (9, 12, 20)), m.filter(ImageFilter.GaussianBlur(5)))
+
+
 WIDE = [2200, 1300]      # the widths of a picture that opens a page
 
 if __name__ == '__main__':
@@ -141,11 +158,6 @@ if __name__ == '__main__':
         im = crop('Ironwood_superpod.jpg', 0, 0, 1, 1)
         save(im, 'racks', [1600, 900], 86)
         save(im.crop((int(im.width * .3), 0, int(im.width * .3) + im.height, im.height)), 'racks-tall', [im.height], 86)
-    if want('edge'):     # the same chip: its rim on a metal mesh, with lines drawn by lithography that split the light
-        im = macro(180, 26, 1098, 638, .17, .76)
-        save(im, 'edge', WIDE, 88)
-        im = macro(352, 60, 772, 900, .17, .76)
-        save(im, 'edge-tall', [1080, 780], 88)
     # The openings of Products, News, Contact, Careers, Qira and QASM Cloud. Every page opens on the same window, 3:2, and 4:5 on
     # a phone. at: the cut for the window. phone: left edge and width of the cut for phones, in the same pixels; its height is the whole of the window's
     def opening(name, file, at, phone, g=1, sat=1, cool=.42, q=86, after=lambda im: im):
@@ -156,12 +168,18 @@ if __name__ == '__main__':
         x, w = phone
         im = full.crop((x, max(0, at[3] - round(w * 1.25)), x + w, max(0, at[3] - round(w * 1.25)) + round(w * 1.25)))
         save(im if w <= 1320 else im.resize((1320, 1650), Image.LANCZOS), name + '-tall', [min(w, 1320), 780], q)
-    if want('cells'):        # Products: test cells in a battery laboratory
-        opening('cells', 'battery2.jpg', (1480, 1300, 5530, 4000), (2650, 2400), 1.5, .95, .8)
     if want('skyline'):      # News: Beijing at night
         full = Image.open(SRC / 'beijing-night.jpg').convert('RGB').filter(LUT[.8])
         save(full.crop((598, 151, 5383, 3341)), 'skyline', [2200, 1300])
         save(full.crop((2512, 202, 4904, 3192)), 'skyline-tall', [1320, 780])
+    if want('works'):        # Industries: a power station on the river in Shanghai, at night
+        full = srgb('shanghai-works.jpg').filter(LUT[.6])
+        save(full.crop((1150, 620, 5950, 3820)), 'works', WIDE)
+        save(full.crop((2660, 420, 5380, 3820)), 'works-tall', [1320, 780])
+    if want('robot'):        # Products: a laboratory in which a robot does the chemistry. The file has a white frame, which is cut off
+        full = names(srgb('ai-powered-autonomous-labs-are-accelerating-discovery_50263104466_o.jpg')).point([round(255 * (i / 255) ** .94) for i in range(256)] * 3).filter(LUT[.6])
+        save(full.crop((540, 60, 2940, 1660)), 'robot', WIDE, 86)
+        save(full.crop((960, 60, 2240, 1660)), 'robot-tall', [1280, 780], 86)
     if want('core'):         # Qira: a processor in its tray
         opening('core', 'p10.jpg', (180, 90, 2430, 1590), (800, 1130), 1.35, after=rim)
     if want('cables'):       # QASM Cloud: the lines that lead into a quantum computer
