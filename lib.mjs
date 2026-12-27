@@ -59,7 +59,7 @@ export const FILMS = {
 const REEL = fs.readdirSync('src/static/film');
 // The line under a rendering says what it is. Beside a loop it also holds the button that stops it, shown by site.js.
 // Chinese captions break between phrases: at a comma, and after these words.
-export const drawnBy = n => t('Rendering: ', '渲染图：') + T(FILMS[n][1]).replace(/(的|与其|磁体)(?=[\u4e00-\u9fff])/g, '$1<wbr>') + (REEL.includes(n + '.mp4') ? ` <button class="hush hold" type="button" data-play="${t('Play', '播放')}" hidden>${t('Pause', '暂停')}</button>` : '');
+export const drawnBy = n => t('Rendering: ', '渲染图：') + T(FILMS[n][1]).replace(/(的|与其|磁体)(?=[\u4e00-\u9fff])/g, '$1<wbr>') + (REEL.includes(n + '.mp4') ? `<span class="gap"> </span><button class="hush hold" type="button" data-play="${t('Play', '播放')}" hidden>${t('Pause', '暂停')}</button>` : '');
 export const film = (n, at = '100vw', eager = 0, flat = 0) => { const f = '@/film/' + n, [x, s, y = 50] = FILMS[n], w = REEL.map(k => k.match(new RegExp(`^${n}-(\\d+)\\.webp$`))).filter(Boolean).map(m => +m[1]).sort((a, b) => a - b), big = w.at(-1);
   // A film that travels says little with its first frame. Where less motion is asked for, a frame from the middle stands for it: NAME-rest.
   const calm = REEL.includes(n + '-rest-1920.webp') ? `${flat ? '' : `<source media="(prefers-reduced-motion:reduce) and (max-width:700px) and (orientation:portrait)" srcset="${f}-rest-tall-1080.webp" width="1080" height="1350">`}<source media="(prefers-reduced-motion:reduce)" srcset="${f}-rest-1920.webp 1920w, ${f}-rest-2560.webp 2560w" sizes="${at}" width="1920" height="1080">` : '';

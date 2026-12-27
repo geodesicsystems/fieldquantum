@@ -118,7 +118,7 @@ a.hold.run{margin-inline:.36em .4em;--w:.3em;--o:.1em}
 /* news */
 .news a{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,6fr) minmax(0,4fr);gap:6px var(--gap);padding:24px 0 28px;text-decoration:none}.news h3{max-width:22em}
 /* a headline can run over several lines: | stands before its first word and ⟩ after its last, and neither takes any room */
-:is(.news,.essays,.four) .hold{display:inline}:is(.news,.essays,.four) .hold:before,:is(.news,.essays,.four) .hold:after{display:inline-block;position:static;margin-block:-.1em;vertical-align:-.06em}:is(.news,.essays,.four) .hold:before{margin-inline:calc(0em - var(--w) - var(--o)) var(--o)}:is(.news,.essays,.four) .hold:after{margin-inline:var(--o) calc(0em - var(--w) - var(--o))}
+:is(.news,.essays,.four,.case) .hold{display:inline}:is(.news,.essays,.four,.case) .hold:before,:is(.news,.essays,.four,.case) .hold:after{display:inline-block;position:static;margin-block:-.1em;vertical-align:-.06em}:is(.news,.essays,.four,.case) .hold:before{margin-inline:calc(0em - var(--w) - var(--o)) var(--o)}:is(.news,.essays,.four,.case) .hold:after{margin-inline:var(--o) calc(0em - var(--w) - var(--o))}
 
 /* closing and footer */
 .ask{padding-block:var(--room)}
@@ -131,8 +131,11 @@ footer a{color:inherit;text-decoration:none}@media(hover:hover){footer a:hover{c
 /* The opening of a page, the same on every one but the front page: on the left the title with what the page is about under it, on the right one picture, 3:2.
    The title begins at the same height on every page (--drop below the top of the picture), so nothing moves from page to page but the words themselves */
 .intro{--drop:calc((100vw - 2*var(--m))*.092);display:grid;grid-template:auto 1fr/repeat(12,minmax(0,1fr));column-gap:var(--gap);align-items:start;padding:calc(76px + clamp(20px,2.6vw,52px)) var(--m) 0}
-.intro .words{grid-area:1/1/3/6;padding:var(--drop) 12px 0 0}.intro :is(.shot,.by){grid-column:6/-1}.intro.bare .words{grid-column-end:10}
+.intro .words{position:relative;grid-area:1/1/3/6;padding:var(--drop) 12px 0 0}.intro :is(.shot,.by){grid-column:6/-1}.intro.bare .words{grid-column-end:10}
 .intro h1>.for{display:block;color:var(--dim)}:lang(en) .intro h1{line-height:1.1}.intro.long h1{font-size:var(--t2);margin-left:var(--o2);line-height:1.2}:lang(zh) .intro.long h1{line-height:1.42}
+/* the way back stands level with the top of the picture, on a phone above the title */
+.back.back{position:absolute;top:-12px;left:0;padding-block:12px;line-height:1.2;color:var(--dim);text-decoration:none;transition:color var(--d2)}.back svg{display:inline-block;width:.86em;height:.58em;margin-right:.5em;vertical-align:.06em;overflow:visible;fill:none;stroke:currentColor;stroke-width:1.2}.back:focus-visible{color:var(--ink)}@media(hover:hover){.back:hover{color:var(--ink)}}
+.case h2 a{text-decoration:none}
 .intro .what{margin-top:clamp(16px,1.3vw,26px);max-width:31em}.intro .what>*+*{margin-top:.5em}.intro .what>.go{margin-top:clamp(12px,1vw,20px)}.intro .what :is(.btn,.pair){font-size:var(--b)}
 .intro .shot{aspect-ratio:3/2;max-height:calc(100svh - 150px);min-height:260px}.intro .pic:not(.film,.trio *){display:block;width:100%;height:100%}.intro .by{padding-top:12px}
 .bare+*{margin-top:clamp(20px,2vw,40px)}
@@ -220,7 +223,7 @@ footer a{color:inherit;text-decoration:none}@media(hover:hover){footer a:hover{c
  .crystal canvas,.cloud canvas{height:min(92vw,420px)}.crystal figcaption,.cloud figcaption{position:static;padding:0 var(--m)}
  footer{padding-top:20px}.foot{display:block}.who .mark{flex:none}.who .mark img{height:26px}.who p{margin:14px 0 0}.ways{margin-top:10px}.ways>div{display:grid;grid-template-columns:3.4em minmax(0,1fr);column-gap:0}:lang(en) .ways>div{grid-template-columns:5.2em minmax(0,1fr)}.ways ul{grid-column:auto;gap:0 16px}.ways :is(h2,a){padding:6px 0}
  .time h2{margin-bottom:28px;grid-column:1/-1}.time ol{grid-column:1/-1}.time li{display:block}.time li>div{margin-top:4px}
- .time.live{--size:var(--t1)}:lang(en) .time.live{--size:var(--t1)}.live h2{top:clamp(72px,10svh,96px);margin:0 var(--m) 0 0}.live canvas{width:92px}.live .now{left:calc(40px + var(--size)*.47)}.live ol{inset:0 var(--m) 0 calc(40px + var(--size)*.47);-webkit-mask:linear-gradient(transparent calc(var(--line-y) + var(--size)*.46),#000 calc(var(--line-y) + var(--size)*.8),#000 84%,transparent);mask:linear-gradient(transparent calc(var(--line-y) + var(--size)*.46),#000 calc(var(--line-y) + var(--size)*.8),#000 84%,transparent)}
+ .time.live{--size:var(--t1)}:lang(en) .time.live{--size:var(--t1)}.live h2{top:clamp(72px,10svh,96px);margin:0 var(--m) 0 0}.live canvas{width:92px}.live .now{left:calc(48px + var(--size)*.47)}.live ol{inset:0 var(--m) 0 calc(48px + var(--size)*.47);-webkit-mask:linear-gradient(transparent calc(var(--line-y) + var(--size)*.46),#000 calc(var(--line-y) + var(--size)*.8),#000 84%,transparent);mask:linear-gradient(transparent calc(var(--line-y) + var(--size)*.46),#000 calc(var(--line-y) + var(--size)*.8),#000 84%,transparent)}
 }
 /* motion, only when the script runs and motion is welcome; without it the two lines stand under the opening */
 html:is(:not(.js),.low) .stage{height:auto;min-height:0;display:grid;container-type:normal;overflow:visible}html:is(:not(.js),.low) .stage>:is(.pic,.veil,.say){grid-area:1/1;position:relative;inset:auto;overflow:hidden}html:is(:not(.js),.low) .stage>:is(.pic,.veil){height:max(100svh,480px)}html:is(:not(.js),.low) .stage>.say{align-self:end;padding:90px var(--m) clamp(26px,3.4vw,56px)}html:is(:not(.js),.low) .stage>.claim{grid-area:2/1;padding-top:var(--room)}
@@ -285,7 +288,7 @@ html:is(:not(.js),.low) .stage{height:auto;min-height:0;display:grid;container-t
 caption,.legal>*{text-wrap:balance}
 .slim{max-width:17em}.band img{object-position:50% 100%}
 @media(prefers-reduced-motion:reduce){*,:before,:after{transition-duration:.01ms!important;animation-duration:.01ms!important}}
-@media print{.bar,.skip,.go,.next,.filter,canvas{display:none!important}body{--bg:#fff;--ink:#000;--dim:#444;--line:#bbb;background:#fff;color:#000}.intro .words{padding-top:0}.stage,.hero[data-hero]{height:auto!important;min-height:0}.intro :is(.shot,.by),.stage .pic,.stage .veil{display:none}.say{position:static}.prose a[href^="http"]:after{content:" (" attr(href) ")";font-size:.85em}tr,figure,.fold{break-inside:avoid}}
+@media print{.bar,.skip,.back,.go,.next,.filter,canvas{display:none!important}body{--bg:#fff;--ink:#000;--dim:#444;--line:#bbb;background:#fff;color:#000}.intro .words{padding-top:0}.stage,.hero[data-hero]{height:auto!important;min-height:0}.intro :is(.shot,.by),.stage .pic,.stage .veil{display:none}.say{position:static}.prose a[href^="http"]:after{content:" (" attr(href) ")";font-size:.85em}tr,figure,.fold{break-inside:avoid}}
 /* the first words of the site: paragraph and actions share one size, and on a phone both fit the line */
 @media(max-width:480px){.go:has(.btn+.btn){column-gap:60px}.say{--say:min(19px,5vw)}:lang(zh) .say p.big{text-wrap:wrap}}
 /* very small phones, and phones held sideways */
@@ -321,7 +324,8 @@ caption,.legal>*{text-wrap:balance}
 @media(max-width:820px){.four.shown{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:34px}.four.shown h3{margin-top:12px}}@media(max-width:440px){.four.shown h3{font-size:var(--b)}.four.shown w-w{white-space:normal}}
 .goods .dash{margin-top:1.1em}
 /* captions break at their punctuation, not inside a word. The word that stops a loop stands behind them */
-button.hush.hold{--o:calc(.32em - 9px)}.hush{appearance:none;border:0;background:none;color:inherit;font:inherit;line-height:inherit;margin:-10px -9px -10px .6em;padding:10px 9px;cursor:pointer;text-decoration:underline 1px;text-underline-offset:.24em;text-decoration-color:color-mix(in srgb,currentColor 45%,transparent);transition:text-decoration-color var(--d2),color var(--d2)}@media(hover:hover){.hush:hover{color:var(--ink)}}
+/* the room before the button is a wide space, which goes when the button begins a line */
+.gap{word-spacing:calc(.6em + 9px)}button.hush.hold{--o:calc(.32em - 9px)}.hush{appearance:none;border:0;background:none;color:inherit;font:inherit;line-height:inherit;margin:-10px -9px;padding:10px 9px;cursor:pointer;text-decoration:underline 1px;text-underline-offset:.24em;text-decoration-color:color-mix(in srgb,currentColor 45%,transparent);transition:text-decoration-color var(--d2),color var(--d2)}@media(hover:hover){.hush:hover{color:var(--ink)}}
 .by{word-break:keep-all;overflow-wrap:anywhere;text-wrap:balance}
 @media(max-width:820px){.art aside{padding-right:0}}
 /* after the last milestone the panel is half empty: what follows moves up into it */
@@ -336,7 +340,7 @@ button.hush.hold{--o:calc(.32em - 9px)}.hush{appearance:none;border:0;background
 @media(max-width:700px){.sheet.big.big td,.news.brisk a>:nth-child(3){display:none}}
 @media(max-width:820px){:root{--m:clamp(20px,5.2vw,43px)}}
 /* on a phone: title, words, and the picture below them */
-@media(max-width:820px){.intro{display:block;padding-top:98px}.intro .words{padding:0}.intro h1{font-size:var(--t1)}:lang(en) .intro h1{font-size:var(--t1)}.intro.long h1.h1{font-size:var(--t2)}.intro h1>.for{font-size:var(--t2);line-height:1.2}
+@media(max-width:820px){.intro{display:block;padding-top:72px}.back.back{position:relative;top:0;display:block;width:max-content;margin-bottom:4px}.intro .words{padding:0}.intro h1{font-size:var(--t1)}:lang(en) .intro h1{font-size:var(--t1)}.intro.long h1.h1{font-size:var(--t2)}.intro h1>.for{font-size:var(--t2);line-height:1.2}
  .intro .shot{margin-top:30px;max-height:none}.bare+*{margin-top:44px}}
 @media(max-width:700px) and (orientation:portrait){.intro .shot{aspect-ratio:1}.intro img[src*="/gold-"]{object-position:50% 0}}
 
