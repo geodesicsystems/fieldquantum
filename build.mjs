@@ -76,11 +76,11 @@ ${opening(t('Industry applications', '行业应用场景'), t('Faster drug disco
 <div class="inds">${industries.map(x => `<section class="case" id="${x.id}"><div class="shot wide" data-drift>${film(CASE[x.id], '(max-width:820px) 92vw, 75vw')}</div><div class="g"><div class="a"><h2 class="t2" data-in>${T(x.h)}</h2><p class="dim">${T(x.k)}</p></div><div class="body"><p class="lead">${T(x.p)}</p><ul class="rows plain">${x.list.map(y => `<li>${T(y)}</li>`).join('')}</ul>${x.id in CASES ? `<p class="go">${txt(x.id + '.html', t('About superconductor design', '了解' + x.h[1]))}</p>` : ''}</div><p class="s dim by">${drawnBy(CASE[x.id])}</p></div></section>`).join('')}</div>
 ${closing()}` }),
 
-// A field with a film of its own has a page of its own. Its words are those of the page of all four, and the film stands in place of the opening picture: it begins with the same one.
+// A field with a film of its own has a page of its own. Its words are those of the page of all four, its opening has the loop it has there, and the film stands further down.
 ...Object.fromEntries(industries.filter(x => x.id in CASES).map(x => [x.id, () => ({ field: 1, title: t(`${x.h[0]} | FieldQuantum`, `${x.h[1]}｜量坤科技`), desc: T(x.p), main: `
-${opening(T(x.h), T(x.p))}
-${journey(CASES[x.id])}
+${opening(T(x.h), T(x.p), { film: CASE[x.id] })}
 <section class="sec g"><h2 class="a" data-in>${T(x.k)}</h2><div class="body"><ul class="rows plain">${x.list.map(y => `<li>${T(y)}</li>`).join('')}</ul><p class="go">${txt('industries.html', t('All industry applications', '全部行业应用'))}</p></div></section>
+${journey(CASES[x.id])}
 ${closing()}` })])),
 
 company: () => ({ title: t('About FieldQuantum', '关于我们｜量坤科技'), desc: t('The mission, vision, and milestones of FieldQuantum.', '了解量坤的使命、愿景与发展历程。'), main: `
@@ -197,7 +197,7 @@ const notes = h => h.replace(/<(small|p class="s dim")>[^<]* · [^<]*<\/(small|p
 const tables = h => h.replace(/<table class="sheet(?! num)[\s\S]*?<\/table>/g, x => x.replace('<table ', '<table role="table" ').replace(/<(thead|tbody)>/g, '<$1 role="rowgroup">').replaceAll('<tr>', '<tr role="row">').replaceAll('<th scope="col"', '<th role="columnheader" scope="col"').replaceAll('<th scope="row"', '<th role="rowheader" scope="row"').replace(/<td\b/g, '<td role="cell"'));
 // The address a page has once the site is live, and the picture that stands for it when a link is shared.
 const address = (l, f) => `${LIVE}/${l === 'en' ? 'en/' : ''}${f === 'index' ? '' : f + '.html'}`;
-const SHARE = { index: 'lab', technology: 'gold', industries: 'edge', company: 'coils', products: 'cells', news: 'corridor', careers: 'leads', contact: 'vessel', ...OPEN, ...SHOW, superconductors: 'edge', 'news-biopharma': 'pocket', 'news-convergence': 'trio' };
+const SHARE = { index: 'lab', technology: 'gold', industries: 'edge', company: 'coils', products: 'cells', news: 'corridor', careers: 'leads', contact: 'vessel', ...OPEN, ...SHOW, superconductors: 'superconductors', 'news-biopharma': 'pocket', 'news-convergence': 'trio' };
 const COMPANY = () => `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@type': 'Organization', name: 'FieldQuantum', legalName: '北京量坤科技有限公司', url: LIVE + '/', logo: LIVE + '/assets/touch.png', email: 'business@fieldquanta.com', address: { '@type': 'PostalAddress', streetAddress: t('Room 916, Yingu Mansion, 9 North Fourth Ring Road West, Haidian District', '海淀区北四环西路9号银谷大厦916室'), addressLocality: t('Beijing', '北京'), addressCountry: 'CN' } })}</script>`;
 const shell = (f, o) => { o.title = plain(o.title); o.desc = plain(o.desc); const up = L === 'en' ? '../' : '', other = (L === 'en' ? '../' : 'en/') + f + '.html', here = address(L, f), share = SHARE[f] || 'lab';
  const cur = k => k === f || (o.prod && k === 'products') || (o.field && k === 'industries') || (o.article && k === 'news') ? ' aria-current="page"' : '';
