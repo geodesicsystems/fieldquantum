@@ -81,9 +81,9 @@
 
   /* A rendered loop: its first frame stands as a picture until the film has loaded. It moves only while it is on the screen, until someone stops it. */
   const drop = v => { v.pause(); v.removeAttribute('src'); v.load(); };   /* a film that is left behind stops loading, too */
-  const films = vs => { if (navigator.connection?.saveData) return; const off = new Set(), here = new Set(), tall = matchMedia('(max-width:700px) and (orientation:portrait)').matches, run = v => { if (!v.src) v.src = tall && v.dataset.tall || v.dataset.film; v.play().then(() => v.classList.add('on')).catch(() => {}); };
+  const films = vs => { if (navigator.connection?.saveData) return; const off = new Set(), here = new Set(), tall = matchMedia('(max-width:700px) and (orientation:portrait)').matches, run = v => { if (tall && 'wide' in v.dataset) return; if (!v.src) v.src = tall && v.dataset.tall || v.dataset.film; v.play().then(() => v.classList.add('on')).catch(() => {}); };
     const io = new IntersectionObserver(es => es.forEach(({ target: v, isIntersecting: seen }) => { if (!seen) { here.delete(v); return v.pause(); } here.add(v); if (!off.has(v)) run(v); }), { rootMargin: '25% 0px' });
-    for (const v of vs) { io.observe(v); const b = v.closest('li,section').querySelector('.hush'); if (!b) continue; const say = b.textContent; b.hidden = false; on(b, 'click', () => { const quiet = !off.delete(v); if (quiet) { off.add(v); v.pause(); } else if (here.has(v)) run(v); b.textContent = quiet ? b.dataset.play : say; }); }
+    for (const v of vs) { io.observe(v); const b = v.closest('li,section').querySelector('.hush'); if (!b || tall && 'wide' in v.dataset) continue; const say = b.textContent; b.hidden = false; on(b, 'click', () => { const quiet = !off.delete(v); if (quiet) { off.add(v); v.pause(); } else if (here.has(v)) run(v); b.textContent = quiet ? b.dataset.play : say; }); }
     stop.push(() => { io.disconnect(); vs.forEach(drop); }); };
   const touched = v => { if (navigator.connection?.saveData) return; const a = v.closest('a'); on(a, 'pointerenter', e => { if (e.pointerType !== 'mouse') return; if (!v.src) v.src = v.dataset.touch; v.play().then(() => v.classList.add('on')).catch(() => {}); }); on(a, 'pointerleave', () => v.pause()); stop.push(() => drop(v)); };
 

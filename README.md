@@ -36,13 +36,17 @@ A click is answered at once, in every browser, because nothing has to be loaded 
 
 ## How a page opens
 
-Every page but the front page opens the same way: the title at the left, one paragraph at the right, and one picture window below them. `opening()` in `build.mjs` makes it and the `.intro` rules in `src/style.css` place it, so a new page gets it from one call.
+Every page but the front page opens the same way: on the left the title with the short description under it, on the right one picture. `opening()` in `build.mjs` makes it and the `.intro` rules in `src/style.css` place it, so a new page gets it from one call.
 
-- The words stand on lines that are the same on every page. Their height, `--head`, is fixed, so the window begins at the same place too. The title of an article may run to more lines and push the window down.
-- The window is as wide as the page and 2:1, a little lower on a low screen. Nothing is written on the picture. On phones it is 4:5, from the picture's tall cut, and stands between the title and the paragraph.
-- The line under the window says who took the photograph (`CREDIT` in `lib.mjs`), or that it is a rendering.
-- The API page, the report and the three news items without a picture have the same title and paragraph and no window.
+- The title begins at the same height on every page (`--drop` below the top of the picture), so nothing moves from page to page but the words. The title of an article is a headline: `long: 1` sets it smaller, so that it fits the left column.
+- The picture is 3:2 and never taller than the first screen. Nothing is written on it. On phones it is 4:5, from the picture's tall cut, and stands below the words. A film takes the same place: pass `film:` instead of `photo:`.
+- The line under the picture says who took the photograph (`CREDIT` in `lib.mjs`), or that it is a rendering.
+- The API page, the report and the three news items without a picture have the same title and paragraph and no picture.
 - `node tests/test.cjs openings` compares the positions on the menu and product pages, in both languages and eight window sizes.
+
+## Margins and sizes
+
+Everything stands in one column, the header too; only the opening of the front page fills the window. `--m` in `src/style.css` is the free space on each side: 7% of the window, from 1500px on whatever is left beside a column of 1290px, from 1800px on 14%. Up to 820px it is 5.2%. The type sizes `--t1` to `--s` and the space between sections, `--room`, are set beside it. The front page's opening has its own, larger sizes.
 
 ## The brackets
 
@@ -119,6 +123,12 @@ They are in `src/static/film/`: a still in three widths, a tall cut for phones, 
 | `hub` | Material Hub | sample vials with fluorescent solutions | crimped glass vials as laboratories use them |
 | `crystal` | Qiankun Model | the lattice of strontium titanate as a glass and brass model | the cubic perovskite structure of SrTiO₃ |
 | `embedding` | Technology: quantum embedding | 100 × 100 discs turning in rings, exactly 20 of them orange; the camera starts on the twenty and pulls back until all ten thousand are in view. `embedding-rest` is the still for less motion | a disc in a ring with two bridges, after the concentric transmon qubit ([arXiv 1509.08014](https://arxiv.org/abs/1509.08014)); the waves are a solution of Schrödinger's equation on 100 × 100 places; the turning and the light are staged |
+| `protein-film` | Protein Design, between two sections | a journey into the pocket of Abl kinase, past thousands of copies with other candidates | PDB 1OPJ, computed shapes of 20 approved drugs; the field and the landscape are artistic |
+| `battery-film` | Battery Design, before the screening funnel | a journey from the cells to the crystal and through the candidates | cell, layers, particle sizes and crystal spacing of NMC811; the landscape is a picture of a search |
+| `growth-film` | Growth Design, before the optimization goals | atoms land on a wafer and close its layers | atom-by-atom simulations (kinetic Monte Carlo); plates, colors and scale are staged |
+| `reactor-film` | Growth Design, before the reactor simulation | through a reactor with its gas, and past 3,072 settings of it | every gas flow is solved with a simplified model; the machine is an own design |
+
+The four journeys (`journey()` in `lib.mjs`) take 24 to 26 seconds, loop, and weigh 18 to 31 MB, so a film is only asked for when it is a quarter of a window away. A journey without a tall cut stays a picture on phones.
 
 The page's navy, `#0b1527`, is graded into every still and loop, so that none of them shows an edge. If the background colour changes, they have to be graded again from the masters, which, like the scenes, are too large for this repository.
 

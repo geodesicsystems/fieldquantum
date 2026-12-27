@@ -3,8 +3,8 @@
 const { chromium } = require(process.env.PW || 'playwright-core'), fs = require('fs'), path = require('path'), S = path.join(__dirname, '../src/static/');
 const data = (f, t) => `data:${t};base64,${fs.readFileSync(S + f).toString('base64')}`;
 (async () => { const b = await chromium.launch({ executablePath: process.env.CHROME || undefined, args: ['--no-sandbox'] }), p = await b.newPage({ viewport: { width: 1200, height: 630 } });
-  for (const [n, f, at] of [['lab', 'lab-2560', '50% 26%/cover'], ['gold', 'gold-1920', '50% 0/cover'], ['edge', 'edge-2880', '50%/cover'], ['coils', 'coils-2637', '50%/cover'],
-    ['cells', 'cells-1920', '50%/cover'], ['corridor', 'corridor-1920', '50%/cover'], ['leads', 'leads-1920', '30%/cover'], ['vessel', 'vessel-1920', '50%/cover'], ['core', 'core-1920', '50%/cover'], ['cables', 'cables-1920', '50%/cover'],
+  for (const [n, f, at] of [['lab', 'lab-2560', '50% 26%/cover'], ['gold', 'gold-2200', '50% 0/cover'], ['edge', 'edge-2200', '50%/cover'], ['coils', 'coils-1750', '50%/cover'],
+    ['cells', 'cells-2200', '50%/cover'], ['corridor', 'corridor-2200', '50%/cover'], ['leads', 'leads-1550', '30%/cover'], ['vessel', 'vessel-2200', '50%/cover'], ['core', 'core-2200', '50%/cover'], ['cables', 'cables-1830', '50%/cover'],
     ...['pocket', 'protein', 'growth', 'battery', 'hub', 'crystal'].map(n => [n, `../film/${n}-2880`, '50%/cover'])]) {
     await p.setContent(`<body style="margin:0;height:630px;background:linear-gradient(to top,rgba(11,21,39,.86),rgba(11,21,39,0) 46%),url(${data(`photo/${f}.webp`, 'image/webp')}) ${at}"><img src="${data('logo.svg', 'image/svg+xml')}" style="position:absolute;left:56px;bottom:48px;width:330px">`);
     await p.waitForTimeout(250); await p.screenshot({ path: `${S}share/${n}.jpg`, type: 'jpeg', quality: 86 }); }
