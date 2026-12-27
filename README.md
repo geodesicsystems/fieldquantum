@@ -83,10 +83,10 @@ There are two kinds, and the line under each picture says which one it is: real 
 - `lab`: two patches that the photographer had already blurred, a note on a rack, and a supplier's name. `cables`: a note and a supplier's name.
 - `leads`: a finger in the corner.
 - `vessel`: the lit ceiling, the reflections in the glass, the edges and the foot.
-- `cells` and `corridor` are darker as a whole.
+- `cells` is darker as a whole.
 - `gold`: the top edge, and one stray reflection beside the machine. Its black backdrop is turned into the navy of the page in the file itself, and in the cut for phones it is carried on below the machine.
 
-The photographs are press pictures of Google and IBM and show their hardware and laboratories, not FieldQuantum's. The foot of each page credits them. They have not been cleared for use. Originals from Google: `https://storage.googleapis.com/gweb-uniblog-publish-prod/original_images/<file>`. Originals from IBM: https://newsroom.ibm.com/media-quantum-innovation
+All but `skyline` are press pictures of Google and IBM and show their hardware and laboratories, not FieldQuantum's. The foot of each page credits them. They have not been cleared for use. Originals from Google: `https://storage.googleapis.com/gweb-uniblog-publish-prod/original_images/<file>`. Originals from IBM: https://newsroom.ibm.com/media-quantum-innovation
 
 | Picture | Where it is | File | Where it was published |
 |---|---|---|---|
@@ -105,7 +105,7 @@ The photographs are press pictures of Google and IBM and show their hardware and
 | `signal` | Products, QASM Cloud | `L1001386.jpg` | the same article |
 | `cables` | QASM Cloud, opening | `Q_Lab_tour_Still006_1.jpg` | the article of `lab` |
 | `cells` | Products, opening: battery cells in IBM's laboratory in Almaden | `battery2.jpg` | IBM newsroom |
-| `corridor` | News, opening: a corridor of quantum computers | `lab.jpg`, by Connie Zhou | IBM newsroom |
+| `skyline` | News, opening: Beijing's central business district at night | `beijing-night.jpg`, by Yuhan Wang | https://unsplash.com/photos/a-city-at-night-with-a-lot-of-tall-buildings-wTtUrr7PNoM (Unsplash License) |
 | `core` | Qira, opening: a processor in its tray | `p10.jpg` | IBM newsroom |
 | `vessel` | Contact, opening: a quantum computer at CES 2020 | `one.jpg` | IBM newsroom |
 

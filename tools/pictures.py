@@ -158,8 +158,10 @@ if __name__ == '__main__':
         save(im if w <= 1320 else im.resize((1320, 1650), Image.LANCZOS), name + '-tall', [min(w, 1320), 780], q)
     if want('cells'):        # Products: test cells in a battery laboratory
         opening('cells', 'battery2.jpg', (1480, 1300, 5530, 4000), (2650, 2400), 1.5, .95, .8)
-    if want('corridor'):     # News: a corridor of quantum computers in their white vessels
-        opening('corridor', 'lab.jpg', (150, 100, 2500, 1667), (420, 1200), 1.9, .9)
+    if want('skyline'):      # News: Beijing at night
+        full = Image.open(SRC / 'beijing-night.jpg').convert('RGB').filter(LUT[.8])
+        save(full.crop((598, 151, 5383, 3341)), 'skyline', [2200, 1300])
+        save(full.crop((2512, 202, 4904, 3192)), 'skyline-tall', [1320, 780])
     if want('core'):         # Qira: a processor in its tray
         opening('core', 'p10.jpg', (180, 90, 2430, 1590), (800, 1130), 1.35, after=rim)
     if want('cables'):       # QASM Cloud: the lines that lead into a quantum computer

@@ -94,7 +94,7 @@ ${story()}
 ${closing()}` }),
 
 news: () => ({ title: t('News | FieldQuantum', '新闻动态｜量坤科技'), desc: t('The latest news, technical articles, and research insight from FieldQuantum.', '量坤最新资讯、技术分享与行业洞察。'), main: `
-${opening(t('Latest news and technical insight', '最新资讯与技术洞察'), t('The latest product news, technical articles, and in-depth industry analysis from FieldQuantum.', '量坤最新产品动态、技术分享与行业深度分析。'), { photo: 'corridor' })}
+${opening(t('Latest news and technical insight', '最新资讯与技术洞察'), t('The latest product news, technical articles, and in-depth industry analysis from FieldQuantum.', '量坤最新产品动态、技术分享与行业深度分析。'), { photo: 'skyline' })}
 <section class="g sec last"><div class="full"><h2 class="sr">${t('News', '新闻动态')}</h2><div class="filter" data-filter role="group" aria-label="${t('Show', '筛选')}">${[['', t('All', '全部')], [t('Company news', '公司新闻'), t('Company news', '公司新闻')], [t('Research insight', '行业洞察'), t('Research insight', '行业洞察')]].map(([k, n], i) => `<button class="hold" type="button" aria-pressed="${!i}" data-k="${k}"${i === 2 ? ' id="research"' : ''}>${n}</button>`).join('')}</div>${essays(ESSAYS)}${newsList(PLAIN)}</div></section>` }),
 
 ...Object.fromEntries(news.map(n => [n.id, () => ({ article: 1, title: /FieldQuantum|量坤/.test(T(n.h)) ? T(n.h) : T(n.h) + t(' | FieldQuantum', '｜量坤科技'), desc: T(n.d), main: `
@@ -199,7 +199,11 @@ const notes = h => h.replace(/<(small|p class="s dim")>[^<]* · [^<]*<\/(small|p
 const tables = h => h.replace(/<table class="sheet(?! num)[\s\S]*?<\/table>/g, x => x.replace('<table ', '<table role="table" ').replace(/<(thead|tbody)>/g, '<$1 role="rowgroup">').replaceAll('<tr>', '<tr role="row">').replaceAll('<th scope="col"', '<th role="columnheader" scope="col"').replaceAll('<th scope="row"', '<th role="rowheader" scope="row"').replace(/<td\b/g, '<td role="cell"'));
 // The address a page has once the site is live, and the picture that stands for it when a link is shared.
 const address = (l, f) => `${LIVE}/${l === 'en' ? 'en/' : ''}${f === 'index' ? '' : f + '.html'}`;
+<<<<<<< HEAD
 const SHARE = { index: 'lab', technology: 'gold', industries: 'edge', company: 'coils', products: 'cells', news: 'corridor', careers: 'leads', contact: 'vessel', ...OPEN, ...SHOW, protein: 'protein', growth: 'growth', battery: 'battery', superconductors: 'superconductors', 'news-biopharma': 'pocket', 'news-convergence': 'trio' };
+=======
+const SHARE = { index: 'lab', technology: 'gold', industries: 'edge', company: 'coils', products: 'cells', news: 'skyline', careers: 'leads', contact: 'vessel', ...OPEN, ...SHOW, superconductors: 'superconductors', 'news-biopharma': 'pocket', 'news-convergence': 'trio' };
+>>>>>>> origin/claude/project-thread-1qmm7e
 const COMPANY = () => `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@type': 'Organization', name: 'FieldQuantum', legalName: '北京量坤科技有限公司', url: LIVE + '/', logo: LIVE + '/assets/touch.png', email: 'business@fieldquanta.com', address: { '@type': 'PostalAddress', streetAddress: t('Room 916, Yingu Mansion, 9 North Fourth Ring Road West, Haidian District', '海淀区北四环西路9号银谷大厦916室'), addressLocality: t('Beijing', '北京'), addressCountry: 'CN' } })}</script>`;
 const shell = (f, o) => { o.title = plain(o.title); o.desc = plain(o.desc); const up = L === 'en' ? '../' : '', other = (L === 'en' ? '../' : 'en/') + f + '.html', here = address(L, f), share = SHARE[f] || 'lab';
  const cur = k => k === f || (o.prod && k === 'products') || (o.field && k === 'industries') || (o.article && k === 'news') ? ' aria-current="page"' : '';
@@ -235,7 +239,7 @@ ${o.home ? COMPANY() : ''}
   [t('Company', '公司'), [['company', t('About us', '关于我们')], ['company.html#milestones', t('Our journey', '发展历程')], ['technology', t('Technology', '核心技术')], ['industries', t('Industries', '行业应用')], ['careers', t('Careers', '招聘')]]],
   [t('Resources', '资源'), [['news', t('News', '新闻动态')], ['news.html#research', t('Tech blog', '技术博客')], ['api', t('API reference', 'API 文档')], ['contact', t('Contact', '联系我们')], ['report', t('Report a violation', '投诉举报')]]]
  ].map(([h, a]) => `<div><h2>${h}</h2><ul>${a.map(([k, n]) => `<li><a class="hold" href="${/#/.test(k) ? k : k + '.html'}">${n}</a></li>`).join('')}</ul></div>`).join('')}</nav></div>
-<div class="legal"><span>© 2026 ${t('<span class="k"><span lang="zh-CN">北京量坤科技有限公司</span>.</span> All rights reserved', '<span class="k">北京量坤科技有限公司</span> <span class="k">保留所有权利</span>')}</span><a class="hold" href="https://beian.miit.gov.cn/">京ICP备2026022989号-1</a><a class="hold" href="https://beian.mps.gov.cn/#/query/webSearch?code=11011502039973">京公网安备11011502039973号</a>${/photo\//.test(o.main) ? `<span>${t('Photographs: Google Quantum AI, Google, and IBM', '摄影：Google Quantum AI、Google、IBM')}</span>` : ''}</div></footer>
+<div class="legal"><span>© 2026 ${t('<span class="k"><span lang="zh-CN">北京量坤科技有限公司</span>.</span> All rights reserved', '<span class="k">北京量坤科技有限公司</span> <span class="k">保留所有权利</span>')}</span><a class="hold" href="https://beian.miit.gov.cn/">京ICP备2026022989号-1</a><a class="hold" href="https://beian.mps.gov.cn/#/query/webSearch?code=11011502039973">京公网安备11011502039973号</a>${/photo\//.test(o.main) ? `<span>${/photo\/skyline/.test(o.main) ? t('Photographs: Google Quantum AI, Google, IBM, and Yuhan Wang', '摄影：Google Quantum AI、Google、IBM、Yuhan Wang') : t('Photographs: Google Quantum AI, Google, and IBM', '摄影：Google Quantum AI、Google、IBM')}</span>` : ''}</div></footer>
 </body>
 </html>
 `; };

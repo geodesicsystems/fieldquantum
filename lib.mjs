@@ -17,14 +17,14 @@ export const ALT = {
   signal: ['The gold plates of a quantum computer, and behind them electronics with blue cables', '量子计算机的镀金圆盘，背后是连着蓝色线缆的电子设备'],
   edge: ['The rim of a quantum chip on a metal mesh: fine lines drawn by lithography split the light into its colors', '金属网上的量子芯片边缘，光刻形成的细密线条将光线分解成七彩'] };
 Object.assign(ALT, { cells: ['A row of battery test cells in blue holders, each with its wires', '一排装在蓝色夹具中的电池测试单元，各自连着导线'],
-  corridor: ['A corridor of quantum computers in tall white vessels', '一条走廊，两旁是装在白色高筒中的量子计算机'],
+  skyline: ["Beijing's central business district at night", '北京中央商务区夜景'],
   core: ['A processor in its black tray', '黑色托盘中的处理器'],
   cables: ['Bundles of signal lines beside the plates of an open quantum computer', '打开的量子计算机，旁边是成束的信号线'],
   leads: ['The foot of a quantum computer, where white signal lines come together', '量子计算机底部，白色信号线在此汇集'],
   vessel: ['A whole quantum computer in its vessel: gold plates one below the other, and the chip at the foot', '真空筒内完整的量子计算机：层层镀金圆盘，芯片位于底部'] });
 Object.assign(ALT, { plates: ['The gold plates, coils, and white signal lines of a quantum computer', '量子计算机的镀金圆盘、盘管与白色信号线'], chips: ALT.board, hall: ['An aisle of server racks with bundles of cables running into the distance', '一条机柜通道，成束线缆向远处延伸'], trio: ['A quantum computer, AI chips on their board, and an aisle of server racks, side by side', '量子计算机、电路板上的 AI 芯片与机柜通道'] });
 // Whose photograph it is. Google's, unless it says so here.
-export const CREDIT = { cells: 'IBM', corridor: 'Connie Zhou / IBM', gold: 'Graham Carlow / IBM', core: 'IBM', vessel: 'IBM' };
+export const CREDIT = { cells: 'IBM', skyline: 'Yuhan Wang / Unsplash', gold: 'Graham Carlow / IBM', core: 'IBM', vessel: 'IBM' };
 export const shotBy = n => t('Photograph: ', '摄影：') + (CREDIT[n] || 'Google');
 export const photo = (n, at = '100vw', eager = 0) => { const w = sizes(n), tall = sizes(n + '-tall'), big = w.at(-1), r = size(`${n}-${big}.webp`), set = (k, a) => a.map(x => `@/photo/${k}-${x}.webp ${x}w`).join(', ');
   const img = `<img src="@/photo/${n}-${big}.webp" srcset="${set(n, w)}" sizes="${at}" width="${r[0]}" height="${r[1]}" alt="${T(ALT[n])}"${eager ? ' fetchpriority="high"' : ' loading="lazy"'} decoding="async">`;
