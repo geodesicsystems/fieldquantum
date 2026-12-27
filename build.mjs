@@ -234,7 +234,7 @@ ${o.home ? COMPANY() : ''}
   [t('Company', '公司'), [['company', t('About us', '关于我们')], ['company.html#milestones', t('Our journey', '发展历程')], ['technology', t('Technology', '核心技术')], ['industries', t('Industries', '行业应用')], ['careers', t('Careers', '招聘')]]],
   [t('Resources', '资源'), [['news', t('News', '新闻动态')], ['news.html#research', t('Tech blog', '技术博客')], ['api', t('API reference', 'API 文档')], ['contact', t('Contact', '联系我们')], ['report', t('Report a violation', '投诉举报')]]]
  ].map(([h, a]) => `<div><h2>${h}</h2><ul>${a.map(([k, n]) => `<li><a class="hold" href="${/#/.test(k) ? k : k + '.html'}">${n}</a></li>`).join('')}</ul></div>`).join('')}</nav></div>
-<div class="legal"><span>© 2026 ${t('<span lang="zh-CN">北京量坤科技有限公司</span>. All rights reserved', '北京量坤科技有限公司 保留所有权利')}</span><a class="hold" href="https://beian.miit.gov.cn/">京ICP备2026022989号-1</a><a class="hold" href="https://beian.mps.gov.cn/#/query/webSearch?code=11011502039973">京公网安备11011502039973号</a>${/photo\//.test(o.main) ? `<span>${t('Photographs: Google Quantum AI, Google, and IBM', '摄影：Google Quantum AI、Google、IBM')}</span>` : ''}</div></footer>
+<div class="legal"><span>© 2026 ${t('<span class="nb" lang="zh-CN">北京量坤科技有限公司</span>. All rights reserved', '<span class="nb">北京量坤科技有限公司</span> 保留所有权利')}</span><a class="hold" href="https://beian.miit.gov.cn/">京ICP备2026022989号-1</a><a class="hold" href="https://beian.mps.gov.cn/#/query/webSearch?code=11011502039973">京公网安备11011502039973号</a>${/photo\//.test(o.main) ? `<span>${t('Photographs: Google Quantum AI, Google, and IBM', '摄影：Google Quantum AI、Google、IBM')}</span>` : ''}</div></footer>
 </body>
 </html>
 `; };
