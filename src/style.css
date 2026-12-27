@@ -333,3 +333,6 @@ button.hush.hold{--o:calc(.32em - 9px)}.hush{appearance:none;border:0;background
 @media(max-width:820px){.intro{display:flex;flex-direction:column}.intro .words{display:contents}.intro .name{display:flex;flex-direction:column;justify-content:flex-end;min-height:calc(66px + 26px + 2.44*var(--t1) + 24px);padding:92px var(--m) 24px}:lang(en) .intro .name{min-height:calc(66px + 26px + 3.15*var(--t1) + 24px)}
  .intro h1{font-size:min(35px,9vw)}:lang(en) .intro h1{font-size:min(34px,8.3vw)}.intro h1>.for{font-size:.82em;line-height:1.2}
  .intro .shot{aspect-ratio:4/5;max-height:none}.intro .by{order:1}.intro .what{order:2;margin-bottom:0;padding:22px var(--m) 0}.intro .what>.go{margin-bottom:0}.bare+*{margin-top:44px}}
+
+/* a journey on the page of its product: the whole width, whole on the screen, its caption on the left like the words around it */
+.journey .by{margin-left:0;max-width:62em}
