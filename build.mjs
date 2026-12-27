@@ -1,7 +1,7 @@
 // Builds the site into dist/: every page in Chinese, and in English under en/.  node build.mjs
 import fs from 'node:fs'; import { createHash } from 'node:crypto'; import { execFileSync } from 'node:child_process';
 import { L, setL, t, LIVE, products, layers, industries, values, milestones, news } from './content.mjs';
-import { T, photo, film, card, drawnBy, shotBy, FILMS, btn, pair, txt, time, lines, lis, rows, sec, trio, band, journey, ALT } from './lib.mjs';
+import { T, photo, film, card, drawnBy, shotBy, FILMS, btn, pair, txt, time, lines, lis, rows, sec, trio, band, ALT } from './lib.mjs';
 import { pages, roles, benefits, why, api } from './detail.mjs';
 
 // A phrase that is never broken in two while the line has room for it.
@@ -26,8 +26,10 @@ const tags = { 'news-hicool-2026': ['HICOOL 2026, exhibitions, Quantum-HPC-AI co
 
 // Which loop stands with which application and which product. Two products have a photograph instead.
 const CASE = { biopharma: 'drug', semiconductors: 'materials', euv: 'euv', superconductors: 'superconductors' };
+// The deeper a visitor goes, the more cinematic it gets: a calm loop on the page of all products, the whole journey in the opening of a product's own page.
+const JOURNEY = { protein: 'protein-film', growth: 'growth-film', battery: 'battery-film' };
 const CASES = { superconductors: 'superconductors-film' };
-const SHOW = { 'qiankun-model': 'crystal', 'material-hub': 'hub', protein: 'protein', growth: 'growth', battery: 'battery' }, REAL = { qira: 'racks', 'qasm-cloud': 'signal' };
+const SHOW = { 'qiankun-model': 'crystal', 'material-hub': 'hub', protein: 'protein-calm', growth: 'growth-calm', battery: 'battery-calm' }, REAL = { qira: 'racks', 'qasm-cloud': 'signal' };
 
 const P = {
 index: () => ({ home: 1, title: t('FieldQuantum: quantum computing, AI, and high-performance computing', '量坤 FieldQuantum — 量子计算 · AI · 高性能计算'), desc: t('FieldQuantum joins quantum computing, AI, and high-performance computing in a heterogeneous intelligent computing platform for research and industry.', '量坤科技融合量子计算、人工智能与高性能计算，为科学研究与工业研发提供异构智能计算平台和解决方案。'), main: `
@@ -78,9 +80,8 @@ ${closing()}` }),
 
 // A field with a film of its own has a page of its own. Its words are those of the page of all four, its opening has the loop it has there, and the film stands further down.
 ...Object.fromEntries(industries.filter(x => x.id in CASES).map(x => [x.id, () => ({ field: 1, title: t(`${x.h[0]} | FieldQuantum`, `${x.h[1]}｜量坤科技`), desc: T(x.p), main: `
-${opening(T(x.h), T(x.p), { film: CASE[x.id] })}
+${opening(T(x.h), T(x.p), { film: CASES[x.id] })}
 <section class="sec g"><h2 class="a" data-in>${T(x.k)}</h2><div class="body"><ul class="rows plain">${x.list.map(y => `<li>${T(y)}</li>`).join('')}</ul><p class="go">${txt('industries.html', t('All industry applications', '全部行业应用'))}</p></div></section>
-${journey(CASES[x.id])}
 ${closing()}` })])),
 
 company: () => ({ title: t('About FieldQuantum', '关于我们｜量坤科技'), desc: t('The mission, vision, and milestones of FieldQuantum.', '了解量坤的使命、愿景与发展历程。'), main: `
@@ -136,7 +137,7 @@ function story() { return `<section class="time" id="milestones" data-time><div 
 // A product page opens like every other: its name, and in grey what it is for.
 const HALF = '(max-width:820px) 92vw, 53vw'; // how much of a window the picture of an opening takes
 const OPEN = { qira: 'core', 'qasm-cloud': 'cables' };
-const product = (p, d) => opening(`${T(p.name)}<span class="for">${T(d.h)}</span>`, T(d.s), { go: btn(LIVE + p.url, t('Open ' + p.name[0], '进入' + p.name[1])), film: SHOW[p.id], photo: OPEN[p.id] });
+const product = (p, d) => opening(`${T(p.name)}<span class="for">${T(d.h)}</span>`, T(d.s), { go: btn(LIVE + p.url, t('Open ' + p.name[0], '进入' + p.name[1])), film: JOURNEY[p.id] || SHOW[p.id], photo: OPEN[p.id] });
 // The circuit the original QASM lab opens with, as a still drawing.
 function circuit() { const y = [26, 84], ket = (Y, i) => `<text class="q" x="0" y="${Y + 5}">q${i}</text>${KET(38, 55, Y - 10, 20)}<text class="m" x="42" y="${Y + 5}">0</text><path d="M78 ${Y}H312"/>`, box = (x, Y) => `<rect class="p" x="${x - 21}" y="${Y - 20}" width="42" height="40"/>`;
  return `<svg class="ink big" viewBox="0 0 313 111" role="img" aria-label="${t('A circuit of two qubits: H, CX, and the measurement of both', '两 qubit 电路：H、CX 与测量')}">${y.map(ket).join('')}${box(126, y[0])}<text x="126" y="31.5" text-anchor="middle">H</text><path d="M196 26V84"/><circle class="f" cx="196" cy="26" r="5"/><circle class="p" cx="196" cy="84" r="13"/><path class="x" d="M183 84h26M196 71v26"/>${y.map(Y => box(266, Y) + `<path class="x" d="M255 ${Y + 7}a11 11 0 0 1 22 0M266 ${Y + 7}l7-14"/>`).join('')}</svg>`; }
@@ -197,7 +198,7 @@ const notes = h => h.replace(/<(small|p class="s dim")>[^<]* · [^<]*<\/(small|p
 const tables = h => h.replace(/<table class="sheet(?! num)[\s\S]*?<\/table>/g, x => x.replace('<table ', '<table role="table" ').replace(/<(thead|tbody)>/g, '<$1 role="rowgroup">').replaceAll('<tr>', '<tr role="row">').replaceAll('<th scope="col"', '<th role="columnheader" scope="col"').replaceAll('<th scope="row"', '<th role="rowheader" scope="row"').replace(/<td\b/g, '<td role="cell"'));
 // The address a page has once the site is live, and the picture that stands for it when a link is shared.
 const address = (l, f) => `${LIVE}/${l === 'en' ? 'en/' : ''}${f === 'index' ? '' : f + '.html'}`;
-const SHARE = { index: 'lab', technology: 'gold', industries: 'edge', company: 'coils', products: 'cells', news: 'corridor', careers: 'leads', contact: 'vessel', ...OPEN, ...SHOW, superconductors: 'superconductors', 'news-biopharma': 'pocket', 'news-convergence': 'trio' };
+const SHARE = { index: 'lab', technology: 'gold', industries: 'edge', company: 'coils', products: 'cells', news: 'corridor', careers: 'leads', contact: 'vessel', ...OPEN, ...SHOW, protein: 'protein', growth: 'growth', battery: 'battery', superconductors: 'superconductors', 'news-biopharma': 'pocket', 'news-convergence': 'trio' };
 const COMPANY = () => `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@type': 'Organization', name: 'FieldQuantum', legalName: '北京量坤科技有限公司', url: LIVE + '/', logo: LIVE + '/assets/touch.png', email: 'business@fieldquanta.com', address: { '@type': 'PostalAddress', streetAddress: t('Room 916, Yingu Mansion, 9 North Fourth Ring Road West, Haidian District', '海淀区北四环西路9号银谷大厦916室'), addressLocality: t('Beijing', '北京'), addressCountry: 'CN' } })}</script>`;
 const shell = (f, o) => { o.title = plain(o.title); o.desc = plain(o.desc); const up = L === 'en' ? '../' : '', other = (L === 'en' ? '../' : 'en/') + f + '.html', here = address(L, f), share = SHARE[f] || 'lab';
  const cur = k => k === f || (o.prod && k === 'products') || (o.field && k === 'industries') || (o.article && k === 'news') ? ' aria-current="page"' : '';

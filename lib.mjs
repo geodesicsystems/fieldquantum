@@ -44,7 +44,11 @@ export const FILMS = {
   hub: [46, ['sample vials with fluorescent solutions', '装有荧光溶液的样品瓶']],
   embedding: [50, ['ten thousand discs, exactly twenty of them orange. An artistic illustration', '一万个圆片，其中恰好二十个为橙色，艺术示意']],
   crystal: [62, ['the crystal lattice of strontium titanate, SrTiO₃, as a model in glass and brass', '钛酸锶 SrTiO₃ 晶格的玻璃与黄铜模型']],
-  // the journeys, one for each product page they stand on
+  // the calm loops on the page of all products: a few seconds of a journey, there and back
+  'protein-calm': [50, ['Abl kinase with the drug imatinib glowing in its pocket, after the crystal structure PDB 1OPJ', 'Abl 激酶，药物伊马替尼在其口袋中发光，依据晶体结构 PDB 1OPJ']],
+  'growth-calm': [50, ['wafers on a glowing carrier for crystal growth. Colors are staged', '晶体生长加热托盘上的晶圆，颜色为示意']],
+  'battery-calm': [50, ['cylindrical battery cells', '圆柱电芯']],
+  // the journeys, each on the page of its own product
   'protein-film': [50, ['the drug imatinib and Abl kinase, after the crystal structure PDB 1OPJ. The field of copies and the landscape are an artistic interpretation', '药物伊马替尼与 Abl 激酶，依据晶体结构 PDB 1OPJ。成片的复制体与“地形”为艺术化呈现']],
   'battery-film': [50, ['a battery cell down to its crystal. The structure and the spacing of the crystal (NMC811) follow real ones; the landscape of candidates shows the idea of a search, not a calculated result', '从电芯深入晶体。电芯结构与晶格间距（NMC811）依据真实数据；候选结构的“地形”仅示意搜索过程，并非计算结果']],
   'growth-film': [50, ['a crystal growing on a wafer, an artistic interpretation. The growth patterns are atom-by-atom simulations (kinetic Monte Carlo); plates, colors, and scale are staged', '晶圆上的晶体生长，艺术化呈现。生长图案来自逐原子模拟（动力学蒙特卡洛），板块、颜色与比例为示意']],
