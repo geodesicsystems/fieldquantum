@@ -117,9 +117,9 @@ if __name__ == '__main__':
         save(im.crop((1190, 0, 2510, 2160)), 'lab-tall', [1320, 860], 82)
     if want('chip'):     # the edge of a quantum chip under a macro lens
         im = macro(925, 350, 1740, 599.5)
-        save(im, 'chip', [im.width, 2400, 1500], 92)
+        save(im.crop((int(im.width * .08), 0, im.width, im.height)), 'chip', [im.width - int(im.width * .08), 2400, 1500], 92)     # without the chip beside it
         save(im.crop((int(im.width * .16), 0, int(im.width * .16) + int(im.height * 1.12), im.height)), 'chip-tall', [1200], 92)
-    if want('gold'):     # the lower stages of a quantum computer against black. The black is carried on to the left and below, so that the machine hangs free
+    if want('gold'):     # the lower stages of a quantum computer against black. The wide cut ends in the machine; for phones the black is carried on below, so that it hangs free
         im = ImageEnhance.Color(Image.open(SRC / 'quantum-computers-and-accelerated-discovery_40645906341_o.jpg').convert('RGB').filter(LUT[.42])).enhance(.86)
         im = im.point([max(0, round((i - 12) * 255 / 243)) for i in range(256)] * 3)      # the last glow of the backdrop goes, or its edge would show
         im.paste((0, 0, 0), (3335, 3150, 3384, 3360))                                      # one stray reflection beside the machine
@@ -127,8 +127,8 @@ if __name__ == '__main__':
         for y in range(460):
             dusk.putpixel((0, y), round(255 * (v := y / 460) * v * (3 - 2 * v)))
         im = Image.composite(im, Image.new('RGB', im.size), dusk.resize(im.size))
-        wide, tall = Image.new('RGB', (5400, 3600)), Image.new('RGB', (3300, 4125))
-        wide.paste(im, (-930, 0))
+        wide, tall = Image.new('RGB', (4000, 2667)), Image.new('RGB', (3300, 4125))
+        wide.paste(im, (-1671, 0))
         tall.paste(im, (-2040, 0))
         # black becomes the navy of the page already here, so that not even a hairline shows where the window begins
         save(ImageChops.lighter(wide, Image.new('RGB', wide.size, '#0b1527')), 'gold', WIDE, 88)
