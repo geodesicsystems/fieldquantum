@@ -73,7 +73,7 @@ Every statement about the company, its products and its numbers is from fieldqua
 
 ## The milestones
 
-The Company page shows the milestones on a scale of days that runs past as the page scrolls. `milestones` in `content.mjs` holds them, each with its first and last day. The dates are the ones the original gives. Where it gives no day, none is made up: the founding stands in January, the month its HICOOL article names, the Angel+ round at the end of May, and the platform work at Q2+. One entry follows the next after about a third of a window's height (`step` in `src/site.js`). Each entry holds for a part of that way. Where the page rests between two entries, the drawing goes on to the nearer one, and the page itself does not move. Without scripts, or where less motion is asked for, the same entries are a plain list.
+The Company page shows the milestones on a scale of days that runs past as the page scrolls. `milestones` in `content.mjs` holds them, each with its first and last day. The dates are the ones the original gives. Where it gives no day, none is made up: the founding stands in January, the month its HICOOL article names, the Angel+ round at the end of May, and the platform work at Q2+. One entry follows the next after about 60 percent of a window's height, the pace of the timeline on hermeus.com/propulsion; where many weeks lie between two dates the way is longer, so that the days never run past faster than the page itself (`v.step` in `src/site.js`). Each entry holds for almost a third of that way. Where the page rests between two entries, the drawing goes on to the nearer one, and the page itself does not move. Without scripts, or where less motion is asked for, the same entries are a plain list.
 
 ## Pictures
 

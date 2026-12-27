@@ -77,7 +77,8 @@ export const fmt = s => new Intl.DateTimeFormat(t('en-US', 'zh-CN'), { day: 'num
 export const time = s => `<time datetime="${s}">${fmt(s)}</time>`;
 export const lines = a => a.map(s => `<span class="ln"><i>${s}</i></span>`).join(t(' ', ''));
 export const lis = a => `<ul class="dash">${a.map(x => `<li>${T(x)}</li>`).join('')}</ul>`;
-export const rows = a => `<dl class="rows">${a.map(([k, v, m]) => `<div><dt>${k}</dt><dd>${v}${m ? `<small>${m}</small>` : ''}</dd></div>`).join('')}</dl>`;
+// long: short names and whole paragraphs, so the text gets six of the eight columns instead of five
+export const rows = (a, long) => `<dl class="rows${long ? ' long' : ''}">${a.map(([k, v, m]) => `<div><dt>${k}</dt><dd>${v}${m ? `<small>${m}</small>` : ''}</dd></div>`).join('')}</dl>`;
 // A section: small line and heading on the left, content on the right.
 export const sec = (tag, h, inner, o = {}) => `<section class="sec g"${o.id ? ` id="${o.id}"` : ''}><div class="a">${tag ? `<p class="tag">${tag}</p>` : ''}<h2 data-in>${h}</h2>${o.under || ''}</div><div class="body">${inner}</div></section>`;
 // The gates of the original palette, in its own groups: name, what the group is called, and the word in OpenQASM where it differs from the name.

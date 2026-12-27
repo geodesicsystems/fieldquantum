@@ -151,7 +151,6 @@ footer a{color:inherit;text-decoration:none}@media(hover:hover){footer a:hover{c
 /* one sentence between the two halves of the logo */
 .one{padding-inline:var(--m)}.one .t1{max-width:20em}
 /* the company’s aim, under the heading it belongs to */
-.g>.aim{margin:.7em 0 clamp(36px,3.2vw,56px);max-width:38em;text-wrap:balance}
 .next a{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gap);align-items:baseline;padding:clamp(36px,3.4vw,64px) 0;text-decoration:none;border-top:1px solid var(--line)}.next{margin:var(--room) var(--m) 0}.next .t2{grid-column:1/5}.next .dim{grid-column:5/-1}.next~footer{background:none}
 
 /* the twenty and the ten thousand */
@@ -274,7 +273,7 @@ html:is(:not(.js),.low) .stage{height:auto;min-height:0;display:grid;container-t
 /* one grid: from tablet width up, every split inside a section falls on the twelve columns of the page */
 @media(min-width:821px){
 .rows>div,.steps>li,.funnel li,.r2 li{grid-template-columns:repeat(8,minmax(0,1fr))}.index a,.news a,.roles summary{grid-template-columns:repeat(12,minmax(0,1fr))}
-.rows>div>dt,.steps>li>:first-child,.funnel li>span,.r2 li>span{grid-column:span 3}.rows>div>dd,.steps>li>:last-child{grid-column:span 5}.funnel li>i,.r2 li>i{grid-column:span 4}
+.rows>div>dt,.steps>li>:first-child,.funnel li>span,.r2 li>span{grid-column:span 3}.rows>div>dd,.steps>li>:last-child{grid-column:span 5}.rows.long>div>dt{grid-column:span 2}.rows.long>div>dd{grid-column:span 6}.funnel li>i,.r2 li>i{grid-column:span 4}
 .index a>b,.news a>:nth-child(3){grid-column:span 4}.index a>span{grid-column:span 8}.roles summary>h3{grid-column:span 7}.roles summary>span{grid-column:span 5}.news a>:nth-child(1){grid-column:span 2}.news a>:nth-child(2){grid-column:span 6}
 .sheet:not(.num),.sheet:not(.num) :is(thead,tbody,caption){display:block}.sheet:not(.num) tr{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));column-gap:var(--gap)}.sheet:not(.num) tbody tr{border-top:1px solid var(--line)}.sheet:not(.num) tbody tr:last-child{border-bottom:1px solid var(--line)}
 .sheet:not(.num) tr>*{border:0!important;padding-right:0;width:auto!important}.sheet:not(.num) tr>:nth-child(1),.sheet:not(.num) tr>:nth-child(3){grid-column:span 3}.sheet:not(.num) tr>:nth-child(2){grid-column:span 2}
