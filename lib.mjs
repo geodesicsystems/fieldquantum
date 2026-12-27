@@ -48,6 +48,7 @@ export const FILMS = {
   'protein-film': [50, ['the drug imatinib and Abl kinase, after the crystal structure PDB 1OPJ. The field of copies and the landscape are an artistic interpretation', '药物伊马替尼与 Abl 激酶，依据晶体结构 PDB 1OPJ。成片的复制体与“地形”为艺术化呈现']],
   'battery-film': [50, ['a battery cell down to its crystal. The structure and the spacing of the crystal (NMC811) follow real ones; the landscape of candidates shows the idea of a search, not a calculated result', '从电芯深入晶体。电芯结构与晶格间距（NMC811）依据真实数据；候选结构的“地形”仅示意搜索过程，并非计算结果']],
   'growth-film': [50, ['a crystal growing on a wafer, an artistic interpretation. The growth patterns are atom-by-atom simulations (kinetic Monte Carlo); plates, colors, and scale are staged', '晶圆上的晶体生长，艺术化呈现。生长图案来自逐原子模拟（动力学蒙特卡洛），板块、颜色与比例为示意']],
+  'superconductors-film': [50, ['from a floating magnet into the crystal that holds it, an artistic interpretation. The crystal follows the measured structure of YBa₂Cu₃O₇ (COD 1000030); the field of samples rests on Ginzburg-Landau simulations made for this film', '从悬浮的磁体深入托住它的晶体，艺术化呈现。晶体依据 YBa₂Cu₃O₇ 的实测结构（COD 1000030）；样品阵列基于为本片所做的金兹堡-朗道模拟']],
   'reactor-film': [50, ['the gas in a reactor for crystal growth, an artistic interpretation. The machine is not a real product; each of the 3,072 gas flows is calculated with a simplified model', '晶体生长反应器中的气流，艺术化呈现。设备并非真实产品；3,072 种气流均由简化模型计算得出']] };
 // The still is the first frame of the loop. src/site.js starts the loop when it comes near, and stops it when it has gone.
 // Phones get a tall cut, unless the window stays a lying one there too (flat).

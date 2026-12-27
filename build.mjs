@@ -1,7 +1,7 @@
 // Builds the site into dist/: every page in Chinese, and in English under en/.  node build.mjs
 import fs from 'node:fs'; import { createHash } from 'node:crypto'; import { execFileSync } from 'node:child_process';
 import { L, setL, t, LIVE, products, layers, industries, values, milestones, news } from './content.mjs';
-import { T, photo, film, card, drawnBy, shotBy, FILMS, btn, pair, txt, time, lines, lis, rows, sec, trio, band, ALT } from './lib.mjs';
+import { T, photo, film, card, drawnBy, shotBy, FILMS, btn, pair, txt, time, lines, lis, rows, sec, trio, band, journey, ALT } from './lib.mjs';
 import { pages, roles, benefits, why, api } from './detail.mjs';
 
 // A phrase that is never broken in two while the line has room for it.
@@ -26,6 +26,7 @@ const tags = { 'news-hicool-2026': ['HICOOL 2026, exhibitions, Quantum-HPC-AI co
 
 // Which loop stands with which application and which product. Two products have a photograph instead.
 const CASE = { biopharma: 'drug', semiconductors: 'materials', euv: 'euv', superconductors: 'superconductors' };
+const CASES = { superconductors: 'superconductors-film' };
 const SHOW = { 'qiankun-model': 'crystal', 'material-hub': 'hub', protein: 'protein', growth: 'growth', battery: 'battery' }, REAL = { qira: 'racks', 'qasm-cloud': 'signal' };
 
 const P = {
@@ -72,8 +73,15 @@ ${d.more(circuit)}<div class="g note"><p class="s dim">${T(p.note)}</p><p class=
 
 industries: () => ({ title: t('Industry applications | FieldQuantum', '行业应用场景｜量坤科技'), desc: t('Drug discovery, materials development, EUV photoresists, and high-temperature superconductors.', '新药研发加速、材料研发加速、EUV 光刻胶开发、高温超导材料设计。'), main: `
 ${opening(t('Industry applications', '行业应用场景'), t('Faster drug discovery, faster materials development, EUV photoresist development, and high-temperature superconductor design.', '新药研发加速、材料研发加速、EUV 光刻胶开发、<span class="nb">高温超导材料设计</span>。'), { photo: 'edge' })}
-<div class="inds">${industries.map(x => `<section class="case" id="${x.id}"><div class="shot wide" data-drift>${film(CASE[x.id], '(max-width:820px) 92vw, 75vw')}</div><div class="g"><div class="a"><h2 class="t2" data-in>${T(x.h)}</h2><p class="dim">${T(x.k)}</p></div><div class="body"><p class="lead">${T(x.p)}</p><ul class="rows plain">${x.list.map(y => `<li>${T(y)}</li>`).join('')}</ul></div><p class="s dim by">${drawnBy(CASE[x.id])}</p></div></section>`).join('')}</div>
+<div class="inds">${industries.map(x => `<section class="case" id="${x.id}"><div class="shot wide" data-drift>${film(CASE[x.id], '(max-width:820px) 92vw, 75vw')}</div><div class="g"><div class="a"><h2 class="t2" data-in>${T(x.h)}</h2><p class="dim">${T(x.k)}</p></div><div class="body"><p class="lead">${T(x.p)}</p><ul class="rows plain">${x.list.map(y => `<li>${T(y)}</li>`).join('')}</ul>${x.id in CASES ? `<p class="go">${txt(x.id + '.html', t('About superconductor design', '了解' + x.h[1]))}</p>` : ''}</div><p class="s dim by">${drawnBy(CASE[x.id])}</p></div></section>`).join('')}</div>
 ${closing()}` }),
+
+// A field with a film of its own has a page of its own. Its words are those of the page of all four, and the film stands in place of the opening picture: it begins with the same one.
+...Object.fromEntries(industries.filter(x => x.id in CASES).map(x => [x.id, () => ({ field: 1, title: t(`${x.h[0]} | FieldQuantum`, `${x.h[1]}｜量坤科技`), desc: T(x.p), main: `
+${opening(T(x.h), T(x.p))}
+${journey(CASES[x.id])}
+<section class="sec g"><h2 class="a" data-in>${T(x.k)}</h2><div class="body"><ul class="rows plain">${x.list.map(y => `<li>${T(y)}</li>`).join('')}</ul><p class="go">${txt('industries.html', t('All industry applications', '全部行业应用'))}</p></div></section>
+${closing()}` })])),
 
 company: () => ({ title: t('About FieldQuantum', '关于我们｜量坤科技'), desc: t('The mission, vision, and milestones of FieldQuantum.', '了解量坤的使命、愿景与发展历程。'), main: `
 ${opening(t('Reshaping scientific research with quantum intelligence', '以量子智能，<span class="k">重构科研范式</span>'), t('FieldQuantum brings together quantum computing, AI, and HPC, and aims to be the core engine of the next generation of scientific computing infrastructure.', '量坤科技融合量子计算、AI 与 HPC，致力于成为下一代科研计算基础设施的核心引擎。'), { photo: 'coils' })}
@@ -189,10 +197,10 @@ const notes = h => h.replace(/<(small|p class="s dim")>[^<]* · [^<]*<\/(small|p
 const tables = h => h.replace(/<table class="sheet(?! num)[\s\S]*?<\/table>/g, x => x.replace('<table ', '<table role="table" ').replace(/<(thead|tbody)>/g, '<$1 role="rowgroup">').replaceAll('<tr>', '<tr role="row">').replaceAll('<th scope="col"', '<th role="columnheader" scope="col"').replaceAll('<th scope="row"', '<th role="rowheader" scope="row"').replace(/<td\b/g, '<td role="cell"'));
 // The address a page has once the site is live, and the picture that stands for it when a link is shared.
 const address = (l, f) => `${LIVE}/${l === 'en' ? 'en/' : ''}${f === 'index' ? '' : f + '.html'}`;
-const SHARE = { index: 'lab', technology: 'gold', industries: 'edge', company: 'coils', products: 'cells', news: 'corridor', careers: 'leads', contact: 'vessel', ...OPEN, ...SHOW, 'news-biopharma': 'pocket', 'news-convergence': 'trio' };
+const SHARE = { index: 'lab', technology: 'gold', industries: 'edge', company: 'coils', products: 'cells', news: 'corridor', careers: 'leads', contact: 'vessel', ...OPEN, ...SHOW, superconductors: 'edge', 'news-biopharma': 'pocket', 'news-convergence': 'trio' };
 const COMPANY = () => `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@type': 'Organization', name: 'FieldQuantum', legalName: '北京量坤科技有限公司', url: LIVE + '/', logo: LIVE + '/assets/touch.png', email: 'business@fieldquanta.com', address: { '@type': 'PostalAddress', streetAddress: t('Room 916, Yingu Mansion, 9 North Fourth Ring Road West, Haidian District', '海淀区北四环西路9号银谷大厦916室'), addressLocality: t('Beijing', '北京'), addressCountry: 'CN' } })}</script>`;
 const shell = (f, o) => { o.title = plain(o.title); o.desc = plain(o.desc); const up = L === 'en' ? '../' : '', other = (L === 'en' ? '../' : 'en/') + f + '.html', here = address(L, f), share = SHARE[f] || 'lab';
- const cur = k => k === f || (o.prod && k === 'products') || (o.article && k === 'news') ? ' aria-current="page"' : '';
+ const cur = k => k === f || (o.prod && k === 'products') || (o.field && k === 'industries') || (o.article && k === 'news') ? ' aria-current="page"' : '';
  return `<!DOCTYPE html>
 <html lang="${t('en', 'zh-CN')}">
 <head>
