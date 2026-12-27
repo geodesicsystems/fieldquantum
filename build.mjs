@@ -203,9 +203,9 @@ const SHARE = { index: 'lab', technology: 'gold', industries: 'works', company: 
 const COMPANY = () => `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@type': 'Organization', name: 'FieldQuantum', legalName: '北京量坤科技有限公司', url: LIVE + '/', logo: LIVE + '/assets/touch.png', email: 'business@fieldquanta.com', address: { '@type': 'PostalAddress', streetAddress: t('Room 916, Yingu Mansion, 9 North Fourth Ring Road West, Haidian District', '海淀区北四环西路9号银谷大厦916室'), addressLocality: t('Beijing', '北京'), addressCountry: 'CN' } })}</script>`;
 const shell = (f, o) => { o.title = plain(o.title); o.desc = plain(o.desc); const up = L === 'en' ? '../' : '', other = (L === 'en' ? '../' : 'en/') + f + '.html', here = address(L, f), share = SHARE[f] || 'lab';
  const cur = k => k === f || (o.prod && k === 'products') || (o.field && k === 'industries') || (o.article && k === 'news') ? ' aria-current="page"' : '';
- // The way back, at the top left of every page but the front page. The link itself leads one level up; whoever came from another page of the site goes back to that one (src/site.js).
+ // The way back, at the top left of every page but the front page: a bra, ⟨back|, the mirror of the ket that leads on. The link itself leads one level up; whoever came from another page of the site goes back to that one (src/site.js).
  const up1 = o.prod ? 'products' : o.field ? 'industries' : o.article ? 'news' : 'index';
- o.main = o.main.replace(/<section class="intro[^>]*><div class="words">/, m => `${m}<a class="hold back" href="${up1}.html"><svg viewBox="0 0 15 10" aria-hidden="true"><path d="M14.4 5H1.2M5.2 1 1.2 5l4 4"/></svg>${t('Back', '返回')}</a>`);
+ o.main = o.main.replace(/<section class="intro[^>]*><div class="words">/, m => `${m}<a class="hold back" href="${up1}.html">${t('Back', '返回')}</a>`);
  return `<!DOCTYPE html>
 <html lang="${t('en', 'zh-CN')}">
 <head>

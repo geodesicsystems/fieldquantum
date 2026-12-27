@@ -42,7 +42,7 @@ Every page but the front page opens the same way: on the left the title with the
 - The picture is 3:2 and never taller than the first screen. Nothing is written on it. On phones it is square, from the picture's tall cut, and stands below the words, so that title, words and picture fit one screen. A film takes the same place: pass `film:` instead of `photo:`.
 - The line under the picture says who took the photograph (`CREDIT` in `lib.mjs`), or that it is a rendering.
 - The four applications on Industries stand in the same columns, `.case`: words on the left, the film on the right, on phones the film first.
-- Every page but the front page has a way back, `.back`, level with the top of the picture. As a link it leads one level up: from a product to Products, from an article to News, from superconductors to Industries, from the rest to the front page. Whoever came from another page of the site goes back to that page instead, to the place they had scrolled to (`src/site.js`).
+- Every page but the front page has a way back, `.back`, level with the top of the picture: a bra, ⟨back|, the mirror of the ket on the links that lead on, and there without being pointed at. As a link it leads one level up: from a product to Products, from an article to News, from superconductors to Industries, from the rest to the front page. Whoever came from another page of the site goes back to that page instead, to the place they had scrolled to (`src/site.js`).
 - The API page, the report and the three news items without a picture have the same title and paragraph and no picture.
 - `node tests/test.cjs openings` compares the positions on the menu and product pages, in both languages and eight window sizes.
 
