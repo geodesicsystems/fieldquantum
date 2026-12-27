@@ -160,7 +160,8 @@
     here = url; aim = hash; html.lang = doc.documentElement.lang; html.classList.add('moved'); html.classList.remove('first', 'play'); try { sessionStorage.fq = 1; } catch {}
     document.title = told.textContent = doc.title; for (const s of ['link[rel=canonical],link[rel=alternate]', 'meta[name=description],meta[property^="og:"]']) { document.head.querySelectorAll(s).forEach(x => x.remove()); document.head.append(...doc.head.querySelectorAll(s)); }
     if (pic?.complete) pic.decoding = 'sync'; else if (pic) { const box = pic.closest('.pic'); box.classList.add('late'); pic.decode().catch(() => {}).then(() => box.classList.remove('late')); }
-    document.body.lang = body.lang; document.body.className = body.className; document.body.replaceChildren(...body.childNodes); scrollTo(0, 0); start();
+    document.body.lang = body.lang; document.body.className = body.className; const left = [...document.images]; document.body.replaceChildren(...body.childNodes); for (const i of left) { i.removeAttribute('srcset'); i.removeAttribute('src'); }   /* Firefox goes on choosing files for pictures that have left the page, and the address they start from is now another one */
+    scrollTo(0, 0); start();
     if (how === 1 && real) scrollTo(0, ys[spot] || 0); else if (hash) document.getElementById(hash)?.scrollIntoView(); ahead(); };
   const link = e => { const a = e.target.closest?.('a[href]'); if (!a || a.target || /^(\w+:|#)/.test(a.getAttribute('href'))) return; const u = new URL(a.getAttribute('href'), here), hash = u.hash.slice(1); u.hash = ''; return [u.href, hash]; };
   if (web) {
