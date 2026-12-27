@@ -18,7 +18,6 @@ for(const k in raw)files[k]=URL.createObjectURL(new Blob([bytes(raw[k])],{type:t
 for(const k in pages)pages[k]=pages[k].replace(/(?:\\.\\.)?\\/?assets\\/([\\w\\/.-]+\\.(?:webp|svg|mp4))/g,(m,f)=>files[f]||m);
 window.__fqBundle={pages,files,field:bytes("${b64('field.bin')}").buffer};
 document.body.innerHTML=new DOMParser().parseFromString(pages['index.html'],'text/html').body.innerHTML}</script>
-<script>${code('lenis.js')}</script>
 <script>${code('drawings.js')}</script>
 <script>${code('site.js')}</script>
 </body>

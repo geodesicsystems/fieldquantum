@@ -5,7 +5,8 @@
   const one = window.__fqBundle, base = document.querySelector('script[src*="site.js"]')?.src.replace(/site\.js.*/, '') || '';   /* read once: the address changes later */
   let stop = [];                                   // undo list for the page on screen
   const on = (t, e, f, o) => { t.addEventListener(e, f, o); stop.push(() => t.removeEventListener(e, f, o)); };
-  let lenis = null; const jump = (y, now) => lenis ? lenis.scrollTo(y, { immediate: !!now, force: true }) : typeof y === 'number' ? scrollTo(0, y) : y.scrollIntoView();
+  /* The scroll is the browser's own, on every page: the fingers and the momentum of the trackpad move the page directly, nothing smooths them a second time. Only a click on a link inside a page travels. */
+  const jump = (y, now) => scrollTo({ top: y, behavior: now || still.matches ? 'instant' : 'smooth' });
   window.__fq = {};                               // what tests/ reaches for
 
   /* One clock for everything that follows the scroll: it draws once per frame, and only after a scroll or a resize. */
@@ -43,13 +44,13 @@
 
   /* The company's milestones, the way hands move over a clock turned inside out: a scale of days runs past a fixed line. The date on the line is
      given in full, and the entries travel beside it. On an exact day the scale rises to one sharp peak; where the company names only a month or
-     a quarter it stays broad. Once the page rests, it settles on an entry. */
+     a quarter it stays broad. Where the page rests between two entries, the drawing goes on to the nearer one by itself; the page stays where it was left. */
   const story = root => {
     const frame = root.querySelector('.frame'), c = root.querySelector('canvas'), x = c.getContext('2d'), list = root.querySelector('ol'), hold = root.querySelector('.now .hold'), text = hold.firstElementChild, small = root.querySelector('.now small');
     const ev = [...list.children].map(e => ({ e, h: e.querySelector('h3'), m: e.querySelector('.more'), at: +e.dataset.at, from: +e.dataset.from, to: +e.dataset.to, now: e.dataset.now, q: e.dataset.q })), N = ev.length;
     const name = new Intl.DateTimeFormat(zh() ? 'zh-CN' : 'en-US', { month: 'long', day: 'numeric', timeZone: 'UTC' }), month = k => zh() ? k % 12 + 1 + '月' : new Intl.DateTimeFormat('en-US', { month: innerWidth <= 820 ? 'short' : 'long', timeZone: 'UTC' }).format(new Date(Date.UTC(2026, k, 1))), date = d => new Date(Date.UTC(2026, 0, 1 + d));
     const months = [...Array(12).keys()].map(k => [(Date.UTC(2026, k, 1) - Date.UTC(2026, 0, 1)) / 864e5, k]);
-    let H, W, thin, Y, T, step, all, left, pitch, dpr, said = '', way = 1, was = 0, finger = 0, wait = 0; root.classList.add('live');
+    let H, W, thin, Y, T, step, all, left, pitch, dpr, said = '', finger = 0, wait = 0, calm = 0, held = 0, pull = 0, rest = 0, beat = 0, last = 0; root.classList.add('live');
     const measure = () => { const s = getComputedStyle(frame), size = parseFloat(getComputedStyle(hold).fontSize); H = frame.clientHeight; W = frame.clientWidth; thin = W <= 820; left = thin ? 0 : parseFloat(getComputedStyle(root.querySelector('h2')).left);
       Y = thin ? clamp(H * .27, 168, 250) : H * .45; T = thin ? Y + size * .62 + 22 : Y; frame.style.setProperty('--line-y', Y + 'px'); step = H * (thin ? .34 : .36); pitch = thin ? 8 : 11; let g = 0;
       for (const v of ev) { v.th = v.h.offsetHeight; v.lh = parseFloat(getComputedStyle(v.h).lineHeight); v.mh = v.m.offsetHeight; v.over = Math.max(0, T + (thin ? 0 : -v.lh / 2) + v.th + v.mh + (thin ? 18 : 40) - H); v.pos = g; g += v.over + step; } all = g - step; root.style.height = H + all + 'px';
@@ -60,20 +61,23 @@
       for (let d = Math.max(a, 0); d <= Math.min(b, end + 26); d++) { const y = Y + (d - D) * pitch, u = (y - Y) / 74, soft = v.to - v.from > 60, on = d >= v.from && d <= v.to ? 1 : 0, peak = on * (soft ? Math.exp(-u * u / 7) * .62 : v.to - v.from > 5 ? .62 : 1), hump = .42 * Math.exp(-u * u), k = mix(hump, peak, near), first = months.some(m => m[0] === d), mark = ev.some(e => e.to - e.from < 5 && d >= e.from && d <= e.to);
         const l = len[d] = Math.max(base * (first ? 1.8 : 1), base + k * (long - base)), hot = mark ? 1 : on * near; x.globalAlpha = (hot ? mix(.3 + .4 * k, 1, mark ? 1 : near * .9) : clamp(.34 + (first ? .36 : 0) + .6 * k)) * clamp((end + 27 - d) / 24); x.fillStyle = hot ? '#fa5502' : '#f2f2ef'; x.fillRect(left, Math.round(y * dpr) / dpr, l, mark || first ? 1.5 : 1); }
       x.font = `${getComputedStyle(root).fontSize} ${getComputedStyle(text).fontFamily}`; x.textBaseline = 'middle'; x.fillStyle = '#f2f2ef'; for (const [d, n] of months) { const y = Y + (d - D) * pitch; if (!(d in len) || d > end) continue; x.globalAlpha = .62 * clamp((Math.abs(y - Y) - (thin ? 44 : 84)) / 60); x.fillText(month(n), left + len[d] + (thin ? 7 : 12), y + 1); } };
-    const draw = () => { const g = -root.getBoundingClientRect().top; if (g < -H || g > all + H) return; const [i, k0, over] = place(clamp(g, 0, all)), k = ease(k0), f = i + k, r = Math.round(f), D = i < N - 1 ? mix(ev[i].at, ev[i + 1].at, k) : ev[i].at, near = ease(clamp(1 - Math.abs(f - r) / .3)); let y = 0; const top = [];
+    /* where the scroll has brought the drawing: each entry holds for a while, and the change to the next takes the middle of the way */
+    const led = () => { const [i, k, over] = place(clamp(-root.getBoundingClientRect().top, 0, all)); return [i, i + ease(ramp(k, .2, .8)), over]; };
+    const draw = () => { const g = -root.getBoundingClientRect().top; if (g < -H || g > all + H) return; const [i0, f0, over0] = led(), f = mix(f0, rest, held), i = Math.min(N - 1, Math.floor(f + 1e-4)), k = clamp(f - i), over = i === i0 ? over0 : i < i0 ? ev[i].over : 0, next = i + 1 === i0 ? over0 : 0, r = Math.round(f), D = i < N - 1 ? mix(ev[i].at, ev[i + 1].at, k) : ev[i].at, near = ease(clamp(1 - Math.abs(f - r) / .3)); let y = 0; const top = [];
       for (let j = 0; j < N; j++) { const v = ev[j], d = Math.abs(f - j), s = mix(thin ? .8 : .7, 1, ease(clamp(1 - d))), o = ease(clamp(1 - d / .62)); v.s = s; v.o = o; top.push([y, v.lh * s / 2]); y += v.th * s + o * v.mh + (thin ? 20 : mix(18, 34, o)); }
-      const mid = j => top[j][0] + (thin ? 0 : top[j][1]), at = i < N - 1 ? mix(mid(i) + over, mid(i + 1), k) : mid(i) + over;
+      const mid = j => top[j][0] + (thin ? 0 : top[j][1]), at = i < N - 1 ? mix(mid(i) + over, mid(i + 1) + next, k) : mid(i) + over;
       /* at rest every line stands on whole pixels, so that the letters are sharp */
-      const px = k0 ? y => y.toFixed(1) : y => Math.round(y * dpr) / dpr;
+      const px = k ? y => y.toFixed(1) : y => Math.round(y * dpr) / dpr;
       ev.forEach((v, j) => { const past = f - j; v.e.style.transform = `translate3d(0,${px(T + top[j][0] - at)}px,0)`; v.h.style.transform = `scale(${v.s.toFixed(4)})`; v.h.style.opacity = (mix(.34, 1, ease(clamp(1 - Math.abs(past)))) * (thin && past > 0 ? clamp(1 - past * 1.7) : 1)).toFixed(3); v.m.style.transform = `translate3d(0,${px(v.th * v.s + (1 - v.o) * 16)}px,0)`; v.m.style.opacity = ease(clamp(1 - Math.abs(past) / .32)).toFixed(3); v.m.style.pointerEvents = Math.abs(past) < .3 ? '' : 'none'; });
       const day = Math.round(D), tell = Math.abs(f - r) < .16 ? ev[r].now : name.format(date(day)); if (tell !== said) { text.textContent = said = tell; text.style.marginRight = /[月日底]$/.test(tell) ? '-.13em' : ''; } const q = Math.abs(f - r) < .16 ? ev[r].q : `2026 Q${1 + Math.floor(date(day).getUTCMonth() / 3)}`; if (small.textContent !== q) small.textContent = q;
       hold.style.setProperty('--part', (1 - near).toFixed(3)); scale(D, near, r); };
-    /* the page comes to rest on the next entry in the direction of the scroll */
-    const settle = () => { if (finger) return; const y0 = scrollY + root.getBoundingClientRect().top, g = scrollY - y0; if (g <= 0 || g >= all) return; const [i, k] = place(g); if (!k) return; const to = (way > 0 ? k > .06 : k > .94) ? ev[i + 1].pos : ev[i].pos + ev[i].over; if (Math.abs(to - g) > 1) go(to); };
-    const go = to => { const y = Math.round(scrollY + root.getBoundingClientRect().top + to); lenis ? lenis.scrollTo(y, { duration: clamp(Math.abs(y - scrollY) / 700, .45, 1.1), easing: t => 1 - (1 - t) ** 4 }) : scrollTo({ top: y, behavior: 'smooth' }); };
-    on(window, 'scroll', () => { if (scrollY !== was) way = scrollY > was ? 1 : -1; was = scrollY; clearTimeout(wait); wait = setTimeout(settle, 130); }, { passive: true }); on(window, 'touchstart', () => { finger = 1; }, { passive: true }); for (const n of ['touchend', 'touchcancel']) on(window, n, () => { finger = 0; clearTimeout(wait); wait = setTimeout(settle, 130); }, { passive: true });
+    /* held: 0 follows the scroll, 1 stands on the entry it rested on. A spring without a swing moves it: it starts and ends softly on the way to the entry, and is back with the scroll within a few frames. */
+    const pulse = now => { const d = Math.min(50, now - last) / 1e3, w = calm ? 13 : 42, x = held - calm, c = pull + w * x, e = Math.exp(-w * d); held = clamp(calm + (x + c * d) * e); pull = (pull - c * w * d) * e; last = now; if (Math.abs(calm - held) < .002 && Math.abs(pull) < .05) { held = calm; pull = 0; } beat = held === calm ? 0 : requestAnimationFrame(pulse); draw(); }, turn = v => { calm = v; if (!beat && held !== calm) { last = performance.now(); beat = requestAnimationFrame(pulse); } };
+    const settle = () => { if (finger) return; const [, f] = led(), to = Math.round(f); if (Math.abs(to - f) < 1e-4) return; held = clamp((mix(f, rest, held) - f) / (to - f)); rest = to; pull = 0; turn(1); }, later = () => { clearTimeout(wait); wait = setTimeout(settle, 140); };
+    const go = to => jump(Math.round(scrollY + root.getBoundingClientRect().top + to));
+    on(window, 'scroll', () => { turn(0); later(); }, { passive: true }); on(window, 'touchstart', () => { finger = 1; }, { passive: true }); for (const n of ['touchend', 'touchcancel']) on(window, n, () => { finger = 0; later(); }, { passive: true });
     ev.forEach((v, j) => { on(v.e, 'click', e => { if (!e.target.closest('.more')) go(v.pos); }); on(v.e, 'focusin', () => go(v.pos)); });
-    let live = 1; const again = () => { if (live) { measure(); draw(); } }; on(window, 'resize', again); document.fonts?.ready.then(again); stop.push(() => { live = 0; clearTimeout(wait); }); measure(); window.__fq.history = { go: j => jump(scrollY + root.getBoundingClientRect().top + ev[j].pos, 1), n: N }; return draw;
+    let live = 1; const again = () => { if (live) { measure(); draw(); } }; on(window, 'resize', again); document.fonts?.ready.then(again); stop.push(() => { live = 0; clearTimeout(wait); cancelAnimationFrame(beat); }); measure(); window.__fq.history = { go: j => jump(scrollY + root.getBoundingClientRect().top + ev[j].pos, 1), n: N }; return draw;
   };
 
   /* An opening photograph comes a little closer as you leave it. */
@@ -105,7 +109,7 @@
   /* The header lies on the top of the page and scrolls away with it. On a small screen it opens into the menu. */
   const header = () => {
     const el = document.querySelector('.bar'), nav = el.querySelector('nav'), b = el.querySelector('.burger'); 
-    const set = v => { el.classList.toggle('open', v); b.setAttribute('aria-expanded', v); b.textContent = v ? (zh() ? '关闭' : 'Close') : (zh() ? '菜单' : 'Menu'); v ? lenis?.stop() : lenis?.start(); document.documentElement.style.overflow = v ? 'hidden' : ''; for (const x of document.querySelectorAll('main,footer')) x.inert = v; };
+    const set = v => { el.classList.toggle('open', v); b.setAttribute('aria-expanded', v); b.textContent = v ? (zh() ? '关闭' : 'Close') : (zh() ? '菜单' : 'Menu'); document.documentElement.style.overflow = v ? 'hidden' : ''; for (const x of document.querySelectorAll('main,footer')) x.inert = v; };
     on(b, 'click', () => set(!el.classList.contains('open'))); on(document, 'keydown', e => { if (e.key === 'Escape' && el.classList.contains('open')) { set(false); b.focus(); } }); on(nav, 'click', e => { if (e.target.closest('a')) set(false); }); on(matchMedia('(min-width: 1101px)'), 'change', () => set(false));
     stop.push(() => { document.documentElement.style.overflow = ''; });
   };
@@ -124,7 +128,6 @@
 
   const start = () => {
     const $ = s => [...document.querySelectorAll(s)], fs = [], move = !still.matches;
-    if (move && window.Lenis && document.body.matches('.over,.led')) { lenis = new Lenis({ lerp: .16, wheelMultiplier: 1, autoRaf: true }); stop.push(() => { lenis.destroy(); lenis = null; }); }
     if (move) { $('[data-hero]').forEach(r => fs.push(hero(r))); $('[data-drift]').forEach(r => fs.push(drift(r))); $('[data-push]').forEach(r => fs.push(push(r))); $('[data-trio]').forEach(r => fs.push(trio(r))); films($('[data-film]')); $('[data-touch]').forEach(touched); if (innerHeight > 460) $('[data-time]').forEach(r => fs.push(story(r))); first();
       const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting || e.boundingClientRect.top < 0) { e.target.classList.add('seen'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -10% 0px' });
       $('[data-in]').forEach(x => io.observe(x)); stop.push(() => io.disconnect()); }

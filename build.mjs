@@ -222,15 +222,14 @@ const shell = (f, o) => { o.title = plain(o.title); o.desc = plain(o.desc); cons
 <link rel="preload" href="${up}assets/${t('alegreya', 'zhuque')}.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="${up}assets/style.css">
 <script>if(!matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('js');${o.home ? "try{if(!sessionStorage.fq)throw 0}catch{document.documentElement.classList.add('first')}" : ''}}</script>
-<script src="${up}assets/lenis.js" defer></script>
 <script src="${up}assets/site.js" defer></script>
 ${o.home ? COMPANY() : ''}
 </head>
-<body lang="${t('en', 'zh-CN')}"${o.home ? ' class="over"' : o.main.includes('<section class="intro">') ? ' class="led"' : ''}>
+<body lang="${t('en', 'zh-CN')}"${o.home ? ' class="over"' : ''}>
 <a class="skip" href="#main">${t('Skip to content', '跳到正文')}</a>
 <header class="bar"><div class="in"><a class="mark" href="index.html"><img src="${up}assets/logo.svg" width="184" height="44" alt="FieldQuantum 量坤科技"></a>
 <button class="burger" type="button" aria-expanded="false" aria-controls="nav">${t('Menu', '菜单')}</button>
-<nav id="nav" data-lenis-prevent aria-label="${t('Main', '主导航')}"><ul>${NAV().map(([k, n]) => `<li><a href="${k}.html"${cur(k)}>${n}</a></li>`).join('')}</ul><a class="lang" href="${other}" hreflang="${t('zh-CN', 'en')}" lang="${t('zh-CN', 'en')}" data-lang>${t('中文', 'English')}</a><a href="${LIVE}/algo/">${t('Log in', '登录')}</a></nav></div></header>
+<nav id="nav" aria-label="${t('Main', '主导航')}"><ul>${NAV().map(([k, n]) => `<li><a href="${k}.html"${cur(k)}>${n}</a></li>`).join('')}</ul><a class="lang" href="${other}" hreflang="${t('zh-CN', 'en')}" lang="${t('zh-CN', 'en')}" data-lang>${t('中文', 'English')}</a><a href="${LIVE}/algo/">${t('Log in', '登录')}</a></nav></div></header>
 <main id="main">${marks(figures(zhLeads(counts(notes(tails(tables(zhHeads(names(whole(o.main.replaceAll('&nbsp;', NB))))))))))).replaceAll('@/', up + 'assets/').replace(/(<[^>]*>)|(\d) (?=(?:nm|Å|MB|GPa|meV|Wh|mAh|V|K|qubits?|h)(?![A-Za-z]))/g, (m, tag, d) => tag || d + NB).replace(/± (?=\d)/g, '±' + NB).replaceAll('STO-3G', 'STO-&#8288;3G').replace(/(HICOOL|WAIC) (?=2026)/g, '$1' + NB).replace(/<(pre|code|svg|script)\b[\s\S]*?<\/\1>|<[^>]*>|\b(?:[A-Za-z]+(?:-[A-Za-z]+)+|sub-10nm|[\d,]+-qubit)\b/g, m => m[0] === '<' || m.length > 18 ? m : `<span class="nb">${m}</span>`)}</main>
 <footer><div class="foot"><div class="who"><a class="mark" href="index.html"><img src="${up}assets/logo.svg" width="184" height="44" alt="${t('FieldQuantum, home page', '量坤科技，首页')}" loading="lazy"></a><p>${t('Quantum computing, artificial intelligence, <span class="nb">high-performance</span> computing.', '量子计算 · 人工智能 · 高性能计算')}<br>${t('Pioneers of convergence technology', '融合技术的探索者与实践者')}</p></div>
 <nav class="ways" aria-label="${t('All pages', '全站导航')}">${[
@@ -244,7 +243,7 @@ ${o.home ? COMPANY() : ''}
 `; };
 
 fs.rmSync('dist', { recursive: true, force: true }); fs.mkdirSync('dist/en', { recursive: true }); fs.cpSync('src/static', 'dist/assets', { recursive: true });
-for (const f of ['style.css', 'lenis.js', 'drawings.js', 'site.js']) fs.copyFileSync('src/' + f, 'dist/assets/' + f);
+for (const f of ['style.css', 'drawings.js', 'site.js']) fs.copyFileSync('src/' + f, 'dist/assets/' + f);
 // The error page answers at any address, however deep, so its own links and files are given from the root.
 const rooted = (h, l) => h.replace(/\b(href|src)="(?!https?:|mailto:|data:|#|\/)([^"]*)"/g, (_, a, u) => `${a}="${new URL(u, l === 'en' ? 'http://x/en/' : 'http://x/').href.slice(8)}"`);
 // What stays on one line becomes an element of its own, <w-w>, so that no rule meant for a span reaches the words inside it.
@@ -260,6 +259,6 @@ if (process.env.ZHUQUE) { fs.writeFileSync('/tmp/all.txt', all + fs.readFileSync
 // the moment it changes. The pages themselves say which style and script they belong to: src/site.js does not mix two versions of the site.
 const prints = {}, sealed = f => `${f}?v=${prints[f] ||= createHash('sha256').update(fs.readFileSync('dist/assets/' + f)).digest('hex').slice(0, 8)}`, edit = (f, g) => fs.writeFileSync('dist/' + f, g(fs.readFileSync('dist/' + f, 'utf8')));
 edit('assets/style.css', s => s.replace(/url\((\w[\w-]*\.woff2)\)/g, (_, f) => `url(${sealed(f)})`)); edit('assets/site.js', s => s.replace(/'(drawings\.js|field\.bin)'/g, (_, f) => `'${sealed(f)}'`));
-const version = createHash('sha256').update(['style.css', 'lenis.js', 'site.js'].map(sealed).join()).digest('hex').slice(0, 8);
+const version = createHash('sha256').update(['style.css', 'site.js'].map(sealed).join()).digest('hex').slice(0, 8);
 for (const d of ['', 'en/']) for (const f of fs.readdirSync('dist/' + d)) if (f.endsWith('.html')) edit(d + f, h => h.replace(/([" ](?:\.\.\/|\/)?assets\/)([\w\/.-]+)/g, (_, a, f) => a + sealed(f)).replace(/<html [^>]*/, `$& data-v="${version}"`));
 console.log('built', Object.keys(P).length, 'pages x 2');

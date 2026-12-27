@@ -4,7 +4,7 @@
 
 - `node build.mjs` writes the finished site to `dist/`, which can go on any static host. It needs Node 20 or later and nothing else. `404.html` is the error page.
 - `content.mjs` and `detail.mjs` hold the copy, both languages side by side. `lib.mjs` and `build.mjs` hold the page templates.
-- `src/style.css` is the design. `src/site.js` runs the opening, the movement on scroll, the milestones, the menus and the way from page to page. `src/drawings.js` draws the molecule and the crystal. `src/lenis.js` is Lenis 1.3 (MIT), which smooths the scroll on the pages that open with a picture.
+- `src/style.css` is the design. `src/site.js` runs the opening, the movement on scroll, the milestones, the menus and the way from page to page. `src/drawings.js` draws the molecule and the crystal. The scroll itself is the browser’s own on every page: a trackpad already sends a smoothed momentum, and a second smoothing on top of it makes the page trail behind the fingers.
 - `calc/` holds the script behind `src/static/field.bin`, the electron density of benzene.
 - `tools/bundle.mjs preview.html` packs the whole site into one file for review. `tools/share.cjs` makes the pictures shown when a link is shared.
 - `tests/test.cjs` checks links, layout at eight widths, that the pages open on the same lines, contrast (also over the photograph of the front page), how far each photograph is stretched on high-density screens, the opening, movement, the loops, the milestones, the way from page to page, the ket on every link and the fallbacks. `tests/preview.cjs` checks the one-file preview. Set `PW` to a playwright-core path and `CHROME` to a browser. `ONLY=api.html,index.html` narrows it. `BROWSER=webkit` or `BROWSER=firefox` runs the same checks in the engine of Safari or in Firefox (Playwright 1.66 or later: an older WebKit for Linux crashes on masks that move). Without a graphics card, Firefox cannot draw the molecule and reports those two checks as failed.
@@ -73,7 +73,7 @@ Every statement about the company, its products and its numbers is from fieldqua
 
 ## The milestones
 
-The Company page shows the milestones on a scale of days that runs past as the page scrolls. `milestones` in `content.mjs` holds them, each with its first and last day. The dates are the ones the original gives. Where it gives no day, none is made up: the founding stands in January, the month its HICOOL article names, the Angel+ round at the end of May, and the platform work at Q2+. One entry follows the next after about a third of a window's height (`step` in `src/site.js`). Without scripts, or where less motion is asked for, the same entries are a plain list.
+The Company page shows the milestones on a scale of days that runs past as the page scrolls. `milestones` in `content.mjs` holds them, each with its first and last day. The dates are the ones the original gives. Where it gives no day, none is made up: the founding stands in January, the month its HICOOL article names, the Angel+ round at the end of May, and the platform work at Q2+. One entry follows the next after about a third of a window's height (`step` in `src/site.js`). Each entry holds for a part of that way. Where the page rests between two entries, the drawing goes on to the nearer one, and the page itself does not move. Without scripts, or where less motion is asked for, the same entries are a plain list.
 
 ## Pictures
 
