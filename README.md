@@ -104,7 +104,7 @@ The photographs are press pictures of Google and IBM and show their hardware and
 
 ### Renderings
 
-They are in `src/static/film/`: a still in three widths, a tall cut for phones, and a loop (`.mp4`) that begins on that still. `FILMS` in `lib.mjs` holds their captions. The scenes were built and lit in Blender, and in a light simulation written for the two wafers and the reactor.
+They are in `src/static/film/`: a still in three widths, a tall cut for phones, and a loop (`.mp4`) that begins on that still. `FILMS` in `lib.mjs` holds their captions. The scenes were built and lit in Blender, and in light simulations written for the two wafers, the reactor and the field of discs.
 
 | Rendering | Where it is | What it shows | What its shape follows |
 |---|---|---|---|
@@ -118,6 +118,7 @@ They are in `src/static/film/`: a still in three widths, a tall cut for phones, 
 | `battery` | Battery Design | cells, and one winding opened | the layers of a lithium-ion cell: copper, graphite, separator, aluminum |
 | `hub` | Material Hub | sample vials with fluorescent solutions | crimped glass vials as laboratories use them |
 | `crystal` | Qiankun Model | the lattice of strontium titanate as a glass and brass model | the cubic perovskite structure of SrTiO₃ |
+| `embedding` | Technology: quantum embedding | 100 × 100 discs turning in rings, exactly 20 of them orange; the camera starts on the twenty and pulls back until all ten thousand are in view. `embedding-rest` is the still for less motion | a disc in a ring with two bridges, after the concentric transmon qubit ([arXiv 1509.08014](https://arxiv.org/abs/1509.08014)); the waves are a solution of Schrödinger's equation on 100 × 100 places; the turning and the light are staged |
 
 The page's navy, `#0b1527`, is graded into every still and loop, so that none of them shows an edge. If the background colour changes, they have to be graded again from the masters, which, like the scenes, are too large for this repository.
 
@@ -125,4 +126,4 @@ Loops play only while they are on the screen, have a button that stops them, and
 
 ### Drawings
 
-The molecule, the crystals, the ten thousand marks, the circuit, the charts and the office map are drawings made from numbers. The molecule is drawn live from the calculation in `calc/`, each crystal from its own lattice.
+The molecule, the crystals, the circuit, the charts and the office map are drawings made from numbers. The molecule is drawn live from the calculation in `calc/`, each crystal from its own lattice.
