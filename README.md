@@ -4,10 +4,10 @@
 
 - `node build.mjs` writes the finished site to `dist/`, which can go on any static host. It needs Node 20 or later and nothing else. `404.html` is the error page.
 - `content.mjs` and `detail.mjs` hold the copy, both languages side by side. `lib.mjs` and `build.mjs` hold the page templates.
-- `src/style.css` is the design. `src/site.js` runs the opening, the movement on scroll, the milestones, the menus and the way from page to page. `src/drawings.js` draws the molecule and the crystal. `src/lenis.js` is Lenis 1.3 (MIT), which smooths the scroll on the pages led by a photograph.
+- `src/style.css` is the design. `src/site.js` runs the opening, the movement on scroll, the milestones, the menus and the way from page to page. `src/drawings.js` draws the molecule and the crystal. `src/lenis.js` is Lenis 1.3 (MIT), which smooths the scroll on the pages that open with a picture.
 - `calc/` holds the script behind `src/static/field.bin`, the electron density of benzene.
 - `tools/bundle.mjs preview.html` packs the whole site into one file for review. `tools/share.cjs` makes the pictures shown when a link is shared.
-- `tests/test.cjs` checks links, layout at eight widths, contrast (also over photographs), how far each photograph is stretched on high-density screens, the opening, movement, the loops, the milestones, the way from page to page, the ket on every link and the fallbacks. `tests/preview.cjs` checks the one-file preview. Set `PW` to a playwright-core path and `CHROME` to a browser. `ONLY=api.html,index.html` narrows it.
+- `tests/test.cjs` checks links, layout at eight widths, that the pages open on the same lines, contrast (also over the photograph of the front page), how far each photograph is stretched on high-density screens, the opening, movement, the loops, the milestones, the way from page to page, the ket on every link and the fallbacks. `tests/preview.cjs` checks the one-file preview. Set `PW` to a playwright-core path and `CHROME` to a browser. `ONLY=api.html,index.html` narrows it.
 
 ## Typefaces
 
@@ -33,6 +33,16 @@ A click is answered at once, in every browser, because nothing has to be loaded 
 - While nothing else is going on, the pages that can be reached from here are fetched ahead (about 150 KB in all), and on a large screen the opening pictures of the pages in the menu. Someone who asks their browser to save data gets none of this.
 - Pointing at a link, or touching it, loads the opening picture of its page, so that it is there with the words.
 - `build.mjs` writes the print of its content behind the name of every file in `assets/` (`style.css?v=1a2b3c4d`). `vercel.json` lets browsers keep such a file for a year; on another host, set the same: `Cache-Control: public, max-age=31536000, immutable` for `/assets/`, and nothing of the kind for the pages. After a new version has gone online, the next click loads the site in full.
+
+## How a page opens
+
+Every page but the front page opens the same way: the title at the left, one paragraph at the right, and one picture window below them. `opening()` in `build.mjs` makes it and the `.intro` rules in `src/style.css` place it, so a new page gets it from one call.
+
+- The words stand on lines that are the same on every page. Their height, `--head`, is fixed, so the window begins at the same place too. The title of an article may run to more lines and push the window down.
+- The window is as wide as the page and 2:1, a little lower on a low screen. Nothing is written on the picture. On phones it is 4:5, from the picture's tall cut, and stands between the title and the paragraph.
+- The line under the window says who took the photograph (`CREDIT` in `lib.mjs`), or that it is a rendering.
+- The API page, the report and the three news items without a picture have the same title and paragraph and no window.
+- `node tests/test.cjs openings` compares the positions on the menu and product pages, in both languages and eight window sizes.
 
 ## The brackets
 
@@ -61,9 +71,15 @@ There are two kinds, and the line under each picture says which one it is: real 
 
 ### Photographs
 
-`tools/pictures.py <originals> <output>` crops them, gives them one colour treatment and saves the sizes. Nothing was added to any of them. In `lab`, four small patches are darkened: two that the photographer had already blurred, a note on a rack, and a supplier's name.
+`tools/pictures.py <originals> <output>` crops them, gives them one colour treatment and saves the sizes. Nothing was added to any of them. Some small parts are darkened:
 
-The photographs are press pictures. All but one are Google's and show Google's hardware; `gold` is IBM's and shows an IBM machine. The pages credit them. In `gold`, the black backdrop is carried on to the left and below, and one stray reflection beside the machine is darkened. Google's originals: `https://storage.googleapis.com/gweb-uniblog-publish-prod/original_images/<file>`.
+- `lab`: two patches that the photographer had already blurred, a note on a rack, and a supplier's name. `cables`: a note and a supplier's name.
+- `leads`: a finger in the corner.
+- `vessel`: the lit ceiling, the reflections in the glass, the edges and the foot.
+- `cells` and `corridor` are darker as a whole.
+- `gold`: the top edge, and one stray reflection beside the machine. Its black backdrop is carried on to the left and below, and is turned into the navy of the page in the file itself.
+
+The photographs are press pictures of Google and IBM and show their hardware and laboratories, not FieldQuantum's. The foot of each page credits them. They have not been cleared for use. Originals from Google: `https://storage.googleapis.com/gweb-uniblog-publish-prod/original_images/<file>`. Originals from IBM: https://newsroom.ibm.com/media-quantum-innovation
 
 | Picture | Where it is | File | Where it was published |
 |---|---|---|---|
@@ -75,12 +91,16 @@ The photographs are press pictures. All but one are Google's and show Google's h
 | `wire` | home, beside the company text: quantum computing | `QuantumComputer.png` | https://blog.google/innovation-and-ai/technology/research/quantum-hardware-verifiable-advantage/ |
 | `board` | home, beside the company text: AI | `ironwood-hero.png` | the Ironwood article above |
 | `row` | home, beside the company text: HPC | `ironwood-hero.png` | the Ironwood article above |
-| `aisle` | Qira | `ironwood-hero.png` | the Ironwood article above |
 | `chips`, `hall` | the article on quantum, AI and HPC: AI and HPC | `ironwood-hero.png` | the Ironwood article above |
-| `coils` | Company | `L1001386.jpg` | https://blog.google/technology/ai/what-our-quantum-computing-milestone-means/ |
-| `tower` | Careers | `L1001386.jpg` | the same article |
+| `coils` | Company, opening | `L1001386.jpg` | https://blog.google/technology/ai/what-our-quantum-computing-milestone-means/ |
+| `leads` | Careers, opening | `L1001386.jpg` | the same article |
 | `plates` | the article on quantum, AI and HPC: quantum computing | `L1001386.jpg` | the same article |
 | `signal` | Products, QASM Cloud | `L1001386.jpg` | the same article |
+| `cables` | QASM Cloud, opening | `Q_Lab_tour_Still006_1.jpg` | the article of `lab` |
+| `cells` | Products, opening: battery cells in IBM's laboratory in Almaden | `battery2.jpg` | IBM newsroom |
+| `corridor` | News, opening: a corridor of quantum computers | `lab.jpg`, by Connie Zhou | IBM newsroom |
+| `core` | Qira, opening: a processor in its tray | `p10.jpg` | IBM newsroom |
+| `vessel` | Contact, opening: a quantum computer at CES 2020 | `one.jpg` | IBM newsroom |
 
 ### Renderings
 

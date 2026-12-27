@@ -4,7 +4,7 @@ Every picture is a real photograph. Nothing is added or removed: each one is cro
 colour grade, and in some cases darkened in places, the way a print is burned in."""
 import sys, colorsys
 from pathlib import Path
-from PIL import Image, ImageEnhance, ImageFilter, ImageDraw
+from PIL import Image, ImageChops, ImageEnhance, ImageFilter, ImageDraw
 Image.MAX_IMAGE_PIXELS = None
 SRC, OUT = Path(sys.argv[1]), Path(sys.argv[2])
 
@@ -80,6 +80,21 @@ def macro(x0, y0, x1, y1, black=.24, span=.69):
     return ImageEnhance.Color(im.crop([round(v * k) for v in (x0, y0, x1, y1)]).point(curve * 3)).enhance(.42)
 
 
+def dim(im):
+    """A quantum computer that was photographed at a trade fair: the lit ceiling, and the hall mirrored in the edges of its vessel, are burned in.
+    Coordinates on a print 2000 px wide."""
+    k = im.width / 2000 / 8
+    m = Image.new('L', (im.width // 8, im.height // 8), 255)
+    d = ImageDraw.Draw(m)
+    for poly in ([(0, 0), (668, 0), (668, 372), (0, 372)], [(1448, 0), (2000, 0), (2000, 372), (1448, 372)]):
+        d.polygon([(x * k, y * k) for x, y in poly], fill=26)
+    for poly in ([(662, 0), (733, 0), (726, 1334), (664, 1334)], [(1384, 0), (1452, 0), (1448, 1334), (1404, 1334)], [(0, 0), (66, 0), (66, 1334), (0, 1334)], [(1912, 0), (2000, 0), (2000, 1334), (1912, 1334)], [(700, 1190), (1420, 1190), (1420, 1334), (700, 1334)]):
+        d.polygon([(x * k, y * k) for x, y in poly], fill=52)
+    m = m.filter(ImageFilter.GaussianBlur(6.5 * k)).resize(im.size, Image.BICUBIC)
+    im = im.point([round(255 * (i / 255) ** 1.25 * (1 if i < 200 else 1 - .24 * (i - 200) / 55)) for i in range(256)] * 3)
+    return Image.composite(im, Image.new('RGB', im.size, (6, 10, 18)), m)
+
+
 if __name__ == '__main__':
     OUT.mkdir(parents=True, exist_ok=True)
     only = set(sys.argv[3:])
@@ -99,11 +114,16 @@ if __name__ == '__main__':
         im = ImageEnhance.Color(Image.open(SRC / 'quantum-computers-and-accelerated-discovery_40645906341_o.jpg').convert('RGB').filter(LUT[.42])).enhance(.86)
         im = im.point([max(0, round((i - 12) * 255 / 243)) for i in range(256)] * 3)      # the last glow of the backdrop goes, or its edge would show
         im.paste((0, 0, 0), (3335, 3150, 3384, 3360))                                      # one stray reflection beside the machine
+        dusk = Image.new('L', (1, im.height), 255)        # the top comes out of the dark, so that no edge cuts the machine off
+        for y in range(460):
+            dusk.putpixel((0, y), round(255 * (v := y / 460) * v * (3 - 2 * v)))
+        im = Image.composite(im, Image.new('RGB', im.size), dusk.resize(im.size))
         wide, tall = Image.new('RGB', (7904, 4446)), Image.new('RGB', (3300, 4125))
         wide.paste(im, (7904 - im.width, 0))
         tall.paste(im, (-2040, 0))
-        save(wide, 'gold', [3840, 1920], 86)
-        save(tall, 'gold-tall', [1320, 780], 84)
+        # black becomes the navy of the page already here, so that not even a hairline shows where the window begins
+        save(ImageChops.lighter(wide, Image.new('RGB', wide.size, '#0b1527')), 'gold', [3840, 1920], 88)
+        save(ImageChops.lighter(tall, Image.new('RGB', tall.size, '#0b1527')), 'gold-tall', [1320, 780], 86)
     if want('coils'):    # signal lines inside an open quantum computer
         full = Image.open(SRC / 'L1001386.jpg').convert('RGB')
         save(burn(full.crop((3189, 1125, 5826, 2292)).filter(LUT[.42]), (.075, -.9, .76, 1.9), .36, .034), 'coils', [2637, 1600], 86)
@@ -112,16 +132,35 @@ if __name__ == '__main__':
         im = crop('Ironwood_superpod.jpg', 0, 0, 1, 1)
         save(im, 'racks', [1600, 900], 86)
         save(im.crop((int(im.width * .3), 0, int(im.width * .3) + im.height, im.height)), 'racks-tall', [im.height], 86)
-    if want('tower'):    # the wiring of a quantum computer, upright
-        save(Image.open(SRC / 'L1001386.jpg').convert('RGB').crop((3930, 1165, 5110, 2958)).filter(LUT[.42]), 'tower', [1180, 820], 86)
     if want('edge'):     # the same chip: its rim on a metal mesh, with lines drawn by lithography that split the light
         im = macro(130, 26, 1150, 638, .17, .76)
         save(im, 'edge', [2880, 1600], 88)
         im = macro(352, 60, 772, 900, .17, .76)
         save(im, 'edge-tall', [1080, 780], 88)
-    if want('aisle'):    # an aisle of AI supercomputer cabinets
-        im = crop('ironwood-hero.png', .4685, 0, 1, 1, .3)
-        save(burn(im.point([round(255 * (i / 255) ** 1.28) for i in range(256)] * 3), (-.35, -.2, 1.05, 1.1), .5, .12), 'aisle', [1114], 86)
+    # The openings of Products, News, Contact, Careers, Qira and QASM Cloud. Every page opens on the same window, twice as wide as high, and 4:5 on
+    # a phone. at: the cut for the window. phone: left edge and width of the cut for phones, in the same pixels; its height is the whole of the window's
+    def opening(name, file, at, phone, g=1, sat=1, cool=.42, q=86, after=lambda im: im):
+        full = after(Image.open(SRC / file).convert('RGB').point([round(255 * (i / 255) ** g) for i in range(256)] * 3).filter(LUT[cool]))
+        full = ImageEnhance.Color(full).enhance(sat)
+        im = full.crop(at)
+        save(im if im.width <= 3840 else im.resize((3840, round(im.height * 3840 / im.width)), Image.LANCZOS), name, [min(im.width, 3840), 1920], q)
+        x, w = phone
+        im = full.crop((x, max(0, at[3] - round(w * 1.25)), x + w, max(0, at[3] - round(w * 1.25)) + round(w * 1.25)))
+        save(im if w <= 1320 else im.resize((1320, 1650), Image.LANCZOS), name + '-tall', [min(w, 1320), 780], q)
+    if want('cells'):        # Products: test cells in a battery laboratory
+        opening('cells', 'battery2.jpg', (560, 1580, 5400, 4000), (2650, 2400), 1.5, .95, .8)
+    if want('corridor'):     # News: a corridor of quantum computers in their white vessels
+        opening('corridor', 'lab.jpg', (0, 417, 2500, 1667), (420, 1200), 1.9, .9)
+    if want('core'):         # Qira: a processor in its tray
+        opening('core', 'p10.jpg', (0, 200, 2430, 1415), (800, 1130), 1.35)
+    if want('cables'):       # QASM Cloud: the lines that lead into a quantum computer
+        opening('cables', 'Q_Lab_tour_Still006_1.jpg', (620, 250, 2900, 1390), (1180, 1150),
+                after=lambda im: shade(shade(im, .1466, .2482, .021, .037, .20, .004), .2005, .1815, .025, .020, .12, .004))
+    if want('leads'):        # Careers: the foot of the machine that Company shows
+        opening('leads', 'L1001386.jpg', (3760, 2347, 5826, 3380), (3900, 1080),
+                after=lambda im: shade(im, .6440, .6170, .0095, .040, .05, .0022))   # a finger of the man beside the machine reaches into the corner
+    if want('vessel'):       # Contact: a whole quantum computer in its vessel
+        opening('vessel', 'one.jpg', (1237, 1237, 7237, 4237), (3000, 2240), after=dim)
     if want('wire'):     # home, company text, part 1: the plates and signal lines of a quantum computer
         im = Image.open(SRC / 'QuantumComputer.png').convert('RGB').crop((95, 60, 915, 1481)).filter(LUT[.42])
         save(im, 'wire', [820, 560], 88)
