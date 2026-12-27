@@ -123,6 +123,12 @@ They are in `src/static/film/`: a still in three widths, a tall cut for phones, 
 | `hub` | Material Hub | sample vials with fluorescent solutions | crimped glass vials as laboratories use them |
 | `crystal` | Qiankun Model | the lattice of strontium titanate as a glass and brass model | the cubic perovskite structure of SrTiO₃ |
 | `embedding` | Technology: quantum embedding | 100 × 100 discs turning in rings, exactly 20 of them orange; the camera starts on the twenty and pulls back until all ten thousand are in view. `embedding-rest` is the still for less motion | a disc in a ring with two bridges, after the concentric transmon qubit ([arXiv 1509.08014](https://arxiv.org/abs/1509.08014)); the waves are a solution of Schrödinger's equation on 100 × 100 places; the turning and the light are staged |
+| `protein-film` | Protein Design, between two sections | a journey into the pocket of Abl kinase, past thousands of copies with other candidates | PDB 1OPJ, computed shapes of 20 approved drugs; the field and the landscape are artistic |
+| `battery-film` | Battery Design, before the screening funnel | a journey from the cells to the crystal and through the candidates | cell, layers, particle sizes and crystal spacing of NMC811; the landscape is a picture of a search |
+| `growth-film` | Growth Design, before the optimization goals | atoms land on a wafer and close its layers | atom-by-atom simulations (kinetic Monte Carlo); plates, colors and scale are staged |
+| `reactor-film` | Growth Design, before the reactor simulation | through a reactor with its gas, and past 3,072 settings of it | every gas flow is solved with a simplified model; the machine is an own design |
+
+The four journeys (`journey()` in `lib.mjs`) take 24 to 26 seconds, loop, and weigh 18 to 31 MB, so a film is only asked for when it is a quarter of a window away. A journey without a tall cut stays a picture on phones.
 
 The page's navy, `#0b1527`, is graded into every still and loop, so that none of them shows an edge. If the background colour changes, they have to be graded again from the masters, which, like the scenes, are too large for this repository.
 
