@@ -41,6 +41,7 @@ Every page but the front page opens the same way: on the left the title with the
 - The title begins at the same height on every page (`--drop` below the top of the picture), so nothing moves from page to page but the words. The title of an article is a headline: `long: 1` sets it smaller, so that it fits the left column.
 - The picture is 3:2 and never taller than the first screen. Nothing is written on it. On phones it is 4:5, from the picture's tall cut, and stands below the words. A film takes the same place: pass `film:` instead of `photo:`.
 - The line under the picture says who took the photograph (`CREDIT` in `lib.mjs`), or that it is a rendering.
+- The four applications on Industries stand in the same columns, `.case`: words on the left, the film on the right, on phones the film first.
 - The API page, the report and the three news items without a picture have the same title and paragraph and no picture.
 - `node tests/test.cjs openings` compares the positions on the menu and product pages, in both languages and eight window sizes.
 
@@ -81,7 +82,7 @@ There are two kinds, and the line under each picture says which one it is: real 
 - `leads`: a finger in the corner.
 - `vessel`: the lit ceiling, the reflections in the glass, the edges and the foot.
 - `cells` and `corridor` are darker as a whole.
-- `gold`: the top edge, and one stray reflection beside the machine. Its black backdrop is carried on to the left and below, and is turned into the navy of the page in the file itself.
+- `gold`: the top edge, and one stray reflection beside the machine. Its black backdrop is turned into the navy of the page in the file itself, and in the cut for phones it is carried on below the machine.
 
 The photographs are press pictures of Google and IBM and show their hardware and laboratories, not FieldQuantum's. The foot of each page credits them. They have not been cleared for use. Originals from Google: `https://storage.googleapis.com/gweb-uniblog-publish-prod/original_images/<file>`. Originals from IBM: https://newsroom.ibm.com/media-quantum-innovation
 
