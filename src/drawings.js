@@ -64,7 +64,7 @@
         for (const [i, j] of EDGES) if (front.has(i + '' + j)) line(o[i], o[j], .16 + .84 * t * t, 1 + .6 * t); for (const p of o) if (p[2] > m[2] - .1) { x.beginPath(); x.arc(p[0], p[1], .03 * p[3], 0, 7); x.fillStyle = ink(.25 + .75 * t); x.fill(); } }]); }
       items.sort((p, q) => p[0] - q[0]); for (const i of items) i[1]();
       /* each kind of atom is named once, on one of the nearest: inside its circle where that is wide enough, beside it where not */
-      const px = W > 640 ? 19 : 15; x.font = `400 ${px}px Alegreya,"Alegreya ZH",Georgia,serif`; x.textBaseline = 'middle'; x.fillStyle = ink(1); x.strokeStyle = paper; x.lineWidth = 6;
+      x.font = `400 ${getComputedStyle(document.body).fontSize} Alegreya,"Alegreya ZH",Georgia,serif`; x.textBaseline = 'middle'; x.fillStyle = ink(1); x.strokeStyle = paper; x.lineWidth = 6;
       const tag = (el, X, Y, r) => { const wide = x.measureText(el).width; if (r * 1.5 > wide) { x.textAlign = 'center'; x.fillText(el, X, Y + 1); return; } x.textAlign = 'left'; const l = Math.min(X + r + 7, W - wide - 4); x.strokeText(el, l, Y); x.fillText(el, l, Y); };
       const first = l => l.reduce((p, q) => q[2] > p[2] ? q : p), names = [...new Set(balls.map(q => q[5]))]; for (const el of names) { const q = first(balls.filter(z => z[5] === el)); tag(el, q[0], q[1], q[3] * q[4]); }
       if (cages.length) { const g = first(cages.map(q => [...q[0], q])), o = g[4][1].reduce((p, q) => q[1] < p[1] ? q : p); tag('Ti', g[0], g[1], .052 * g[3]); tag('O', o[0], o[1], .03 * o[3]); } };
