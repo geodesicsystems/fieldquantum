@@ -28,9 +28,9 @@ const tags = { 'news-hicool-2026': ['HICOOL 2026, exhibitions, Quantum-HPC-AI co
 // Which loop stands with which application and which product. Two products have a photograph instead.
 const CASE = { biopharma: 'drug', semiconductors: 'materials', euv: 'euv', superconductors: 'superconductors' };
 // The deeper a visitor goes, the more cinematic it gets: a calm loop on the page of all products, the whole journey in the opening of a product's own page.
-const JOURNEY = { protein: 'protein-film', growth: 'growth-film', battery: 'battery-film' };
+const JOURNEY = { 'material-hub': 'library-film', protein: 'protein-film', growth: 'growth-film', battery: 'battery-film' };
 const CASES = { superconductors: 'superconductors-film' };
-const SHOW = { 'qiankun-model': 'crystal', 'material-hub': 'hub', protein: 'protein-calm', growth: 'growth-calm', battery: 'battery-calm' }, REAL = { qira: 'racks', 'qasm-cloud': 'signal' };
+const SHOW = { 'qiankun-model': 'crystal', 'material-hub': 'library-calm', protein: 'protein-calm', growth: 'growth-calm', battery: 'battery-calm' }, REAL = { qira: 'racks', 'qasm-cloud': 'signal' };
 
 const P = {
 index: () => ({ home: 1, title: t('FieldQuantum: quantum computing, AI, and high-performance computing', '量坤 FieldQuantum — 量子计算 · AI · 高性能计算'), desc: t('FieldQuantum joins quantum computing, AI, and high-performance computing in a heterogeneous intelligent computing platform for research and industry.', '量坤科技融合量子计算、人工智能与高性能计算，为科学研究与工业研发提供异构智能计算平台和解决方案。'), main: `
@@ -198,7 +198,7 @@ const notes = h => h.replace(/<(small|p class="s dim")>[^<]* · [^<]*<\/(small|p
 const tables = h => h.replace(/<table class="sheet(?! num)[\s\S]*?<\/table>/g, x => x.replace('<table ', '<table role="table" ').replace(/<(thead|tbody)>/g, '<$1 role="rowgroup">').replaceAll('<tr>', '<tr role="row">').replaceAll('<th scope="col"', '<th role="columnheader" scope="col"').replaceAll('<th scope="row"', '<th role="rowheader" scope="row"').replace(/<td\b/g, '<td role="cell"'));
 // The address a page has once the site is live, and the picture that stands for it when a link is shared.
 const address = (l, f) => `${LIVE}/${l === 'en' ? 'en/' : ''}${f === 'index' ? '' : f + '.html'}`;
-const SHARE = { index: 'lab', technology: 'gold', industries: 'works', company: 'coils', products: 'robot', news: 'skyline', careers: 'leads', contact: 'vessel', ...OPEN, ...SHOW, protein: 'protein', growth: 'growth', battery: 'battery', superconductors: 'superconductors', 'news-biopharma': 'pocket', 'news-convergence': 'trio' };
+const SHARE = { index: 'lab', technology: 'gold', industries: 'works', company: 'coils', products: 'robot', news: 'skyline', careers: 'leads', contact: 'vessel', ...OPEN, ...SHOW, 'material-hub': 'hub', protein: 'protein', growth: 'growth', battery: 'battery', superconductors: 'superconductors', 'news-biopharma': 'pocket', 'news-convergence': 'trio' };
 const COMPANY = () => `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@type': 'Organization', name: 'FieldQuantum', legalName: '北京量坤科技有限公司', url: LIVE + '/', logo: LIVE + '/assets/touch.png', email: 'business@fieldquanta.com', address: { '@type': 'PostalAddress', streetAddress: t('Room 916, Yingu Mansion, 9 North Fourth Ring Road West, Haidian District', '海淀区北四环西路9号银谷大厦916室'), addressLocality: t('Beijing', '北京'), addressCountry: 'CN' } })}</script>`;
 const shell = (f, o) => { o.title = plain(o.title); o.desc = plain(o.desc); const up = L === 'en' ? '../' : '', other = (L === 'en' ? '../' : 'en/') + f + '.html', here = address(L, f), share = SHARE[f] || 'lab';
  const cur = k => k === f || (o.prod && k === 'products') || (o.field && k === 'industries') || (o.article && k === 'news') ? ' aria-current="page"' : '';

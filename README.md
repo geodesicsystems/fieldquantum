@@ -133,11 +133,12 @@ They are in `src/static/film/`: a still in three widths, a tall cut for phones, 
 | `battery-film` | Battery Design, opening | a journey from the cells to the crystal and through the candidates | cell, layers, particle sizes and crystal spacing of NMC811; the landscape is a picture of a search |
 | `growth-film` | Growth Design, opening | atoms land on a wafer and close its layers | atom-by-atom simulations (kinetic Monte Carlo); plates, colors and scale are staged |
 | `superconductors-film` | High-temperature superconductor design, opening | from the floating magnet into the crystal and back | YBa₂Cu₃O₇, COD 1000030; the samples rest on Ginzburg-Landau simulations; the electrons and the order of the samples are staged |
+| `library-film` | Material Hub, opening | from a glowing vial into its molecule and through a round library of thousands | calculated shapes of real compounds, electron clouds of coumarin 1 and DCM; library, flight and colors are staged |
 | `reactor-film` | Growth Design, before the reactor simulation | through a reactor with its gas, and past 3,072 settings of it | every gas flow is solved with a simplified model; the machine is an own design |
 
-`protein-calm`, `growth-calm` and `battery-calm` stand on Products: a second or two of the same films, there and back in 12 seconds, easing at both ends.
+`library-calm`, `protein-calm`, `growth-calm` and `battery-calm` stand on Products: a second or two of the same films, there and back in 12 seconds, easing at both ends.
 
-The five journeys are 1920 x 1080 and take 30 to 33 seconds: every frame that was rendered (24 to 26 seconds at 30 a second) is shown at 24 a second, so nothing in between is invented. They stand in the openings; `reactor-film` stands further down on Growth Design (`journey()` in `lib.mjs`). A journey without a tall cut stays a picture on phones.
+`library-film` was made at the slower pace, at 30 frames a second. The other five journeys are 1920 x 1080 and take 30 to 33 seconds: every frame that was rendered (24 to 26 seconds at 30 a second) is shown at 24 a second, so nothing in between is invented. They stand in the openings; `reactor-film` stands further down on Growth Design (`journey()` in `lib.mjs`). A journey without a tall cut stays a picture on phones.
 
 The page's navy, `#0b1527`, is graded into every still and loop, so that none of them shows an edge. If the background colour changes, they have to be graded again from the masters, which, like the scenes, are too large for this repository.
 
