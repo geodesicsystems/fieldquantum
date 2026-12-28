@@ -46,13 +46,13 @@ export const FILMS = {
   crystal: [62, ['the crystal lattice of strontium titanate, SrTiO₃, as a model in glass and brass', '钛酸锶 SrTiO₃ 晶格的玻璃与黄铜模型']],
   // the calm loops on the page of all products: a few seconds of a journey, there and back
   'protein-calm': [50, ['Abl kinase with the drug imatinib glowing in its pocket, after the crystal structure PDB 1OPJ', 'Abl 激酶，药物伊马替尼在其口袋中发光，依据晶体结构 PDB 1OPJ']],
-  'growth-calm': [50, ['wafers on a glowing carrier for crystal growth. Colors are staged', '晶体生长加热托盘上的晶圆，颜色为示意']],
+  'growth-calm': [50, ['four sheets, each one crystal layer thick: boron nitride, graphene, boron nitride, molybdenum disulfide. Colors are staged', '四片单层晶体叠成的材料：氮化硼、石墨烯、氮化硼、二硫化钼，颜色为示意']],
   'battery-calm': [50, ['cylindrical battery cells', '圆柱电芯']],
   'library-calm': [50, ['sample vials with fluorescent solutions', '装有荧光溶液的样品瓶']],
   // the journeys, each on the page of its own product
   'protein-film': [50, ['the drug imatinib and Abl kinase, after the crystal structure PDB 1OPJ. The field of copies and the landscape are an artistic interpretation', '药物伊马替尼与 Abl 激酶，依据晶体结构 PDB 1OPJ。成片的复制体与“地形”为艺术化呈现']],
   'battery-film': [50, ['a battery cell down to its crystal. The structure and the spacing of the crystal (NMC811) follow real ones; the landscape of candidates shows the idea of a search, not a calculated result', '从电芯深入晶体。电芯结构与晶格间距（NMC811）依据真实数据；候选结构的“地形”仅示意搜索过程，并非计算结果']],
-  'growth-film': [50, ['a crystal growing on a wafer, an artistic interpretation. The growth patterns are atom-by-atom simulations (kinetic Monte Carlo); plates, colors, and scale are staged', '晶圆上的晶体生长，艺术化呈现。生长图案来自逐原子模拟（动力学蒙特卡洛），板块、颜色与比例为示意']],
+  'growth-film': [50, ['a crystal one atom thick, growing on hot metal and lifting off into a stack, an artistic interpretation. The lattices of boron nitride, graphene, and molybdenum disulfide have their real proportions; growth, colors, and scale are staged', '单原子层晶体在高温金属表面生长、剥离并叠成新材料，艺术化呈现。氮化硼、石墨烯与二硫化钼的晶格比例真实，生长过程、颜色与尺度为示意']],
   'superconductors-film': [50, ['from a floating magnet into the crystal that holds it, an artistic interpretation. The crystal follows the measured structure of YBa₂Cu₃O₇ (COD 1000030); the field of samples rests on Ginzburg-Landau simulations made for this film', '从悬浮的磁体深入托住它的晶体，艺术化呈现。晶体依据 YBa₂Cu₃O₇ 的实测结构（COD 1000030）；样品阵列基于为本片所做的金兹堡-朗道模拟']],
   'library-film': [50, ['from a glowing vial into its molecule and through a library of thousands, an artistic interpretation. The shapes of the molecules and the electron clouds of the two seen close up are calculated; the round library and the colors are staged', '从发光的样品瓶深入其中的分子，穿过数千分子的库，艺术化呈现。分子形状与两个近景分子的电子云由计算得出，环形的库与颜色为示意']],
   'reactor-film': [50, ['the gas in a reactor for crystal growth, an artistic interpretation. The machine is not a real product; each of the 3,072 gas flows is calculated with a simplified model', '晶体生长反应器中的气流，艺术化呈现。设备并非真实产品；3,072 种气流均由简化模型计算得出']] };

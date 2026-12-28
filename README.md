@@ -124,21 +124,21 @@ They are in `src/static/film/`: a still in three widths, a tall cut for phones, 
 | `euv` | home, Industries: EUV photoresists | one field of a wafer being exposed | real EUV light is invisible, the violet is chosen |
 | `superconductors` | home, Industries: superconductors | a magnet floating above a cooled superconductor | the well-known experiment with liquid nitrogen |
 | `protein` | Protein Design | the protein CD19 with the antibody fragment FMC63 | structure [PDB 7URV](https://www.rcsb.org/structure/7URV) |
-| `growth` | Growth Design | wafers on a glowing carrier under a gas shower head | the usual build of such reactors |
+| `growth` | no page any more (Growth Design until December 2026) | wafers on a glowing carrier under a gas shower head | the usual build of such reactors |
 | `battery` | Battery Design | cells, and one winding opened | the layers of a lithium-ion cell: copper, graphite, separator, aluminum |
 | `hub` | Material Hub | sample vials with fluorescent solutions | crimped glass vials as laboratories use them |
 | `crystal` | Qiankun Model | the lattice of strontium titanate as a glass and brass model | the cubic perovskite structure of SrTiO₃ |
 | `embedding` | Technology: quantum embedding | 100 × 100 discs turning in rings, exactly 20 of them orange; the camera starts on the twenty and pulls back until all ten thousand are in view. `embedding-rest` is the still for less motion | a disc in a ring with two bridges, after the concentric transmon qubit ([arXiv 1509.08014](https://arxiv.org/abs/1509.08014)); the waves are a solution of Schrödinger's equation on 100 × 100 places; the turning and the light are staged |
 | `protein-film` | Protein Design, opening | a journey into the pocket of Abl kinase, past thousands of copies with other candidates | PDB 1OPJ, computed shapes of 20 approved drugs; the field and the landscape are artistic |
 | `battery-film` | Battery Design, opening | a journey from the cells to the crystal and through the candidates | cell, layers, particle sizes and crystal spacing of NMC811; the landscape is a picture of a search |
-| `growth-film` | Growth Design, opening | atoms land on a wafer and close its layers | atom-by-atom simulations (kinetic Monte Carlo); plates, colors and scale are staged |
+| `growth-film` | Growth Design, opening | a crystal one atom thick grows on hot metal, lifts off and joins a stack | the lattices of boron nitride, graphene and molybdenum disulfide have their real proportions; growth, colors and scale are staged |
 | `superconductors-film` | High-temperature superconductor design, opening | from the floating magnet into the crystal and back | YBa₂Cu₃O₇, COD 1000030; the samples rest on Ginzburg-Landau simulations; the electrons and the order of the samples are staged |
 | `library-film` | Material Hub, opening | from a glowing vial into its molecule and through a round library of thousands | calculated shapes of real compounds, electron clouds of coumarin 1 and DCM; library, flight and colors are staged |
 | `reactor-film` | Growth Design, before the reactor simulation | through a reactor with its gas, and past 3,072 settings of it | every gas flow is solved with a simplified model; the machine is an own design |
 
 `library-calm`, `protein-calm`, `growth-calm` and `battery-calm` stand on Products: a second or two of the same films, there and back in 12 seconds, easing at both ends.
 
-`library-film` was made at the slower pace, at 30 frames a second. The other five journeys are 1920 x 1080 and take 30 to 33 seconds: every frame that was rendered (24 to 26 seconds at 30 a second) is shown at 24 a second, so nothing in between is invented. They stand in the openings; `reactor-film` stands further down on Growth Design (`journey()` in `lib.mjs`). A journey without a tall cut stays a picture on phones.
+`library-film` was made at the slower pace, at 30 frames a second. `growth-film` and `growth-calm` were made for 24 frames a second and take 27 and 12 seconds. The other four journeys are 1920 x 1080 and take 30 to 33 seconds: every frame that was rendered (24 to 26 seconds at 30 a second) is shown at 24 a second, so nothing in between is invented. They stand in the openings; `reactor-film` stands further down on Growth Design (`journey()` in `lib.mjs`). A journey without a tall cut stays a picture on phones.
 
 The page's navy, `#0b1527`, is graded into every still and loop, so that none of them shows an edge. If the background colour changes, they have to be graded again from the masters, which, like the scenes, are too large for this repository.
 
